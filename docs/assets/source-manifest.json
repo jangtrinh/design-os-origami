@@ -4,7 +4,7 @@
   "src/origami_cad/artifact_topology.py": "4f71376691be7c1e99d41510136e7d5044b70a14e8e7f1e7cfaf502e27ef8511",
   "src/origami_cad/artifact_validation.py": "253c7f6376c319833e00dcbc7f376e7c5c63610164960618fb3c6bc7795e4b3f",
   "src/origami_cad/artifact_workflow.py": "28558109477b31eb94a2661a51a27333f82c3460f88e63bd67a1966983ef3cdd",
-  "src/origami_cad/catalog_viewer.py": "14d246f8765f16763cc1b52160bda71762ea7b31aa0881ee4a36f17fd095a015",
+  "src/origami_cad/catalog_viewer.py": "abe9bc80ea566acefa3f3f900e3482f22d113cce77be5095220889c7d54d7803",
   "src/origami_cad/cli.py": "5ea817432c03771effde26b2f59451220e5184b3064793181e3961c4ca32d21d",
   "src/origami_cad/cli_contract.py": "22c445c183bac071a2dfbf9ca759dc3690331813fa61ebbeade347e7b5ffa784",
   "src/origami_cad/dieline_export.py": "b5b97cb9c691be9ea6ebfb74c7b489019169015196545a4e1bb881ef52ed3f6e",
@@ -62,9 +62,9 @@
   "src/origami_cad/specimen_rigid_b.py": "db42552f2fcf1193a37569f474be237b0560de11efe246efbc43ae1071e326d8",
   "src/origami_cad/studio_export.py": "dce5e75c29daf72f0a18f9df6a82c7b9bb97f407ceeb50c9ce21feb1e2c45103",
   "src/origami_cad/viewer_camera_script.py": "270c02bd5c0bbd01142d7164a7a05623cd9ac9716618000966cf6d53503bb022",
-  "src/origami_cad/viewer_controls.py": "9717e6dea217b416e61fe9e609a7b056202b0b8f5a21965bfc275457d0d9ea1d",
-  "src/origami_cad/viewer_html.py": "d330af2a4538a1cb4dfa709b0840dfbefd8c0e5d1771a4d9129f33e440c7fc85",
+  "src/origami_cad/viewer_controls.py": "491c97482fcb657e88ef3dbec7f7858ce9304e3d6fef6af13da7cfd80bcd397d",
+  "src/origami_cad/viewer_html.py": "847eb5f2155d03e1cece577ea754da3db20a823e6b44824981d26ba1e3ee1ead",
   "src/origami_cad/viewer_navigation.py": "7c8220181fc359862e013c4f7375a395e7579ca55cf9ef2a0671310d5ca4c937",
-  "src/origami_cad/viewer_scene.py": "5c981815ad9f5f422722781d5cbc1df4af69c139e9b446470f3eb5d40b18edc1",
-  "src/origami_cad/viewer_style.py": "8a15df57a6ae1b9be37473faf8e2f69924b02a111e07f3baeb3ecba8a7d53a93"
+  "src/origami_cad/viewer_scene.py": "54018d3f6bb50e75dda098cfba62598d2c04c768c152ec30620b6b11d76b3b15",
+  "src/origami_cad/viewer_style.py": "e5e38868ec37335c12217312a4a13e2e703abe04d127134a98f9641e2c425d22"
 }

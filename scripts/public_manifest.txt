@@ -127,6 +127,10 @@ docs/ai-hosts/local-setup.md
 docs/ai-hosts/verification.md
 docs/apple-touch-icon.png
 docs/assets/catalog.json
+docs/assets/fonts/BeVietnamPro-ExtraBold.woff2
+docs/assets/fonts/BeVietnamPro-Regular.woff2
+docs/assets/fonts/BeVietnamPro-SemiBold.woff2
+docs/assets/fonts/OFL.txt
 docs/assets/models/crash-lock-box.dxf
 docs/assets/models/crash-lock-box.json
 docs/assets/models/crash-lock-box.pdf
@@ -303,6 +307,7 @@ docs/assets/specimens/wide-triangular-flip-top-box.json
 docs/assets/specimens/wine-bag.json
 docs/assets/specimens/zig-zag-box.json
 docs/assets/specimens/zig-zag-cuff-box.json
+docs/assets/theme.css
 docs/assets/tuck-fold-0.png
 docs/assets/tuck-fold-100.png
 docs/assets/tuck-fold-25.png

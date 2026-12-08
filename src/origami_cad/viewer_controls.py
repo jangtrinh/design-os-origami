@@ -13,7 +13,8 @@ VIEWER_CONTROLS = r'''
   const svgEl = document.querySelector('.cad-canvas svg');
   const modeBtns = Array.from(document.querySelectorAll('[data-mode]'));
   const studioBar = document.getElementById('studio-bar');
-  const stockSelect = document.getElementById('stock-preset');
+  const stockGroup = document.getElementById('stock-preset');
+  const stockBtns = stockGroup ? Array.from(stockGroup.querySelectorAll('[data-stock]')) : [];
   const artInput = document.getElementById('artwork-input');
   const clearArtBtn = document.getElementById('clear-art-btn');
   const facePolys = Array.from(document.querySelectorAll('.dieline-face[data-face-idx]'));
@@ -54,8 +55,7 @@ VIEWER_CONTROLS = r'''
     if (scene) scene.stop();
     pause(); slider.setAttribute('aria-disabled', 'true'); slider.tabIndex = -1;
     play.disabled = true; reset.disabled = true;
-    document.querySelectorAll('[data-view],[data-mode]').forEach(btn => { btn.disabled = true; });
-    if (stockSelect) stockSelect.disabled = true;
+    document.querySelectorAll('[data-view],[data-mode],[data-stock]').forEach(btn => { btn.disabled = true; });
     if (artInput) artInput.disabled = true;
     if (clearArtBtn) clearArtBtn.disabled = true;
     const canvas = viewport.querySelector('canvas');
@@ -98,8 +98,12 @@ VIEWER_CONTROLS = r'''
     if (studioBar) studioBar.hidden = !isStudio;
     scene.setMode(mode);
   }
+  function applyPreset(key) {
+    for (const btn of stockBtns) btn.setAttribute('aria-pressed', String(btn.dataset.stock === key));
+    if (scene) scene.setPreset(key);
+  }
   for (const btn of modeBtns) btn.addEventListener('click', () => applyMode(btn.dataset.mode));
-  if (stockSelect) stockSelect.addEventListener('change', () => scene.setPreset(stockSelect.value));
+  for (const btn of stockBtns) btn.addEventListener('click', () => applyPreset(btn.dataset.stock));
   if (artInput) {
     artInput.addEventListener('change', () => {
       const file = artInput.files && artInput.files[0];
@@ -176,7 +180,7 @@ VIEWER_CONTROLS = r'''
   });
   reset.addEventListener('click', () => { pause(); setValue(0); });
   document.addEventListener('keydown', event => {
-    if (failed || event.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(event.target.tagName)) return;
+    if (failed || event.target && ['INPUT', 'TEXTAREA'].includes(event.target.tagName)) return;
     if (event.key === 'm' || event.key === 'M') {
       const next = modeBtns.find(b => b.getAttribute('aria-pressed') === 'false')?.dataset.mode || 'cad';
       applyMode(next);

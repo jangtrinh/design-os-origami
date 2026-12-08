@@ -1,0 +1,161 @@
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/BeVietnamPro-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/BeVietnamPro-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("./fonts/BeVietnamPro-ExtraBold.woff2") format("woff2");
+}
+
+/* DESIGN:OS Origami shared design tokens:
+   Dark Drafting-Studio Canvas + single warm orange accent + Paperboard CAD Stage. */
+:root {
+  /* Dark studio canvas & surface ladder */
+  --c-canvas: #09090b;
+  --c-surface: #121215;
+  --c-raised: #18181b;
+  --c-border: #27272a;
+  --c-border-strong: #303036;
+  --c-shape: #3f3f46;
+
+  /* Ink & accent */
+  --c-text: #f4f4f5;
+  --c-text-2: #a1a1aa;
+  --c-text-3: #8a8a93;
+  --c-accent: #fca849;
+  --c-accent-fg: #09090b;
+
+  /* Paperboard CAD stage & technical crease semantics */
+  --c-paper: #ffffff;
+  --c-paper-surface: #f4f4f6;
+  --c-paper-border: #e0e0e4;
+  --c-paper-ink: #232327;
+  --c-paper-secondary: #55555e;
+  --c-mountain: #c81e1e;
+  --c-valley: #1e40af;
+
+  /* 8 pt spacing scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-24: 96px;
+  --s-32: 128px;
+
+  /* Strictly 3 finite radii + pill */
+  --r-3: 8px;
+  --r-4: 12px;
+  --r-5: 16px;
+  --r-pill: 9999px;
+
+  /* Type stacks & ladder */
+  --stack-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --stack-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --t-13: 13px;
+  --t-14: 14px;
+  --t-16: 16px;
+  --t-18: 18px;
+  --t-20: 20px;
+  --t-24: 24px;
+  --t-30: 30px;
+  --t-36: 36px;
+  --t-48: 48px;
+
+  /* Motion */
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --ease-out: cubic-bezier(0, 0, .2, 1);
+
+  /* Icon sizing (Phosphor Regular) */
+  --icon-16: 16px;
+  --icon-20: 20px;
+}
+
+::selection {
+  background: var(--c-accent);
+  color: var(--c-accent-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+/* Phosphor Regular icons: inline cap-height alignment */
+.ph {
+  display: inline-block;
+  width: var(--icon-16);
+  height: var(--icon-16);
+  flex: none;
+  vertical-align: -0.15em;
+}
+
+.ph[data-size="20"] {
+  width: var(--icon-20);
+  height: var(--icon-20);
+}
+
+/* Accessible skip link */
+.ds-skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ds-skip-link:focus {
+  position: fixed;
+  top: var(--s-4);
+  left: var(--s-4);
+  z-index: 100;
+  width: auto;
+  height: auto;
+  padding: var(--s-2) var(--s-4);
+  overflow: visible;
+  clip-path: none;
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-family: var(--stack-sans);
+  font-size: var(--t-14);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

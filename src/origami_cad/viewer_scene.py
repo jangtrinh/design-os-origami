@@ -14,8 +14,8 @@ function createFoldScene(model, viewport, caliperMm, onHoverFace) {
   const dir = (c, i, x, y, z) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); return l; };
   cadLights.add(new THREE.AmbientLight(0xffffff, 0.82), dir(0xffffff, 0.28, 1, -1.2, 2));
   studioLights.visible = false;
-  studioLights.add(new THREE.HemisphereLight(0xfafaf8, 0xd8dce4, 0.62),
-    dir(0xfff4e6, 0.92, 1.4, -1.6, 2.2), dir(0xe0ecff, 0.45, -1.8, -0.8, 1.1), dir(0xffffff, 0.55, -0.6, 1.8, 1.4));
+  studioLights.add(new THREE.HemisphereLight(0xf5f4f0, 0x9aa3b0, 0.34),
+    dir(0xfff2dc, 0.70, 2.3, -0.3, 1.7), dir(0xcfe0ff, 0.30, -2.2, -1.0, 0.7), dir(0xffffff, 0.16, -0.4, 1.9, 0.9));
   scene.add(cadLights, studioLights);
 
   const polyOpt = {polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1};
@@ -59,9 +59,9 @@ function createFoldScene(model, viewport, caliperMm, onHoverFace) {
   }
 
   const PRESETS = {
-    fbb: {front: 0xf7f6f2, back: 0xebe5d8, edge: 0xd9d2c3, rough: 0.72, bRough: 0.92, coat: 0.08, cRough: 0.65, sheen: 0x26262a, fleck: 0.04},
+    fbb: {front: 0xf7f6f2, back: 0xebe5d8, edge: 0xc2b9a7, rough: 0.72, bRough: 0.92, coat: 0.08, cRough: 0.65, sheen: 0x26262a, fleck: 0.04},
     kraft: {front: 0xc29b6c, back: 0xaa8154, edge: 0x8b673c, rough: 0.88, bRough: 0.94, coat: 0.0, cRough: 0.8, sheen: 0x3a2e1e, fleck: 0.24},
-    'spot-uv': {front: 0xf3f4f6, back: 0xe3e4e8, edge: 0xc7c9cf, rough: 0.28, bRough: 0.88, coat: 0.95, cRough: 0.1, sheen: 0x1e2024, fleck: 0.02, spotUv: true},
+    'spot-uv': {front: 0xf3f4f6, back: 0xe3e4e8, edge: 0xaab0ba, rough: 0.28, bRough: 0.88, coat: 0.95, cRough: 0.1, sheen: 0x1e2024, fleck: 0.02, spotUv: true},
     greyboard: {front: 0xe6e4dd, back: 0x7c7f86, edge: 0x6b6e75, rough: 0.82, bRough: 0.95, coat: 0.0, cRough: 0.8, sheen: 0x302f2d, fleck: 0.16, linen: true}
   };
   const texCache = new Map();
@@ -113,7 +113,7 @@ function createFoldScene(model, viewport, caliperMm, onHoverFace) {
     for (const m of faceMeshes) m.material = m.userData.faceIdx === activeFace ? [hiMat, base[1], base[2]] : base;
     cadLights.visible = !isStudio; studioLights.visible = isStudio;
     for (const lg of lineGroups) lg.visible = !isStudio;
-    scene.background.setHex(isStudio ? 0xf6f6f8 : 0xffffff);
+    scene.background.setHex(isStudio ? 0xdde1e7 : 0xffffff);
   }
   function setMode(mode) { currentMode = mode === 'studio' ? 'studio' : 'cad'; applyMaterials(true); render(); }
   function setPreset(key) { currentPreset = PRESETS[key] ? key : 'fbb'; if (studioFront) syncStudioParams(); applyMaterials(true); render(); }

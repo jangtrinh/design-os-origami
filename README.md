@@ -37,7 +37,7 @@ Asking a general LLM to draw a packaging dieline produces disconnected SVG lines
 
 | Dimension | Generic AI / Manual Workflow | DESIGN:OS Origami CAD (`DESIGN:OS`) |
 | :--- | :--- | :--- |
-| **Product Coverage** | Single ad-hoc carton sketch | **15 products (17 blanks)** + **102 clean-room specimens** ([gallery](docs/demo/gallery.html)): tuck, hex-petal, diamond, zero-glue tray, gable, pillow, crash-lock, FEFCO 0201/0427, sleeve+tray, food-box, Euro shopping bag, rigid 2-piece box, origami envelope, 1-2-3 bottom |
+| **Product Coverage** | Single ad-hoc carton sketch | **4 families + origami math**: **15 flagship products (17 live blanks)** (`rigid-tree` / `locked-seams-partial`) + **102 clean-room specimens** ([gallery](docs/demo/gallery.html)), explicitly separated from 2 research patterns (`miura-ori`, `deer-base`) and 6 taxonomy archetypes |
 | **Caliper & Allowance** | Zero-thickness lines | Explicit `--thickness`, `--substrate`, and `--allowance-mode` (`heuristic_045t` default or `neutral_axis_arc` opt-in) |
 | **Printer Exchange** | RGB screen drawings rejected by RIPs | Five `/Separation` spots (`CutContour`, `CreaseLine`, `Perforation`, `Bleed`, `GlueArea`) PDF + R2000 `$INSUNITS=4` mm/y-up DXF |
 | **Dual-Mode 3D Viewer** | Fake mockups disconnected from the dieline | Source-derived rigid-panel kinematics (`rigid-tree` / `locked-seams-partial`) with CAD \| Studio material switcher & UV artwork |
@@ -55,32 +55,39 @@ git clone https://github.com/jangtrinh/design-os-origami.git
 cd design-os-origami
 PYTHONPATH=.:src:tests python3 -P -B -m unittest discover -s tests -v
 
-# Generate SVG, R12 DXF, Dual-Mode CAD | Studio HTML viewer, and Studio .obj/.mtl
+# Generate SVG, presentation R12 DXF, 5-spot PDF/DXF, and Dual-Mode HTML
 PYTHONPATH=src python3 -P -B -m origami_cad.cli generate \
-  --type tuck-123-bottom --width 80 --depth 60 --height 110 --thickness 0.5 \
-  --allowance-mode neutral_axis_arc --substrate folding-boxboard-fbb --studio-obj \
+  --type tuck-box --output-dir ./output/tuck
+PYTHONPATH=src python3 -P -B -m origami_cad.cli generate \
+  --type tuck-box --profile printer --output-dir ./output/tuck
+PYTHONPATH=src python3 -P -B -m origami_cad.cli generate \
+  --type tuck-123-bottom --width 80 --depth 60 --height 110 \
+  --thickness 0.5 --allowance-mode neutral_axis_arc \
+  --substrate folding-boxboard-fbb --studio-obj \
   --output-dir ./output/tuck123
 
-# List or export any of the 102 clean-room specimens (see docs/demo/gallery.html)
+# List or export any of the 102 clean-room specimens
 PYTHONPATH=src python3 -P -B -m origami_cad.cli specimen --list
 PYTHONPATH=src python3 -P -B -m origami_cad.cli specimen \
-  --slug euro-style-shopping-bag --profile printer --output-dir ./output/specimen-bag
+  --slug triangle-box --profile printer \
+  --output-dir ./output/specimen-triangle
 ```
 
 ### 2. Build & validate via the declarative skill pipeline
 
 ```bash
-python3 skills/es-origami-cad/build.py --repo-root . \
+python3 -P -B skills/es-origami-cad/build.py --repo-root . \
   --spec skills/es-origami-cad/examples/rigid-2piece-box-printer.json \
   --output-dir /tmp/rigid-box-run
 
-python3 skills/es-origami-cad/validate.py --repo-root . --output-dir /tmp/rigid-box-run
+python3 -P -B skills/es-origami-cad/validate.py --repo-root . \
+  --output-dir /tmp/rigid-box-run
 ```
 
 ### 3. Verify your repository checkout
 
 ```bash
-python3 scripts/self_check.py
+python3 -P -B scripts/self_check.py
 ```
 
 ---
@@ -105,7 +112,7 @@ Every deliverable produced by `design-os-origami` is backed by a deterministic v
 
 <p align="center">
   <a href="docs/assets/origami-cad-promo.mp4"><img src="docs/assets/origami-cad-promo.gif" alt="DESIGN:OS Origami CAD 15-second 120BPM monochrome showreel" width="840"></a><br>
-  <sub><a href="docs/assets/origami-cad-promo.mp4"><b>Download 1080p 60fps Showreel (MP4)</b></a> · <a href="docs/assets/origami-cad-promo.html"><b>Open Pure-Time <code>window.seek(t)</code> HTML</b></a></sub>
+  <sub><a href="docs/assets/origami-cad-promo.mp4"><b>Download 1080p 60fps Showreel (MP4)</b></a> · <a href="docs/assets/origami-cad-promo.html"><b>Open Interactive Film <code>window.seek(t)</code> HTML</b></a></sub>
 </p>
 
 ---
@@ -190,9 +197,9 @@ Browse [`docs/cookbook.md`](docs/cookbook.md) for copy-paste recipes, or run the
 | Command | Environment | What it does |
 | :--- | :--- | :--- |
 | `/doctor` | Claude Code / Codex | Read-only diagnostic check of installed skill paths, manifests, and runtime prerequisites |
-| `python3 scripts/self_check.py` | Terminal / CI | Deterministic offline verification of manifests, skill contracts, and governance files |
-| `python3 -B scripts/skill_contract.py --check && python3 -B scripts/sync_host_bundles.py --check` | Terminal / CI | Verify canonical skill contract and portable host bundle synchronization |
-| `python3 scripts/studio_bridge/sanitize_delivery_assets.py --verify <path>` | Terminal / CI | Verify PNG chunk cleanliness and zero path/internal leaks in delivery assets |
+| `python3 -P -B scripts/self_check.py` | Terminal / CI | Deterministic offline verification of manifests, skill contracts, and governance files |
+| `python3 -P -B scripts/skill_contract.py --check && python3 -P -B scripts/sync_host_bundles.py --check` | Terminal / CI | Verify canonical skill contract and portable host bundle synchronization |
+| `python3 -P -B scripts/studio_bridge/sanitize_delivery_assets.py --verify <path>` | Terminal / CI | Verify PNG chunk cleanliness and zero path/internal leaks in delivery assets |
 
 ---
 
@@ -203,8 +210,8 @@ Browse [`docs/cookbook.md`](docs/cookbook.md) for copy-paste recipes, or run the
 - `python3 -B scripts/self_check.py` exits `0`.
 - `PYTHONPATH=.:src:tests python3 -P -B -m unittest discover -s tests` passes (`366` tests OK, `ezdxf` optional skip=1).
 - `python3 -B scripts/skill_contract.py --check && python3 -B scripts/sync_host_bundles.py --check` exit `0`.
-- `python3 -B scripts/studio_bridge/sanitize_delivery_assets.py --verify docs/` exits `0` (`230` files).
-- `python3 -B scripts/build_public_snapshot.py --output-dir /tmp/origami-snapshot-check` exits `0` (`522` files, `0` leaks, `0` broken local references).
+- `python3 -B scripts/studio_bridge/sanitize_delivery_assets.py --verify docs/` exits `0` (`235` files).
+- `python3 -B scripts/build_public_snapshot.py --output-dir /tmp/origami-snapshot-check` exits `0` (`527` files, `0` leaks, `0` broken local references).
 - `0/102` Möller tri-tri self-piercing and `54/54` glued-tube closure verified across all 102 specimens.
 
 ### Honest limits & when not to use

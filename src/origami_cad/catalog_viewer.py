@@ -9,18 +9,39 @@ from origami_cad.viewer_navigation import with_navigation
 
 
 STYLE = '''
-:root{--paper:#FFFFFF;--ink:#232327;--secondary:#6F6F78;--surface:#F4F4F6;--border:#E0E0E4;--line:#898992}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1120px;margin:auto;padding:24px 20px}h1{font-size:24px;line-height:1.3;margin:12px 0 8px}p{max-width:60ch;color:var(--secondary);font-size:14px}
-.back{display:inline-flex;min-height:44px;align-items:center;color:var(--ink)}.chips{display:flex;flex-wrap:wrap;margin:16px -4px 0}
-.chips a{display:flex;min-height:44px;align-items:center;margin:4px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;color:var(--ink);text-decoration:none;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
-.chips a[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-iframe{display:block;width:100%;height:1100px;border:0}iframe[hidden]{display:none}#selection-status{margin:12px 0 0}
-@media(hover:hover){.chips a:hover:not([aria-current]){background:var(--surface)}}
+:root{
+  --bg:var(--c-canvas,#09090b);--surf:var(--c-surface,#121215);--raised:var(--c-raised,#18181b);
+  --bdr:var(--c-border,#27272a);--bdr2:var(--c-border-strong,#303036);--ink:var(--c-text,#f4f4f5);
+  --sec:var(--c-text-2,#a1a1aa);--acc:var(--c-accent,#fca849);--acc-fg:var(--c-accent-fg,#09090b);
+  --paper:var(--c-paper,#ffffff);color-scheme:dark;font-size:16px
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--stack-sans,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif)}
+body.embed{background:var(--c-surface,#121215)}
+main{max-width:1120px;margin:auto;padding:24px 20px}
+body.embed main{max-width:none;padding:12px}
+body.embed .back,body.embed h1,body.embed .intro-copy,body.embed #selection-status{display:none}
+.ph{display:inline-block;width:16px;height:16px;flex:none;vertical-align:-0.15em}
+h1{font-size:24px;line-height:1.3;margin:12px 0 8px}
+p{max-width:60ch;color:var(--sec);font-size:15px}
+.back{display:inline-flex;min-height:44px;align-items:center;gap:8px;color:var(--ink);font-size:14px;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+body.embed .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--c-border,#27272a)}
+.chips a{display:inline-flex;flex:0 0 auto;min-height:44px;align-items:center;padding:8px 12px;border:1px solid var(--bdr);border-radius:8px;background:var(--surf);color:var(--ink);text-decoration:none;white-space:nowrap;font:500 13px/1.4 var(--stack-mono,ui-monospace,SFMono-Regular,Consolas,monospace)}
+.chips a[aria-current="page"]{background:var(--c-text,#f4f4f5);color:var(--c-canvas,#09090b);border-color:var(--c-text,#f4f4f5);font-weight:600}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+iframe{display:block;width:100%;height:1100px;border:1px solid var(--bdr);border-radius:12px;background:var(--paper)}
+body.embed #blank-viewer{border:1px solid var(--c-border,#27272a);border-radius:8px;background:var(--c-paper,#ffffff)}
+iframe[hidden]{display:none}
+#selection-status{margin:12px 0 8px;font-size:14px;color:var(--sec)}
+@media(hover:hover){.chips a:hover:not([aria-current]){background:var(--raised);border-color:var(--bdr2)}.back:hover{color:var(--acc)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 '''
 
+ARROW_LEFT = '<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>'
+
 SCRIPT = '''
+if (new URLSearchParams(location.search).get('embed') === '1') document.body.classList.add('embed');
 const choices = JSON.parse(document.getElementById('blank-choices').textContent);
 const frame = document.getElementById('blank-viewer'), status = document.getElementById('selection-status');
 const links = [...document.querySelectorAll('[data-model]')];
@@ -83,8 +104,8 @@ def generate_catalog_viewer(entries, output_dir):
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://jangtrinh.github.io/design-os-origami/demo/index.html">
 <title>Choose a blank · DESIGN:OS Origami fold preview</title><style>{STYLE}</style></head>
-<body><main><a class="back" href="../index.html">Back to DESIGN:OS Origami</a>
-<h1>Choose a blank.</h1><p>{len(choices)} blanks · {count} with 3D. Each drawing and preview uses its actual source geometry.</p>
+<body><main><a class="back" href="../index.html">{ARROW_LEFT}Back to DESIGN:OS Origami</a>
+<h1>Choose a blank.</h1><p class="intro-copy">{len(choices)} blanks · {count} with 3D. Each drawing and preview uses its actual source geometry.</p>
 <nav class="chips" aria-label="Choose a blank">{links}</nav>
 <p id="selection-status" role="status" aria-live="polite">Select a blank to inspect.</p>
 <iframe id="blank-viewer" src="{choices[0]['file']}" title="Actual 2D dieline and fold preview" aria-busy="true"></iframe>

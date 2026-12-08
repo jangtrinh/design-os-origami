@@ -122,7 +122,7 @@ def generate_viewer_html(cp: OrigamiCreasePattern, output_path: str) -> str:
   <div class="panes">
     <section class="pane" aria-labelledby="dieline-title">
       <div class="pane-head"><h2 id="dieline-title">2D dieline</h2>
-        <button id="rip-toggle" type="button" aria-pressed="false" title="View pure RIP RGB strokes without presentation contrast overlays">Raw RIP RGB</button>
+        <button id="rip-toggle" type="button" aria-pressed="false" aria-label="View pure RIP RGB strokes without presentation contrast overlays">Raw RIP RGB</button>
       </div>
       <div class="cad-canvas">{_dieline(cp, model)}</div>
       <div class="dieline-legend" aria-hidden="true">
@@ -130,7 +130,7 @@ def generate_viewer_html(cp: OrigamiCreasePattern, output_path: str) -> str:
         <span><i class="swatch" style="border-color:#C81E1E;border-top-style:dashed"></i>Mountain</span>
         <span><i class="swatch" style="border-color:#1E40AF;border-top-style:dotted"></i>Valley</span>
         <span><i class="swatch" style="border-color:#55555E;border-top-style:dashed"></i>Crease</span>
-        <span><i class="swatch" style="border-color:#FF00FF;border-top-style:dotted"></i>Glue</span>
+        <span><i class="swatch swatch-glue"></i>Glue</span>
       </div>
     </section>
     <section class="pane" aria-labelledby="fold-title">
@@ -141,15 +141,15 @@ def generate_viewer_html(cp: OrigamiCreasePattern, output_path: str) -> str:
         </div>
       </div>
       <div id="studio-bar" class="studio-bar" hidden>
-        <label class="field"><span>Stock</span><select id="stock-preset" aria-label="Stock material preset">
-          <option value="fbb">FBB Matte 350g</option>
-          <option value="kraft">Uncoated Kraft</option>
-          <option value="spot-uv">Spot-UV Gloss</option>
-          <option value="greyboard">Greyboard + Wrap</option>
-        </select></label>
+        <div class="field"><span>Stock</span><div id="stock-preset" class="stock-group" role="group" aria-label="Stock material preset">
+          <button type="button" data-stock="fbb" aria-pressed="true">FBB 300g</button>
+          <button type="button" data-stock="kraft" aria-pressed="false">Kraft</button>
+          <button type="button" data-stock="spot-uv" aria-pressed="false">Spot-UV</button>
+          <button type="button" data-stock="greyboard" aria-pressed="false">Greyboard</button>
+        </div></div>
         <label class="file-btn"><span>Artwork UV</span><input id="artwork-input" type="file" accept="image/*"></label>
         <button id="clear-art-btn" type="button" hidden>Clear art</button>
-        <span id="studio-badge" class="pill pill-studio">STUDIO VISUALIZATION · PHYSICAL_FOLD_FIT: NOT VERIFIED</span>
+        <span id="studio-badge" class="studio-note">STUDIO VISUALIZATION · PHYSICAL_FOLD_FIT: NOT VERIFIED</span>
       </div>
       <div class="viewport-wrap">
         <div id="three-viewport" role="group" aria-label="3D fold preview" aria-busy="true"></div>

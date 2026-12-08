@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="canonical" href="https://jangtrinh.github.io/design-os-origami/demo/crash-lock-box.html">
+<head><link rel="canonical" href="https://jangtrinh.github.io/design-os-origami/demo/crash-lock-box.html"><link rel="stylesheet" href="../assets/theme.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CrashLockBox_80x60x100 · Fold preview</title>
@@ -9,23 +9,24 @@
   --paper: #FFFFFF; --ink: #232327; --secondary: #55555E;
   --surface: #F4F4F6; --border: #E0E0E4; --line: #898992;
   --back: #EEF0F4; --mountain: #C81E1E; --valley: #1E40AF;
+  --glue-swatch: #9D174D;
   font-size: 16px;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
-  font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 16px/1.5 var(--stack-sans, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
 }
+.ph { display: inline-block; width: 16px; height: 16px; flex: none; vertical-align: -0.15em; }
 main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 56px; }
-body.embed main { max-width: none; padding: 0; }
+body.embed main { max-width: none; padding: 12px 16px 16px; }
 header { margin-bottom: 20px; }
 body.embed header { margin-bottom: 12px; }
 .back-link {
-  display: inline-flex; align-items: center; min-height: 44px;
-  color: var(--ink); text-decoration: none; font-size: 12px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  color: var(--ink); text-decoration: none; font-size: 14px;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
-.back-link:hover { text-decoration: underline; }
 h1 {
   margin: 0 0 6px; font-size: 20px; font-weight: 600; line-height: 1.3;
   overflow-wrap: anywhere;
@@ -35,48 +36,47 @@ h1 {
 .badge-row:empty { display: none; }
 .pill {
   display: inline-flex; align-items: center; padding: 4px 10px;
-  border-radius: 6px; border: 1px solid var(--border); background: var(--surface);
-  color: var(--ink); font: 500 12px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  border-radius: 8px; border: 1px solid var(--border); background: var(--surface);
+  color: var(--ink); font: 500 13px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 .pill-lock { border-color: #D97706; background: #FFFBEB; color: #78350F; }
-.pill-studio { border-color: var(--line); background: var(--back); color: var(--ink); }
+.pill-studio, .studio-note { border: 0; background: transparent; padding: 2px 0; color: var(--secondary); font: 500 13px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; }
 .panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
 .pane {
-  min-width: 0; border: 1px solid var(--border); border-radius: 12px;
+  min-width: 0; border: 1px solid var(--border); border-radius: 12px; padding: 0;
   overflow: hidden; background: var(--paper); display: flex; flex-direction: column;
 }
 body.embed .pane { border: 0; border-radius: 0; }
 .pane-head {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   flex-wrap: wrap; padding: 8px 12px; border-bottom: 1px solid var(--border);
-  background: var(--paper);
+  border-radius: 11px 11px 0 0; background: var(--paper);
 }
 h2 {
-  margin: 0; padding: 4px; font: 600 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  margin: 0; padding: 4px; font: 600 13px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 .mode-switch { display: inline-flex; gap: 4px; flex-wrap: wrap; }
 .studio-bar {
   display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
   padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--surface);
-  font: 12px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  font: 13px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 .studio-bar[hidden], [hidden] { display: none !important; }
-.field { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink); }
-select {
-  min-height: 44px; padding: 6px 10px; border-radius: 6px;
-  border: 1px solid var(--border); background: var(--paper); color: var(--ink);
-  font: 12px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; cursor: pointer;
-}
+.field { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 44px; color: var(--ink); }
+.stock-group { display: inline-flex; flex-wrap: wrap; gap: 4px; }
 .file-btn {
   display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px;
-  border-radius: 6px; border: 1px solid var(--border); background: var(--paper);
+  border-radius: 8px; border: 1px solid var(--border); background: var(--paper);
   color: var(--ink); cursor: pointer; position: relative; overflow: hidden;
-  font: 12px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  font: 13px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 .file-btn input {
   position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
 }
 .cad-canvas, .viewport-wrap { width: 100%; aspect-ratio: 1 / 1; min-width: 0; position: relative; }
+.viewport-wrap { border-radius: 0 0 11px 11px; overflow: hidden; }
+body.embed .pane-head, body.embed .dieline-legend, body.embed .viewport-wrap { border-radius: 0; }
+body.embed .cad-canvas, body.embed .viewport-wrap { aspect-ratio: 4 / 3; max-height: 350px; }
 .cad-canvas { padding: 16px; display: flex; align-items: center; justify-content: center; }
 .cad-canvas svg { width: 100%; height: 100%; fill: none; stroke-width: 0.9; }
 .cad-canvas svg:not(.raw-rgb) line[data-fold="mountain"] {
@@ -93,33 +93,32 @@ select {
 .dieline-face.is-active { fill: rgba(30, 64, 175, 0.14); }
 .dieline-legend {
   display: flex; flex-wrap: wrap; gap: 10px 14px; padding: 8px 12px;
-  border-top: 1px solid var(--border); color: var(--secondary);
-  font: 12px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  border-top: 1px solid var(--border); border-radius: 0 0 11px 11px; color: var(--secondary);
+  font: 13px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 .swatch {
   display: inline-block; width: 14px; height: 0; border-top: 2px solid;
   vertical-align: middle; margin-right: 5px;
 }
-#three-viewport { width: 100%; height: 100%; overflow: hidden; position: relative; }
+.swatch-glue { border-color: var(--glue-swatch); border-top-style: dotted; }
+#three-viewport { width: 100%; height: 100%; overflow: hidden; position: relative; border-radius: inherit; }
 #three-viewport canvas {
-  display: block; width: 100%; height: 100%; touch-action: none; cursor: grab;
+  display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; border-radius: inherit;
 }
 #three-viewport canvas:active { cursor: grabbing; }
 .cam-hud {
-  position: absolute; right: 10px; bottom: 10px; z-index: 2;
-  display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 20px);
+  position: absolute; right: 12px; bottom: 12px; z-index: 2;
+  display: flex; flex-wrap: wrap; gap: 4px; max-width: calc(100% - 24px);
 }
-.cam-hud button {
-  background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(4px);
-}
+.cam-hud button { background: var(--paper); border-radius: 8px; }
 .controls {
   display: flex; align-items: center; gap: 12px; margin-top: 18px;
-  font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 #fold-slider {
   --progress: 0%; flex: 1; min-width: 80px; height: 44px;
   display: flex; align-items: center; cursor: pointer; touch-action: none;
-  padding: 0 8px; border-radius: 6px;
+  padding: 0 8px; border-radius: 8px;
 }
 .slider-track { display: block; position: relative; height: 2px; width: 100%; background: var(--line); }
 .slider-fill { display: block; height: 2px; width: var(--progress); background: var(--ink); }
@@ -130,19 +129,20 @@ select {
 }
 #fold-percent { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
 button {
-  min-height: 44px; min-width: 44px; padding: 6px 12px; border-radius: 6px;
+  min-height: 44px; min-width: 44px; padding: 6px 12px; border-radius: 8px;
   border: 1px solid var(--border); background: var(--surface); color: var(--ink);
-  font: 12px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; cursor: pointer;
+  font: 13px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; cursor: pointer;
 }
 button:active:enabled, button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 button:disabled { color: var(--secondary); opacity: 0.65; cursor: default; }
 #fold-slider[aria-disabled="true"] { opacity: 0.55; cursor: default; }
 @media (hover: hover) {
+  .back-link:hover { text-decoration: underline; }
   button:hover:enabled:not([aria-pressed="true"]), .file-btn:hover { background: var(--back); border-color: var(--line); }
   #fold-slider:hover:not([aria-disabled="true"]) .slider-thumb { background: var(--surface); }
   .dieline-face:hover { fill: rgba(30, 64, 175, 0.12); }
 }
-button:focus-visible, select:focus-visible, .file-btn:focus-within, #fold-slider:focus-visible,
+button:focus-visible, .file-btn:focus-within, #fold-slider:focus-visible,
 .back-link:focus-visible, #three-viewport canvas:focus-visible {
   outline: 2px solid var(--ink); outline-offset: 2px;
 }
@@ -155,10 +155,10 @@ button:focus-visible, select:focus-visible, .file-btn:focus-within, #fold-slider
 }
 @media (max-width: 640px) {
   main { padding: 14px 12px 32px; }
-  body.embed main { padding: 0; }
+  body.embed main { padding: 12px; }
   .controls { flex-wrap: wrap; }
   #fold-slider { flex: 1 1 100%; order: -1; min-width: 0; }
-  .cam-hud { right: 8px; bottom: 8px; gap: 4px; }
+  .cam-hud { right: 12px; bottom: 12px; gap: 4px; }
   .cam-hud button { padding: 4px 10px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; transition: none !important; } }
@@ -172,7 +172,7 @@ body.embed .back-link { display: none; }
   <div class="panes">
     <section class="pane" aria-labelledby="dieline-title">
       <div class="pane-head"><h2 id="dieline-title">2D dieline</h2>
-        <button id="rip-toggle" type="button" aria-pressed="false" title="View pure RIP RGB strokes without presentation contrast overlays">Raw RIP RGB</button>
+        <button id="rip-toggle" type="button" aria-pressed="false" aria-label="View pure RIP RGB strokes without presentation contrast overlays">Raw RIP RGB</button>
       </div>
       <div class="cad-canvas"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2D dieline" viewBox="-14.795 -50.93 325.48999999999995 225.94999999999999">
 <defs><pattern id="glue-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M 0 0 V 6" stroke="#FF00FF" stroke-width="1" stroke-opacity="0.4" vector-effect="non-scaling-stroke"/></pattern></defs>
@@ -252,7 +252,7 @@ body.embed .back-link { display: none; }
         <span><i class="swatch" style="border-color:#C81E1E;border-top-style:dashed"></i>Mountain</span>
         <span><i class="swatch" style="border-color:#1E40AF;border-top-style:dotted"></i>Valley</span>
         <span><i class="swatch" style="border-color:#55555E;border-top-style:dashed"></i>Crease</span>
-        <span><i class="swatch" style="border-color:#FF00FF;border-top-style:dotted"></i>Glue</span>
+        <span><i class="swatch swatch-glue"></i>Glue</span>
       </div>
     </section>
     <section class="pane" aria-labelledby="fold-title">
@@ -263,15 +263,15 @@ body.embed .back-link { display: none; }
         </div>
       </div>
       <div id="studio-bar" class="studio-bar" hidden>
-        <label class="field"><span>Stock</span><select id="stock-preset" aria-label="Stock material preset">
-          <option value="fbb">FBB Matte 350g</option>
-          <option value="kraft">Uncoated Kraft</option>
-          <option value="spot-uv">Spot-UV Gloss</option>
-          <option value="greyboard">Greyboard + Wrap</option>
-        </select></label>
+        <div class="field"><span>Stock</span><div id="stock-preset" class="stock-group" role="group" aria-label="Stock material preset">
+          <button type="button" data-stock="fbb" aria-pressed="true">FBB 300g</button>
+          <button type="button" data-stock="kraft" aria-pressed="false">Kraft</button>
+          <button type="button" data-stock="spot-uv" aria-pressed="false">Spot-UV</button>
+          <button type="button" data-stock="greyboard" aria-pressed="false">Greyboard</button>
+        </div></div>
         <label class="file-btn"><span>Artwork UV</span><input id="artwork-input" type="file" accept="image/*"></label>
         <button id="clear-art-btn" type="button" hidden>Clear art</button>
-        <span id="studio-badge" class="pill pill-studio">STUDIO VISUALIZATION · PHYSICAL_FOLD_FIT: NOT VERIFIED</span>
+        <span id="studio-badge" class="studio-note">STUDIO VISUALIZATION · PHYSICAL_FOLD_FIT: NOT VERIFIED</span>
       </div>
       <div class="viewport-wrap">
         <div id="three-viewport" role="group" aria-label="3D fold preview" aria-busy="true"></div>
@@ -453,8 +453,8 @@ function createFoldScene(model, viewport, caliperMm, onHoverFace) {
   const dir = (c, i, x, y, z) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); return l; };
   cadLights.add(new THREE.AmbientLight(0xffffff, 0.82), dir(0xffffff, 0.28, 1, -1.2, 2));
   studioLights.visible = false;
-  studioLights.add(new THREE.HemisphereLight(0xfafaf8, 0xd8dce4, 0.62),
-    dir(0xfff4e6, 0.92, 1.4, -1.6, 2.2), dir(0xe0ecff, 0.45, -1.8, -0.8, 1.1), dir(0xffffff, 0.55, -0.6, 1.8, 1.4));
+  studioLights.add(new THREE.HemisphereLight(0xf5f4f0, 0x9aa3b0, 0.34),
+    dir(0xfff2dc, 0.70, 2.3, -0.3, 1.7), dir(0xcfe0ff, 0.30, -2.2, -1.0, 0.7), dir(0xffffff, 0.16, -0.4, 1.9, 0.9));
   scene.add(cadLights, studioLights);
 
   const polyOpt = {polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1};
@@ -498,9 +498,9 @@ function createFoldScene(model, viewport, caliperMm, onHoverFace) {
   }
 
   const PRESETS = {
-    fbb: {front: 0xf7f6f2, back: 0xebe5d8, edge: 0xd9d2c3, rough: 0.72, bRough: 0.92, coat: 0.08, cRough: 0.65, sheen: 0x26262a, fleck: 0.04},
+    fbb: {front: 0xf7f6f2, back: 0xebe5d8, edge: 0xc2b9a7, rough: 0.72, bRough: 0.92, coat: 0.08, cRough: 0.65, sheen: 0x26262a, fleck: 0.04},
     kraft: {front: 0xc29b6c, back: 0xaa8154, edge: 0x8b673c, rough: 0.88, bRough: 0.94, coat: 0.0, cRough: 0.8, sheen: 0x3a2e1e, fleck: 0.24},
-    'spot-uv': {front: 0xf3f4f6, back: 0xe3e4e8, edge: 0xc7c9cf, rough: 0.28, bRough: 0.88, coat: 0.95, cRough: 0.1, sheen: 0x1e2024, fleck: 0.02, spotUv: true},
+    'spot-uv': {front: 0xf3f4f6, back: 0xe3e4e8, edge: 0xaab0ba, rough: 0.28, bRough: 0.88, coat: 0.95, cRough: 0.1, sheen: 0x1e2024, fleck: 0.02, spotUv: true},
     greyboard: {front: 0xe6e4dd, back: 0x7c7f86, edge: 0x6b6e75, rough: 0.82, bRough: 0.95, coat: 0.0, cRough: 0.8, sheen: 0x302f2d, fleck: 0.16, linen: true}
   };
   const texCache = new Map();
@@ -552,7 +552,7 @@ function createFoldScene(model, viewport, caliperMm, onHoverFace) {
     for (const m of faceMeshes) m.material = m.userData.faceIdx === activeFace ? [hiMat, base[1], base[2]] : base;
     cadLights.visible = !isStudio; studioLights.visible = isStudio;
     for (const lg of lineGroups) lg.visible = !isStudio;
-    scene.background.setHex(isStudio ? 0xf6f6f8 : 0xffffff);
+    scene.background.setHex(isStudio ? 0xdde1e7 : 0xffffff);
   }
   function setMode(mode) { currentMode = mode === 'studio' ? 'studio' : 'cad'; applyMaterials(true); render(); }
   function setPreset(key) { currentPreset = PRESETS[key] ? key : 'fbb'; if (studioFront) syncStudioParams(); applyMaterials(true); render(); }
@@ -646,7 +646,8 @@ function createFoldScene(model, viewport, caliperMm, onHoverFace) {
   const svgEl = document.querySelector('.cad-canvas svg');
   const modeBtns = Array.from(document.querySelectorAll('[data-mode]'));
   const studioBar = document.getElementById('studio-bar');
-  const stockSelect = document.getElementById('stock-preset');
+  const stockGroup = document.getElementById('stock-preset');
+  const stockBtns = stockGroup ? Array.from(stockGroup.querySelectorAll('[data-stock]')) : [];
   const artInput = document.getElementById('artwork-input');
   const clearArtBtn = document.getElementById('clear-art-btn');
   const facePolys = Array.from(document.querySelectorAll('.dieline-face[data-face-idx]'));
@@ -687,8 +688,7 @@ function createFoldScene(model, viewport, caliperMm, onHoverFace) {
     if (scene) scene.stop();
     pause(); slider.setAttribute('aria-disabled', 'true'); slider.tabIndex = -1;
     play.disabled = true; reset.disabled = true;
-    document.querySelectorAll('[data-view],[data-mode]').forEach(btn => { btn.disabled = true; });
-    if (stockSelect) stockSelect.disabled = true;
+    document.querySelectorAll('[data-view],[data-mode],[data-stock]').forEach(btn => { btn.disabled = true; });
     if (artInput) artInput.disabled = true;
     if (clearArtBtn) clearArtBtn.disabled = true;
     const canvas = viewport.querySelector('canvas');
@@ -731,8 +731,12 @@ function createFoldScene(model, viewport, caliperMm, onHoverFace) {
     if (studioBar) studioBar.hidden = !isStudio;
     scene.setMode(mode);
   }
+  function applyPreset(key) {
+    for (const btn of stockBtns) btn.setAttribute('aria-pressed', String(btn.dataset.stock === key));
+    if (scene) scene.setPreset(key);
+  }
   for (const btn of modeBtns) btn.addEventListener('click', () => applyMode(btn.dataset.mode));
-  if (stockSelect) stockSelect.addEventListener('change', () => scene.setPreset(stockSelect.value));
+  for (const btn of stockBtns) btn.addEventListener('click', () => applyPreset(btn.dataset.stock));
   if (artInput) {
     artInput.addEventListener('change', () => {
       const file = artInput.files && artInput.files[0];
@@ -809,7 +813,7 @@ function createFoldScene(model, viewport, caliperMm, onHoverFace) {
   });
   reset.addEventListener('click', () => { pause(); setValue(0); });
   document.addEventListener('keydown', event => {
-    if (failed || event.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(event.target.tagName)) return;
+    if (failed || event.target && ['INPUT', 'TEXTAREA'].includes(event.target.tagName)) return;
     if (event.key === 'm' || event.key === 'M') {
       const next = modeBtns.find(b => b.getAttribute('aria-pressed') === 'false')?.dataset.mode || 'cad';
       applyMode(next);

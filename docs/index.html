@@ -2,15 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DESIGN:OS Origami — Parametric packaging dielines and fold previews</title>
+  <meta name="description" content="DESIGN:OS Origami generates 15 parametric packaging products (17 blanks), 102 clean-room specimens (Series I &amp; II), five-spot printer PDF/DXF exchange files, Dual-Mode CAD/Studio 3D previews, and an optional Blender 5.2+ 7-substrate Studio bridge from pure Python stdlib.">
+  <meta name="theme-color" content="#09090b">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://jangtrinh.github.io/design-os-origami/">
+  <link rel="alternate" type="text/plain" href="https://jangtrinh.github.io/design-os-origami/llms.txt" title="LLM documentation">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DESIGN:OS Origami — Parametric packaging dielines and fold previews</title>
-  <meta name="description" content="DESIGN:OS Origami generates 15 parametric packaging products (17 blanks), 102 clean-room specimens (Series I &amp; II), five-spot printer PDF/DXF exchange files, Dual-Mode CAD/Studio 3D previews, and an optional Blender 5.2+ 7-substrate Studio bridge from pure Python stdlib.">
-  <meta name="theme-color" content="#FFFFFF">
-  <link rel="canonical" href="https://jangtrinh.github.io/design-os-origami/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DESIGN:OS Origami">
   <meta property="og:title" content="DESIGN:OS Origami — 17 blanks. 17 with 3D.">
@@ -25,7 +27,6 @@
   <meta name="twitter:description" content="DESIGN:OS Origami generates 15 parametric packaging products (17 blanks), 102 clean-room specimens (Series I &amp; II), five-spot printer PDF/DXF exchange files, Dual-Mode CAD/Studio 3D previews, and an optional Blender 5.2+ 7-substrate Studio bridge from pure Python stdlib.">
   <meta name="twitter:image" content="https://jangtrinh.github.io/design-os-origami/images/cover.png">
   <meta name="twitter:image:alt" content="Unified Dieline and Lit 3D Carton technical showcase for DESIGN:OS Origami">
-  <link rel="stylesheet" href="assets/site.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,7 +39,12 @@
       "codeRepository": "https://github.com/jangtrinh/design-os-origami",
       "programmingLanguage": "Python",
       "runtimePlatform": "Python >=3.10",
-      "license": "https://polyformproject.org/licenses/shield/1.0.0"
+      "license": "https://polyformproject.org/licenses/shield/1.0.0",
+      "author": {
+        "@type": "Person",
+        "name": "jangtrinh",
+        "url": "https://www.jang.work/"
+      }
     },
     {
       "@type": "FAQPage",
@@ -48,7 +54,7 @@
           "name": "What does DESIGN:OS Origami generate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It generates 15 flagship parametric packaging products across 17 separate SVG and presentation R12 DXF blanks (generate --type), plus 102 clean-room packaging specimens (specimen --slug, Series I: 50 / Series II: 52 across Shopping Bags 13, Rigid Boxes 24, Folding Boxes 56, Gift Card Carriers 9), standalone Dual-Mode CAD/Studio 2D/3D viewers, optional Blender 5.2+ 7-substrate Studio OBJ exports, and a separate printer profile with five-spot PDF and R2000 mm/y-up DXF. Two-piece products (sleeve-tray and rigid-2piece-box) export two independently named blanks. Miura-ori and deer-base are presentation-only research patterns."
+            "text": "It generates 15 flagship products as 17 SVG and R12 DXF blanks (generate --type), plus 102 clean-room specimens (specimen --slug across Series I: 50 and Series II: 52), Dual-Mode 2D/3D viewers, opt-in Blender 5.2+ Studio OBJ exports, and five-spot printer PDFs and R2000 DXFs. Miura-ori and deer-base are presentation-only research patterns."
           }
         },
         {
@@ -56,7 +62,7 @@
           "name": "Which cartons have a 3D fold preview?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "All 17 flagship catalogue blanks (generate --type) and all 102 clean-room specimens (specimen --slug, Series I: 50 / Series II: 52 across Shopping Bags 13, Rigid Boxes 24, Folding Boxes 56, Gift Card Carriers 9) ship with qualified source-derived Dual-Mode 3D previews. In the 17 flagship blanks, 14 articulate via a rigid spanning tree (rigid-tree) and 3 (diamond-box, zero-glue-tray, crash-lock-box) use coordinated locked-seams-partial previews. Across the 102 clean-room specimens, geometry gates verify 0/102 Möller tri-tri self-piercing and 0.00 mm glued-tube seam closure. Availability depends on the generated geometry; it does not prove physical fold or fit."
+            "text": "All 17 flagship blanks and all 102 clean-room specimens (13 Shopping Bags, 24 Rigid Boxes, 56 Folding Boxes, 9 Gift Card Carriers) include source-derived Dual-Mode 3D previews: 14 flagship blanks use rigid-tree articulation, 3 (diamond-box, zero-glue-tray, crash-lock-box) use locked-seams-partial, and 102/102 pass 0 self-piercing and 0.00 mm tube-closure checks."
           }
         },
         {
@@ -69,10 +75,10 @@
         },
         {
           "@type": "Question",
-          "name": "How do bend allowance modes differ?",
+          "name": "How do bend allowance modes work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The default heuristic_045t computes 0.45 * caliper at 90 degrees for baseline carton compatibility. The opt-in neutral_axis_arc mode computes radians * (R + K * caliper), which is 57.1% larger at 0.5 mm caliper and R=0."
+            "text": "Default heuristic_045t applies 0.45 * caliper at 90 degrees for baseline carton compatibility. Passing --allowance-mode neutral_axis_arc switches to arc geometry rad * (R + K * caliper), which adds 57.1% allowance at 0.5 mm caliper and R=0."
           }
         },
         {
@@ -85,10 +91,10 @@
         },
         {
           "@type": "Question",
-          "name": "What are the license and browser requirements?",
+          "name": "What are the licence and browser requirements?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Original repository work is licensed under PolyForm Shield 1.0.0 (free to use and modify, including for paid work; you may not resell it or ship a competing product from it); third-party references retain their own rights. The static landing page has no analytics, cookies or widgets. The embedded viewer requires JavaScript, WebGL and the pinned Three.js r128 script; its 2D dieline remains available when 3D cannot load."
+            "text": "Original repository work is source-available under PolyForm Shield 1.0.0 (free to use and modify, including commercial projects; you may not resell it or ship a competing product); third-party works keep their own licences. This static page uses zero analytics, cookies or external widgets. The 3D viewer needs JavaScript, WebGL and pinned Three.js r128; 2D dielines always load."
           }
         }
       ]
@@ -96,405 +102,989 @@
   ]
 }
 </script>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="ds-skip-link" href="#main">Skip to content</a>
+
   <header class="masthead wrap">
-    <a class="brand" href="#top">DESIGN:OS Origami</a>
-    <nav aria-label="Main navigation"><a href="#models">17 Blanks</a><a href="demo/gallery.html">102 Specimens</a><a href="#preview">Fold preview</a><a href="#printer">Printer handoff</a><a href="#quickstart">Quickstart</a><a href="https://github.com/jangtrinh/design-os-origami">GitHub</a></nav>
+    <div class="brand-lockup">
+      <a class="brand-home" href="https://www.jang.work/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=design-os-origami">
+        <img src="logo.png" width="32" height="32" alt="design:os by Jang" onerror="this.onerror=null;this.hidden=true">
+        <span>JANG<sup>®</sup></span>
+      </a>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <a class="brand-repo" href="#top">DESIGN:OS origami</a>
+    </div>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-pill" href="#models">17 Blanks</a>
+      <a class="nav-pill" href="#specimens">102 Specimens</a>
+      <a class="nav-pill" href="#printer">Printer</a>
+      <a class="nav-pill" href="#showreel">Showreel</a>
+      <a class="nav-pill" href="#quickstart">Quickstart</a>
+      <a class="nav-pill" href="https://github.com/jangtrinh/design-os-origami">
+        <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
+        <span>GitHub</span>
+        <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+      </a>
+    </nav>
   </header>
+
   <main id="main" class="wrap">
+    <!-- BAND 1: ILLUMINATED STUDIO HERO -->
     <section class="hero" aria-labelledby="proposition">
-      <h1 id="proposition"><span>17 blanks.</span> <span>17 with 3D.</span></h1>
-      <figure class="hero-showcase">
-        <img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="images/cover.png" width="1600" height="900" fetchpriority="high" alt="Unified Dieline and Lit 3D Carton technical showcase for DESIGN:OS Origami">
-        <figcaption><span>Dieline × Lit 3D Carton · Source-derived planar extraction + Studio Material preview</span><span>≤ 0.5 mm continuity gate · Physical fold/fit: NOT VERIFIED</span></figcaption>
+      <figure class="ds-card hero-plate">
+        <div class="capture-stage">
+          <img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="images/cover.png" width="1600" height="900" fetchpriority="high" alt="Unified Dieline and Lit 3D Carton technical showcase for DESIGN:OS Origami">
+        </div>
+        <figcaption class="plate-caption">
+          <span>Dieline × Lit 3D Carton · Source-derived planar extraction</span>
+          <span>≤ 0.5 mm continuity gate · Physical fold/fit unverified</span>
+        </figcaption>
       </figure>
-      <div class="hero-copy">
-        <p>DESIGN:OS Origami generates 15 flagship packaging products (17 blanks) and 102 clean-room specimens across Series I &amp; II, with five-spot printer exchange files, Dual-Mode CAD/Studio 3D previews, and optional Blender 5.2+ Studio export from pure Python stdlib.</p>
-        <p class="facts-inline"><span>15 flagship · 17 blanks</span> · <span>102 clean-room specimens</span> · <span>7 Studio substrates</span> · <span>Python ≥3.10</span> · <span>PolyForm Shield 1.0.0</span></p>
-        <div class="actions"><a class="button" href="#preview">Try the 17 CAD Blanks</a><a class="button button-secondary" href="demo/gallery.html">Explore 102 Specimens</a></div>
+      <div class="hero-overlay">
+        <p class="hero-datum">
+          <svg class="cad-reticle" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 10V1H10M4 7H10M7 4V10" stroke="#55555E" stroke-width="1.25" stroke-linecap="square"/></svg>
+          <span class="eyebrow-tick" aria-hidden="true"></span>
+          <span>0,0 · K=0.33 · 0.45t · PARAMETRIC CAD</span>
+        </p>
+        <h1 id="proposition"><span>17 blanks.</span> <span>17 with 3D.</span></h1>
+      </div>
+
+      <div class="hero-bar">
+        <p class="hero-lede">15 products (17 blanks) and 102 specimens with 5-spot PDFs, 3D fold previews, and Blender 5.2+ Studio export.</p>
+        <p class="badges">
+          <img src="https://img.shields.io/badge/licence-PolyForm_Shield_1.0.0-202020?style=for-the-badge&amp;labelColor=09090b" alt="Licence: PolyForm Shield 1.0.0" height="28" onerror="this.onerror=null;this.hidden=true">
+          <img src="https://img.shields.io/badge/stdlib-pure_Python_%E2%89%A53.10-202020?style=for-the-badge&amp;labelColor=09090b" alt="Pure Python 3.10+ stdlib" height="28" onerror="this.onerror=null;this.hidden=true">
+          <img src="https://img.shields.io/badge/specimens-102_clean--room-202020?style=for-the-badge&amp;labelColor=09090b" alt="102 Clean-Room Specimens" height="28" onerror="this.onerror=null;this.hidden=true">
+          <img src="https://img.shields.io/badge/telemetry-zero-202020?style=for-the-badge&amp;labelColor=09090b" alt="Zero telemetry" height="28" onerror="this.onerror=null;this.hidden=true">
+        </p>
+        <nav class="actions" aria-label="Primary actions">
+          <a class="btn btn-accent" href="#preview">
+            <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg>
+            <span>Try the 17 CAD Blanks</span>
+          </a>
+          <a class="btn" href="demo/gallery.html">
+            <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></svg>
+            <span>Explore 102 Specimens</span>
+          </a>
+        </nav>
       </div>
     </section>
-    <dl class="facts" aria-label="Project facts">
-      <div><dt>Parametric catalogue</dt><dd>15 flagship · 17 blanks</dd></div>
-      <div><dt>Clean-room library</dt><dd>102 specimens (Series I &amp; II)</dd></div>
-      <div><dt>3D geometry gates</dt><dd>0/102 piercing · 0.00 mm tube</dd></div>
-      <div><dt>Printer profile</dt><dd>5-spot PDF · R2000 mm DXF</dd></div>
-      <div><dt>Studio Runtime 2</dt><dd>7 substrates · Blender 5.2+</dd></div>
-      <div><dt>Verification</dt><dd>366 tests · zero telemetry</dd></div>
-    </dl>
+
+    <!-- BAND 2: FACTS INSTRUMENT STRIP -->
+    <section class="facts-band" aria-label="Project specifications">
+      <dl class="facts">
+        <div>
+          <dt><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z"/></svg>Parametric catalogue</dt>
+          <dd>15 flagship · 17 blanks</dd>
+        </div>
+        <div>
+          <dt><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></svg>Clean-room library</dt>
+          <dd>102 specimens (Series I &amp; II)</dd>
+        </div>
+        <div>
+          <dt><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg>3D geometry gates</dt>
+          <dd>0/102 piercing · 0.00 mm tube</dd>
+        </div>
+        <div>
+          <dt><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M214.67,72H200V40a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8V72H41.33C27.36,72,16,82.77,16,96v80a8,8,0,0,0,8,8H56v32a8,8,0,0,0,8,8H192a8,8,0,0,0,8-8V184h32a8,8,0,0,0,8-8V96C240,82.77,228.64,72,214.67,72ZM72,48H184V72H72ZM184,208H72V160H184Zm40-40H200V152a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8v16H32V96c0-4.41,4.19-8,9.33-8H214.67c5.14,0,9.33,3.59,9.33,8Zm-24-52a12,12,0,1,1-12-12A12,12,0,0,1,200,116Z"/></svg>Printer profile</dt>
+          <dd>5-spot PDF · R2000 mm DXF</dd>
+        </div>
+        <div>
+          <dt><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg>Blender Studio Export</dt>
+          <dd>7 substrates · Blender 5.2+</dd>
+        </div>
+        <div>
+          <dt><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z"/></svg>Licence &amp; telemetry</dt>
+          <dd><a href="https://github.com/jangtrinh/design-os-origami/blob/main/LICENSE">PolyForm Shield 1.0.0</a> · zero telemetry</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- BAND 3: COMMON SOURCE HAIRLINE REGISTER -->
     <section class="section" id="blank" aria-labelledby="blank-title">
-      <div class="section-head"><h2 id="blank-title">The blank is the common source.</h2><p>A dieline, a printer exchange sheet and a 3D folding view need to describe the exact same planar geometry. Start with one closed contour and follow its paths through every output.</p></div>
-      <p class="topology-note">Topology validation enforces one closed CUT contour, vertex-connected folds, and valid slit attachments. Structural checks never substitute for physical prototyping.</p>
-      <ol class="pipeline">
-        <li><span class="step">1 / Dieline &amp; Allowance</span><h3>Compute exact nets.</h3><p>Generate 15 flagship products (17 separate SVG and presentation R12 DXF blanks) plus 102 clean-room specimens using explicit <code>0.45t</code> or <code>neutral_axis_arc</code> bend allowances.</p></li>
-        <li><span class="step">2 / Printer Handoff</span><h3>Separate the spots.</h3><p>Export a five-spot printer PDF (<code>CutContour</code>, <code>CreaseLine</code>, <code>Perforation</code>, <code>Bleed</code>, <code>GlueArea</code>) at 1 pt with 3 mm bleed and R2000 mm/y-up DXF.</p></li>
-        <li><span class="step">3 / Dual-Mode 3D Fold</span><h3>Inspect every hinge.</h3><p>Inspect source-extracted caliper geometry in CAD wireframe or 7 paperboard substrates in Studio Material presets, plus optional Blender 5.2+ Cycles Studio OBJ export.</p></li>
-      </ol>
-    </section>
-    <section class="section" id="models" aria-labelledby="models-title">
-      <div class="section-head"><h2 id="models-title">4 families + origami math.<br>15 products. 17 blanks.</h2><p>Filter live parametric CAD specimens alongside presentation-only origami research patterns and unbuilt reference archetypes—never conflated with working generators.</p></div>
-      <div class="family-tabs" role="tablist" aria-label="Filter specimen explorer by packaging family">
-        <button type="button" class="family-tab" role="tab" aria-selected="true" data-filter="all">All specimens (17 live · 2 research · 6 ref)</button>
-        <button type="button" class="family-tab" role="tab" aria-selected="false" data-filter="folding-cartons">1 · Folding Cartons</button>
-        <button type="button" class="family-tab" role="tab" aria-selected="false" data-filter="corrugated-fefco">2 · Corrugated FEFCO</button>
-        <button type="button" class="family-tab" role="tab" aria-selected="false" data-filter="bags-rigid">3 · Bags &amp; Rigid</button>
-        <button type="button" class="family-tab" role="tab" aria-selected="false" data-filter="origami-math">4 · Zero-Glue &amp; Origami Math</button>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Single planar truth</p>
+          <h2 id="blank-title">The blank is the common source.</h2>
+        </div>
+        <p>A dieline, a printer exchange sheet and a 3D folding view need to describe the exact same planar geometry. Start with one closed contour and trace its paths through every output.</p>
       </div>
-      <p id="explorer-status" class="explorer-status" role="status" aria-live="polite">Showing all 25 entries: 17 live parametric CAD blanks, 2 research patterns (no 3D), and 6 reference archetypes (no generator yet).</p>
-      <ul class="gallery">
-        <li class="model" data-model="tuck-box" data-family="folding-cartons" data-kind="live">
-          <a href="assets/models/tuck-box.svg" aria-label="Open full Tuck box dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/tuck-box.svg" alt="Tuck box full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-ref">rigid-tree</span></div>
+      <div class="register">
+        <div class="register-row">
+          <svg class="ph" data-size="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M215.12,123.64a8,8,0,1,0-14.24-7.28,79.58,79.58,0,0,1-33.08,33.5l-16.58-37.32A40,40,0,0,0,136,40.8V24a8,8,0,0,0-16,0V40.8a40,40,0,0,0-15.22,71.74L56.69,220.75a8,8,0,1,0,14.62,6.5l25.14-56.56A95.48,95.48,0,0,0,128,176a99.13,99.13,0,0,0,31.6-5.21l25.09,56.46a8,8,0,0,0,14.62-6.5l-25-56.25A95.81,95.81,0,0,0,215.12,123.64ZM128,56a24,24,0,1,1-24,24A24,24,0,0,1,128,56Zm0,104a79.52,79.52,0,0,1-25-4l16.42-36.94a39.81,39.81,0,0,0,17.2,0l16.48,37.06A83.21,83.21,0,0,1,128,160Z"/></svg>
+          <h3>Dieline &amp; Allowance</h3>
+          <p>Generate 15 flagship products (17 separate SVG and presentation R12 DXF blanks) plus 102 clean-room specimens using explicit <code>0.45t</code> or <code>neutral_axis_arc</code> bend allowances.</p>
+        </div>
+        <div class="register-row">
+          <svg class="ph" data-size="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M214.67,72H200V40a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8V72H41.33C27.36,72,16,82.77,16,96v80a8,8,0,0,0,8,8H56v32a8,8,0,0,0,8,8H192a8,8,0,0,0,8-8V184h32a8,8,0,0,0,8-8V96C240,82.77,228.64,72,214.67,72ZM72,48H184V72H72ZM184,208H72V160H184Zm40-40H200V152a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8v16H32V96c0-4.41,4.19-8,9.33-8H214.67c5.14,0,9.33,3.59,9.33,8Zm-24-52a12,12,0,1,1-12-12A12,12,0,0,1,200,116Z"/></svg>
+          <h3>Printer Handoff</h3>
+          <p>Export a five-spot printer PDF (<code>CutContour</code>, <code>CreaseLine</code>, <code>Perforation</code>, <code>Bleed</code>, <code>GlueArea</code>) at 1 pt with 3 mm bleed and R2000 mm/y-up DXF coordinates.</p>
+        </div>
+        <div class="register-row">
+          <svg class="ph" data-size="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg>
+          <h3>Dual-Mode 3D Fold &amp; Studio</h3>
+          <p>Inspect source-extracted caliper geometry in CAD wireframe or 7 paperboard substrates in Studio Material presets, plus optional Blender 5.2+ Cycles Studio OBJ export.</p>
+        </div>
+      </div>
+      <p class="topology-note">Topology validation enforces one closed CUT contour, vertex-connected folds, and valid slit attachments. Structural checks never substitute for physical prototyping.</p>
+    </section>
+
+    <!-- BAND 4: CURATED 4-FAMILY SHOWCASE + 17-ROW CAD INDEX + 102-SPECIMEN SPLIT -->
+    <section class="section" id="models" aria-labelledby="models-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">4 packaging families</p>
+          <h2 id="models-title">4 families + origami math.<br>15 products. 17 blanks.</h2>
+        </div>
+        <p>Inspect one curated dieline plate from each packaging family, filter all 17 live CAD generators in the hairline index below, and separate working generators from research patterns.</p>
+      </div>
+
+      <!-- 4 Curated Family Showcase Plates (2x2) -->
+      <div class="featured-plates" aria-label="Featured family dieline plates">
+        <figure class="ds-card featured-plate">
+          <a href="assets/models/tuck-box.svg" aria-label="Inspect full Tuck box SVG dieline">
+            <img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/tuck-box.svg" alt="Tuck box planar dieline plate" width="640" height="400" loading="lazy">
+          </a>
+          <figcaption class="plate-meta">
+            <div class="plate-meta-head">
+              <span class="plate-family">1 · Folding Cartons</span>
+              <span class="plate-spec">rigid-tree · 12 seams</span>
+            </div>
             <h3>Tuck box</h3>
-            <p class="meta">275.9 × 250.4 mm blank · 0.5 mm · folding-boxboard-fbb</p>
-            <p>4/4 samples pass · 12 seams ≤ 0.5 mm</p>
-            <nav class="downloads" aria-label="Tuck box downloads"><a href="assets/models/tuck-box.svg">SVG</a><a href="assets/models/tuck-box.pdf">PDF</a><a href="assets/models/tuck-box.dxf">DXF</a><a href="demo/index.html?model=tuck-box">Preview</a></nav>
-          </div>
-        </li>
-        <li class="model" data-model="tuck-123-bottom" data-family="folding-cartons" data-kind="live">
-          <a href="assets/models/tuck-123-bottom.svg" aria-label="Open full 1-2-3 snap-lock carton dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/tuck-123-bottom.svg" alt="1-2-3 snap-lock carton full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-ref">rigid-tree</span></div>
-            <h3>1-2-3 snap-lock carton</h3>
-            <p class="meta">295.9 × 231.6 mm blank · 0.5 mm · folding-boxboard-fbb</p>
-            <p>4/4 samples pass · 12 seams ≤ 0.5 mm</p>
-            <nav class="downloads" aria-label="1-2-3 snap-lock carton downloads"><a href="assets/models/tuck-123-bottom.svg">SVG</a><a href="assets/models/tuck-123-bottom.pdf">PDF</a><a href="assets/models/tuck-123-bottom.dxf">DXF</a><a href="demo/index.html?model=tuck-123-bottom">Preview</a></nav>
-          </div>
-        </li>
-        <li class="model" data-model="crash-lock-box" data-family="folding-cartons" data-kind="live">
-          <a href="assets/models/crash-lock-box.svg" aria-label="Open full Crash-lock box dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/crash-lock-box.svg" alt="Crash-lock box full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-lock">locked-seams-partial · 4 seams locked</span></div>
-            <h3>Crash-lock box</h3>
-            <p class="meta">295.9 × 196.4 mm blank · 0.5 mm · folding-boxboard-fbb</p>
-            <p>101 samples pass · 20 seams ≤ 0.5 mm (diagonal gussets locked flat)</p>
-            <nav class="downloads" aria-label="Crash-lock box downloads"><a href="assets/models/crash-lock-box.svg">SVG</a><a href="assets/models/crash-lock-box.pdf">PDF</a><a href="assets/models/crash-lock-box.dxf">DXF</a><a href="demo/index.html?model=crash-lock-box">Preview</a></nav>
-          </div>
-        </li>
-        <li class="model" data-model="gable-box" data-family="folding-cartons" data-kind="live">
-          <a href="assets/models/gable-box.svg" aria-label="Open full Gable handle box dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/gable-box.svg" alt="Gable handle box full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-ref">rigid-tree</span></div>
-            <h3>Gable handle box</h3>
-            <p class="meta">567.9 × 304.6 mm blank · 0.5 mm · folding-boxboard-fbb</p>
-            <p>4/4 samples pass · 22 seams ≤ 0.5 mm</p>
-            <nav class="downloads" aria-label="Gable handle box downloads"><a href="assets/models/gable-box.svg">SVG</a><a href="assets/models/gable-box.pdf">PDF</a><a href="assets/models/gable-box.dxf">DXF</a><a href="demo/index.html?model=gable-box">Preview</a></nav>
-          </div>
-        </li>
-        <li class="model" data-model="pillow-box" data-family="folding-cartons" data-kind="live">
-          <a href="assets/models/pillow-box.svg" aria-label="Open full Pillow box dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/pillow-box.svg" alt="Pillow box full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-ref">rigid-tree · chordal</span></div>
-            <h3>Pillow box</h3>
-            <p class="meta">272.9 × 135.4 mm blank · 0.5 mm · folding-boxboard-fbb</p>
-            <p>4/4 samples pass · 8 seams (piecewise-planar curved-arc discretization)</p>
-            <nav class="downloads" aria-label="Pillow box downloads"><a href="assets/models/pillow-box.svg">SVG</a><a href="assets/models/pillow-box.pdf">PDF</a><a href="assets/models/pillow-box.dxf">DXF</a><a href="demo/index.html?model=pillow-box">Preview</a></nav>
-          </div>
-        </li>
-        <li class="model" data-model="sleeve-tray-sleeve" data-family="folding-cartons" data-kind="live">
-          <a href="assets/models/sleeve-tray-sleeve.svg" aria-label="Open full Sleeve + tray · sleeve dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/sleeve-tray-sleeve.svg" alt="Sleeve + tray · sleeve full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-ref">rigid-tree · part 1/2</span></div>
-            <h3>Sleeve + tray · sleeve</h3>
-            <p class="meta">336.9 × 81.0 mm blank · 0.5 mm · folding-boxboard-fbb</p>
-            <p>4/4 samples pass · 4 seams ≤ 0.5 mm</p>
-            <nav class="downloads" aria-label="Sleeve + tray · sleeve downloads"><a href="assets/models/sleeve-tray-sleeve.svg">SVG</a><a href="assets/models/sleeve-tray-sleeve.pdf">PDF</a><a href="assets/models/sleeve-tray-sleeve.dxf">DXF</a><a href="demo/index.html?model=sleeve-tray-sleeve">Preview</a></nav>
-          </div>
-        </li>
-        <li class="model" data-model="sleeve-tray-tray" data-family="folding-cartons" data-kind="live">
-          <a href="assets/models/sleeve-tray-tray.svg" aria-label="Open full Sleeve + tray · tray dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/sleeve-tray-tray.svg" alt="Sleeve + tray · tray full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-ref">rigid-tree · part 2/2</span></div>
-            <h3>Sleeve + tray · tray</h3>
-            <p class="meta">190.2 × 150.2 mm blank · 0.5 mm · folding-boxboard-fbb</p>
-            <p>4/4 samples pass · 8 seams ≤ 0.5 mm</p>
-            <nav class="downloads" aria-label="Sleeve + tray · tray downloads"><a href="assets/models/sleeve-tray-tray.svg">SVG</a><a href="assets/models/sleeve-tray-tray.pdf">PDF</a><a href="assets/models/sleeve-tray-tray.dxf">DXF</a><a href="demo/index.html?model=sleeve-tray-tray">Preview</a></nav>
-          </div>
-        </li>
-        <li class="model" data-model="food-box" data-family="folding-cartons" data-kind="live">
-          <a href="assets/models/food-box.svg" aria-label="Open full Hinged food box dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/food-box.svg" alt="Hinged food box full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-ref">rigid-tree</span></div>
-            <h3>Hinged food box</h3>
-            <p class="meta">300.2 × 405.4 mm blank · 0.5 mm · folding-boxboard-fbb</p>
-            <p>4/4 samples pass · 12 seams ≤ 0.5 mm</p>
-            <nav class="downloads" aria-label="Hinged food box downloads"><a href="assets/models/food-box.svg">SVG</a><a href="assets/models/food-box.pdf">PDF</a><a href="assets/models/food-box.dxf">DXF</a><a href="demo/index.html?model=food-box">Preview</a></nav>
-          </div>
-        </li>
-        <li class="model" data-model="fefco-0201" data-family="corrugated-fefco" data-kind="live">
-          <a href="assets/models/fefco-0201.svg" aria-label="Open full FEFCO 0201 RSC dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/fefco-0201.svg" alt="FEFCO 0201 RSC full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-ref">rigid-tree</span></div>
+            <p class="plate-spec">275.9 × 250.4 mm blank · 0.5 mm · folding-boxboard-fbb</p>
+            <div class="plate-links">
+              <a class="link-chip" href="assets/models/tuck-box.svg">SVG</a>
+              <a class="link-chip" href="assets/models/tuck-box.pdf">PDF</a>
+              <a class="link-chip" href="assets/models/tuck-box.dxf">DXF</a>
+              <a class="link-chip link-chip-primary" href="demo/index.html?model=tuck-box">3D Preview</a>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="ds-card featured-plate">
+          <a href="assets/models/fefco-0201.svg" aria-label="Inspect full FEFCO 0201 RSC SVG dieline">
+            <img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/fefco-0201.svg" alt="FEFCO 0201 RSC planar dieline plate" width="640" height="400" loading="lazy">
+          </a>
+          <figcaption class="plate-meta">
+            <div class="plate-meta-head">
+              <span class="plate-family">2 · Corrugated FEFCO</span>
+              <span class="plate-spec">rigid-tree · 12 seams</span>
+            </div>
             <h3>FEFCO 0201 RSC</h3>
-            <p class="meta">730.9 × 270.2 mm blank · 0.5 mm · folding-boxboard-fbb</p>
-            <p>4/4 samples pass · 12 seams ≤ 0.5 mm</p>
-            <nav class="downloads" aria-label="FEFCO 0201 RSC downloads"><a href="assets/models/fefco-0201.svg">SVG</a><a href="assets/models/fefco-0201.pdf">PDF</a><a href="assets/models/fefco-0201.dxf">DXF</a><a href="demo/index.html?model=fefco-0201">Preview</a></nav>
-          </div>
-        </li>
-        <li class="model" data-model="fefco-0427" data-family="corrugated-fefco" data-kind="live">
-          <a href="assets/models/fefco-0427.svg" aria-label="Open full FEFCO 0427 mailer dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/fefco-0427.svg" alt="FEFCO 0427 mailer full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-ref">rigid-tree</span></div>
-            <h3>FEFCO 0427 mailer</h3>
-            <p class="meta">478.5 × 468.2 mm blank · 0.5 mm · folding-boxboard-fbb</p>
-            <p>4/4 samples pass · 16 seams ≤ 0.5 mm</p>
-            <nav class="downloads" aria-label="FEFCO 0427 mailer downloads"><a href="assets/models/fefco-0427.svg">SVG</a><a href="assets/models/fefco-0427.pdf">PDF</a><a href="assets/models/fefco-0427.dxf">DXF</a><a href="demo/index.html?model=fefco-0427">Preview</a></nav>
-          </div>
-        </li>
-        <li class="model" data-model="euro-shopping-bag" data-family="bags-rigid" data-kind="live">
-          <a href="assets/models/euro-shopping-bag.svg" aria-label="Open full Euro shopping bag dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/euro-shopping-bag.svg" alt="Euro shopping bag full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-ref">rigid-tree</span></div>
+            <p class="plate-spec">730.9 × 270.2 mm blank · 0.5 mm · folding-boxboard-fbb</p>
+            <div class="plate-links">
+              <a class="link-chip" href="assets/models/fefco-0201.svg">SVG</a>
+              <a class="link-chip" href="assets/models/fefco-0201.pdf">PDF</a>
+              <a class="link-chip" href="assets/models/fefco-0201.dxf">DXF</a>
+              <a class="link-chip link-chip-primary" href="demo/index.html?model=fefco-0201">3D Preview</a>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="ds-card featured-plate">
+          <a href="assets/models/euro-shopping-bag.svg" aria-label="Inspect full Euro shopping bag SVG dieline">
+            <img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/euro-shopping-bag.svg" alt="Euro shopping bag planar dieline plate" width="640" height="400" loading="lazy">
+          </a>
+          <figcaption class="plate-meta">
+            <div class="plate-meta-head">
+              <span class="plate-family">3 · Bags &amp; Rigid</span>
+              <span class="plate-spec">rigid-tree · 18 seams</span>
+            </div>
             <h3>Euro shopping bag</h3>
-            <p class="meta">660.8 × 370.1 mm blank · 0.45 mm · fbb-250gsm-coated</p>
-            <p>4/4 samples pass · 18 seams ≤ 0.5 mm (180° turn-top + V-gussets)</p>
-            <nav class="downloads" aria-label="Euro shopping bag downloads"><a href="assets/models/euro-shopping-bag.svg">SVG</a><a href="assets/models/euro-shopping-bag.pdf">PDF</a><a href="assets/models/euro-shopping-bag.dxf">DXF</a><a href="demo/index.html?model=euro-shopping-bag">Preview</a></nav>
-          </div>
-        </li>
-        <li class="model" data-model="rigid-2piece-box-base" data-family="bags-rigid" data-kind="live">
-          <a href="assets/models/rigid-2piece-box-base.svg" aria-label="Open full Rigid 2-piece box · base dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/rigid-2piece-box-base.svg" alt="Rigid 2-piece box · base full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-ref">rigid-tree · part 1/2</span></div>
-            <h3>Rigid 2-piece box · base</h3>
-            <p class="meta">200.0 × 180.0 mm blank · 1.5 mm · rigid-greyboard-plus-wrap</p>
-            <p>4/4 samples pass · 4 seams ≤ 0.5 mm (15 mm overwrap metadata)</p>
-            <nav class="downloads" aria-label="Rigid 2-piece box · base downloads"><a href="assets/models/rigid-2piece-box-base.svg">SVG</a><a href="assets/models/rigid-2piece-box-base.pdf">PDF</a><a href="assets/models/rigid-2piece-box-base.dxf">DXF</a><a href="demo/index.html?model=rigid-2piece-box-base">Preview</a></nav>
-          </div>
-        </li>
-        <li class="model" data-model="rigid-2piece-box-lid" data-family="bags-rigid" data-kind="live">
-          <a href="assets/models/rigid-2piece-box-lid.svg" aria-label="Open full Rigid 2-piece box · lid dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/rigid-2piece-box-lid.svg" alt="Rigid 2-piece box · lid full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-ref">rigid-tree · part 2/2</span></div>
-            <h3>Rigid 2-piece box · lid</h3>
-            <p class="meta">149.0 × 129.0 mm blank · 1.5 mm · rigid-greyboard-plus-wrap</p>
-            <p>4/4 samples pass · 4 seams ≤ 0.5 mm (telescoping wrap clearance)</p>
-            <nav class="downloads" aria-label="Rigid 2-piece box · lid downloads"><a href="assets/models/rigid-2piece-box-lid.svg">SVG</a><a href="assets/models/rigid-2piece-box-lid.pdf">PDF</a><a href="assets/models/rigid-2piece-box-lid.dxf">DXF</a><a href="demo/index.html?model=rigid-2piece-box-lid">Preview</a></nav>
-          </div>
-        </li>
-        <li class="model" data-model="zero-glue-tray" data-family="origami-math" data-kind="live">
-          <a href="assets/models/zero-glue-tray.svg" aria-label="Open full Zero-glue tray dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/zero-glue-tray.svg" alt="Zero-glue tray full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-lock">locked-seams-partial · 4 seams locked</span></div>
-            <h3>Zero-glue tray</h3>
-            <p class="meta">220.0 × 190.0 mm blank · 0.5 mm · folding-boxboard-fbb</p>
-            <p>101 samples pass · 20 seams ≤ 0.5 mm (corner gussets locked flat)</p>
-            <nav class="downloads" aria-label="Zero-glue tray downloads"><a href="assets/models/zero-glue-tray.svg">SVG</a><a href="assets/models/zero-glue-tray.pdf">PDF</a><a href="assets/models/zero-glue-tray.dxf">DXF</a><a href="demo/index.html?model=zero-glue-tray">Preview</a></nav>
-          </div>
-        </li>
-        <li class="model" data-model="origami-envelope" data-family="origami-math" data-kind="live">
-          <a href="assets/models/origami-envelope.svg" aria-label="Open full Origami card envelope dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/origami-envelope.svg" alt="Origami card envelope full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-ref">rigid-tree · zero glue</span></div>
-            <h3>Origami card envelope</h3>
-            <p class="meta">229.5 × 168.7 mm blank · 0.35 mm · uncoated-cotton-cover-300gsm</p>
-            <p>4/4 samples pass · 4 seams ≤ 0.5 mm (interlocking slot + tongue)</p>
-            <nav class="downloads" aria-label="Origami card envelope downloads"><a href="assets/models/origami-envelope.svg">SVG</a><a href="assets/models/origami-envelope.pdf">PDF</a><a href="assets/models/origami-envelope.dxf">DXF</a><a href="demo/index.html?model=origami-envelope">Preview</a></nav>
-          </div>
-        </li>
-        <li class="model" data-model="hex-petal" data-family="origami-math" data-kind="live">
-          <a href="assets/models/hex-petal.svg" aria-label="Open full Hexagonal petal box dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/hex-petal.svg" alt="Hexagonal petal box full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-ref">rigid-tree</span></div>
-            <h3>Hexagonal petal box</h3>
-            <p class="meta">244.9 × 217.7 mm blank · 0.4 mm · folding-boxboard-fbb</p>
-            <p>4/4 samples pass · 13 seams ≤ 0.5 mm</p>
-            <nav class="downloads" aria-label="Hexagonal petal box downloads"><a href="assets/models/hex-petal.svg">SVG</a><a href="assets/models/hex-petal.pdf">PDF</a><a href="assets/models/hex-petal.dxf">DXF</a><a href="demo/index.html?model=hex-petal">Preview</a></nav>
-          </div>
-        </li>
-        <li class="model" data-model="diamond-box" data-family="origami-math" data-kind="live">
-          <a href="assets/models/diamond-box.svg" aria-label="Open full Diamond faceted box dieline"><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/diamond-box.svg" alt="Diamond faceted box full source dieline" width="640" height="480" loading="lazy"></a>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-live">[LIVE PARAMETRIC CAD]</span><span class="badge badge-lock">locked-seams-partial · 8 seams locked</span></div>
+            <p class="plate-spec">660.8 × 370.1 mm blank · 0.45 mm · fbb-250gsm-coated</p>
+            <div class="plate-links">
+              <a class="link-chip" href="assets/models/euro-shopping-bag.svg">SVG</a>
+              <a class="link-chip" href="assets/models/euro-shopping-bag.pdf">PDF</a>
+              <a class="link-chip" href="assets/models/euro-shopping-bag.dxf">DXF</a>
+              <a class="link-chip link-chip-primary" href="demo/index.html?model=euro-shopping-bag">3D Preview</a>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="ds-card featured-plate">
+          <a href="assets/models/diamond-box.svg" aria-label="Inspect full Diamond faceted box SVG dieline">
+            <img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/models/diamond-box.svg" alt="Diamond faceted box planar dieline plate" width="640" height="400" loading="lazy">
+          </a>
+          <figcaption class="plate-meta">
+            <div class="plate-meta-head">
+              <span class="plate-family">4 · Zero-Glue &amp; Origami Math</span>
+              <span class="plate-spec">locked-seams-partial · 8</span>
+            </div>
             <h3>Diamond faceted box</h3>
-            <p class="meta">252.0 × 140.0 mm blank · 0.45 mm · folding-boxboard-fbb</p>
-            <p>101 samples pass · 32 seams ≤ 0.5 mm (oblique facets locked flat)</p>
-            <nav class="downloads" aria-label="Diamond faceted box downloads"><a href="assets/models/diamond-box.svg">SVG</a><a href="assets/models/diamond-box.pdf">PDF</a><a href="assets/models/diamond-box.dxf">DXF</a><a href="demo/index.html?model=diamond-box">Preview</a></nav>
+            <p class="plate-spec">252.0 × 140.0 mm blank · 0.45 mm · folding-boxboard-fbb</p>
+            <div class="plate-links">
+              <a class="link-chip" href="assets/models/diamond-box.svg">SVG</a>
+              <a class="link-chip" href="assets/models/diamond-box.pdf">PDF</a>
+              <a class="link-chip" href="assets/models/diamond-box.dxf">DXF</a>
+              <a class="link-chip link-chip-primary" href="demo/index.html?model=diamond-box">3D Preview</a>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Filterable 17-Row Hairline Live CAD Register -->
+      <div class="family-tabs" role="tablist" aria-label="Filter live CAD blanks by packaging family">
+        <button id="tab-all" type="button" class="family-tab" role="tab" aria-selected="true" aria-controls="cad-register-panel" data-filter="all">All blanks <span class="count-pill">17</span></button>
+        <button id="tab-folding-cartons" type="button" class="family-tab" role="tab" aria-selected="false" aria-controls="cad-register-panel" data-filter="folding-cartons">1 · Folding Cartons <span class="count-pill">8</span></button>
+        <button id="tab-corrugated-fefco" type="button" class="family-tab" role="tab" aria-selected="false" aria-controls="cad-register-panel" data-filter="corrugated-fefco">2 · Corrugated FEFCO <span class="count-pill">2</span></button>
+        <button id="tab-bags-rigid" type="button" class="family-tab" role="tab" aria-selected="false" aria-controls="cad-register-panel" data-filter="bags-rigid">3 · Bags &amp; Rigid <span class="count-pill">3</span></button>
+        <button id="tab-origami-math" type="button" class="family-tab" role="tab" aria-selected="false" aria-controls="cad-register-panel" data-filter="origami-math">4 · Zero-Glue &amp; Origami Math <span class="count-pill">4</span></button>
+      </div>
+      <div id="cad-register-panel" role="tabpanel" aria-labelledby="tab-all">
+      <p id="explorer-status" class="explorer-status" role="status" aria-live="polite">Showing 17 live parametric CAD blanks across 4 packaging families.</p>
+
+      <ul class="cad-register">
+        <li class="cad-row" data-model="tuck-box" data-family="folding-cartons">
+          <div class="cad-ident">
+            <span class="cad-name">Tuck box</span>
+            <div class="cad-badges"><span class="pill-family">Folding Cartons</span><span class="pill-mode">rigid-tree</span></div>
           </div>
+          <span class="cad-dims">275.9 × 250.4 mm · 0.5 mm FBB</span>
+          <p class="cad-note">Reverse-tuck folding carton (80×50×120 mm) passing 4 kinematic samples across 12 panel and dust-flap hinges.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/tuck-box.svg">SVG</a><a class="link-chip" href="assets/models/tuck-box.pdf">PDF</a><a class="link-chip" href="assets/models/tuck-box.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=tuck-box">Preview</a></div>
         </li>
-        <li class="model" data-family="origami-math" data-kind="research">
-          <div class="model-ref-plate"><strong>CLI · --type miura-ori</strong><span>1-DOF Herringbone Tessellation (6×4 cells · 75° skew) · Presentation SVG / R12 DXF only</span></div>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-lock">[RESEARCH PATTERN · NO 3D PREVIEW]</span></div>
-            <h3>Miura-ori sleeve tessellation</h3>
-            <p class="meta">Presentation CLI pattern · 0.3 mm caliper · fold_mode: unavailable</p>
-            <p>Interior degree-4 vertices satisfy local Kawasaki/Maekawa sums; excluded from printer spot profile and 3D viewer.</p>
+        <li class="cad-row" data-model="tuck-123-bottom" data-family="folding-cartons">
+          <div class="cad-ident">
+            <span class="cad-name">1-2-3 snap-lock carton</span>
+            <div class="cad-badges"><span class="pill-family">Folding Cartons</span><span class="pill-mode">rigid-tree</span></div>
           </div>
+          <span class="cad-dims">295.9 × 231.6 mm · 0.5 mm FBB</span>
+          <p class="cad-note">Snap-lock 1-2-3 base carton (80×60×110 mm) joining lower interlocking base tongues and top tuck on 12 tree folds.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/tuck-123-bottom.svg">SVG</a><a class="link-chip" href="assets/models/tuck-123-bottom.pdf">PDF</a><a class="link-chip" href="assets/models/tuck-123-bottom.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=tuck-123-bottom">Preview</a></div>
         </li>
-        <li class="model" data-family="origami-math" data-kind="research">
-          <div class="model-ref-plate"><strong>CLI · --type deer-base</strong><span>Uniaxial Tree-Theory Bird Base (200 mm square) · Presentation SVG / R12 DXF only</span></div>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-lock">[RESEARCH PATTERN · NO 3D PREVIEW]</span></div>
-            <h3>Uniaxial deer bird base</h3>
-            <p class="meta">Presentation CLI pattern · 200 × 200 mm · fold_mode: unavailable</p>
-            <p>Tree-theory figurative crease network validated for local vertex flat-foldability; no printer profile or 3D rigid tree.</p>
+        <li class="cad-row" data-model="crash-lock-box" data-family="folding-cartons">
+          <div class="cad-ident">
+            <span class="cad-name">Crash-lock box</span>
+            <div class="cad-badges"><span class="pill-family">Folding Cartons</span><span class="pill-lock">locked-seams-partial · 4</span></div>
           </div>
+          <span class="cad-dims">295.9 × 196.4 mm · 0.5 mm FBB</span>
+          <p class="cad-note">Auto-bottom carton (80×60×100 mm) passing 101 dense checks over 20 seams with 4 diagonal gussets kept flat.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/crash-lock-box.svg">SVG</a><a class="link-chip" href="assets/models/crash-lock-box.pdf">PDF</a><a class="link-chip" href="assets/models/crash-lock-box.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=crash-lock-box">Preview</a></div>
         </li>
-        <li class="model" data-family="folding-cartons" data-kind="reference">
-          <div class="model-ref-plate"><strong>ECMA Display Archetype</strong><span>Patch-window aperture cut + tuck closure reference</span></div>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-ref">[REFERENCE ARCHETYPE · NO GENERATOR YET]</span></div>
-            <h3>Windowed display tuck carton</h3>
-            <p class="meta">Family 1 taxonomy reference · No CLI generator</p>
-            <p>Documents transparent window film patch margins and die-cut aperture clearance; not implemented in <code>src/origami_cad/</code>.</p>
+        <li class="cad-row" data-model="gable-box" data-family="folding-cartons">
+          <div class="cad-ident">
+            <span class="cad-name">Gable handle box</span>
+            <div class="cad-badges"><span class="pill-family">Folding Cartons</span><span class="pill-mode">rigid-tree</span></div>
           </div>
+          <span class="cad-dims">567.9 × 304.6 mm · 0.5 mm FBB</span>
+          <p class="cad-note">Top-carry handle carton (160×110×110 mm) routing paired gable ridge wings and slotted handle flaps through 22 hinges.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/gable-box.svg">SVG</a><a class="link-chip" href="assets/models/gable-box.pdf">PDF</a><a class="link-chip" href="assets/models/gable-box.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=gable-box">Preview</a></div>
         </li>
-        <li class="model" data-family="folding-cartons" data-kind="reference">
-          <div class="model-ref-plate"><strong>ECMA Dispenser Archetype</strong><span>Perforated gravity-feed front tear chute reference</span></div>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-ref">[REFERENCE ARCHETYPE · NO GENERATOR YET]</span></div>
-            <h3>Tear-strip dispenser carton</h3>
-            <p class="meta">Family 1 taxonomy reference · No CLI generator</p>
-            <p>Documents zipper-perforation bridge spacing and front tray chute folds; not implemented in <code>src/origami_cad/</code>.</p>
+        <li class="cad-row" data-model="pillow-box" data-family="folding-cartons">
+          <div class="cad-ident">
+            <span class="cad-name">Pillow box</span>
+            <div class="cad-badges"><span class="pill-family">Folding Cartons</span><span class="pill-mode">rigid-tree · chordal</span></div>
           </div>
+          <span class="cad-dims">272.9 × 135.4 mm · 0.5 mm FBB</span>
+          <p class="cad-note">Curved-end pillow mailer (90×40×110 mm) discretized into piecewise-planar chordal arcs across 8 active fold seams.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/pillow-box.svg">SVG</a><a class="link-chip" href="assets/models/pillow-box.pdf">PDF</a><a class="link-chip" href="assets/models/pillow-box.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=pillow-box">Preview</a></div>
         </li>
-        <li class="model" data-family="corrugated-fefco" data-kind="reference">
-          <div class="model-ref-plate"><strong>FEFCO 0421 Archetype</strong><span>One-piece front-lock folder reference</span></div>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-ref">[REFERENCE ARCHETYPE · NO GENERATOR YET]</span></div>
-            <h3>FEFCO 0421 front-lock folder</h3>
-            <p class="meta">Family 2 taxonomy reference · No CLI generator</p>
-            <p>Documents single-sheet flat mailer wrap with side dust ears and front-wall lock tabs; not implemented in <code>src/origami_cad/</code>.</p>
+        <li class="cad-row" data-model="sleeve-tray-sleeve" data-family="folding-cartons">
+          <div class="cad-ident">
+            <span class="cad-name">Sleeve + tray · sleeve</span>
+            <div class="cad-badges"><span class="pill-family">Folding Cartons</span><span class="pill-mode">rigid-tree · 1/2</span></div>
           </div>
+          <span class="cad-dims">336.9 × 81.0 mm · 0.5 mm FBB</span>
+          <p class="cad-note">Outer wrap sleeve (part 1 of 2 for 120×80×35 mm) with caliper-compensated sliding wrap and 4 tube hinges.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/sleeve-tray-sleeve.svg">SVG</a><a class="link-chip" href="assets/models/sleeve-tray-sleeve.pdf">PDF</a><a class="link-chip" href="assets/models/sleeve-tray-sleeve.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=sleeve-tray-sleeve">Preview</a></div>
         </li>
-        <li class="model" data-family="corrugated-fefco" data-kind="reference">
-          <div class="model-ref-plate"><strong>FEFCO 0711 Archetype</strong><span>Pre-glued auto-bottom corrugated case reference</span></div>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-ref">[REFERENCE ARCHETYPE · NO GENERATOR YET]</span></div>
-            <h3>FEFCO 0711 auto-bottom case</h3>
-            <p class="meta">Family 2 taxonomy reference · No CLI generator</p>
-            <p>Documents corrugated crash-bottom geometry with flute-anisotropic score clearances; not implemented in <code>src/origami_cad/</code>.</p>
+        <li class="cad-row" data-model="sleeve-tray-tray" data-family="folding-cartons">
+          <div class="cad-ident">
+            <span class="cad-name">Sleeve + tray · tray</span>
+            <div class="cad-badges"><span class="pill-family">Folding Cartons</span><span class="pill-mode">rigid-tree · 2/2</span></div>
           </div>
+          <span class="cad-dims">190.2 × 150.2 mm · 0.5 mm FBB</span>
+          <p class="cad-note">Inner drawer tray (part 2 of 2) articulating four upright walls and four corner dust tabs along 8 continuous seams.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/sleeve-tray-tray.svg">SVG</a><a class="link-chip" href="assets/models/sleeve-tray-tray.pdf">PDF</a><a class="link-chip" href="assets/models/sleeve-tray-tray.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=sleeve-tray-tray">Preview</a></div>
         </li>
-        <li class="model" data-family="bags-rigid" data-kind="reference">
-          <div class="model-ref-plate"><strong>3-Part Set-Up Archetype</strong><span>Greyboard base, friction neck collar &amp; telescoping lid</span></div>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-ref">[REFERENCE ARCHETYPE · NO GENERATOR YET]</span></div>
-            <h3>Neck / shoulder set-up box</h3>
-            <p class="meta">Family 3 taxonomy reference · No CLI generator</p>
-            <p>Documents recessed greyboard shoulder collar tolerances between base and wrap lid; not implemented in <code>src/origami_cad/</code>.</p>
+        <li class="cad-row" data-model="food-box" data-family="folding-cartons">
+          <div class="cad-ident">
+            <span class="cad-name">Hinged food box</span>
+            <div class="cad-badges"><span class="pill-family">Folding Cartons</span><span class="pill-mode">rigid-tree</span></div>
           </div>
+          <span class="cad-dims">300.2 × 405.4 mm · 0.5 mm FBB</span>
+          <p class="cad-note">One-piece hinged takeaway box (160×120×70 mm) combining rear-hinged lid, front tuck lip, and 12 tray folds.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/food-box.svg">SVG</a><a class="link-chip" href="assets/models/food-box.pdf">PDF</a><a class="link-chip" href="assets/models/food-box.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=food-box">Preview</a></div>
         </li>
-        <li class="model" data-family="bags-rigid" data-kind="reference">
-          <div class="model-ref-plate"><strong>Clamshell Wrap Archetype</strong><span>Book-style rigid spine wrap + tray core reference</span></div>
-          <div class="model-copy">
-            <div class="badge-row"><span class="badge badge-ref">[REFERENCE ARCHETYPE · NO GENERATOR YET]</span></div>
-            <h3>Hinged magnetic clamshell</h3>
-            <p class="meta">Family 3 taxonomy reference · No CLI generator</p>
-            <p>Documents V-grooved hinge spine gap and concealed closure flap margins; not implemented in <code>src/origami_cad/</code>.</p>
+        <li class="cad-row" data-model="fefco-0201" data-family="corrugated-fefco">
+          <div class="cad-ident">
+            <span class="cad-name">FEFCO 0201 RSC</span>
+            <div class="cad-badges"><span class="pill-family">Corrugated FEFCO</span><span class="pill-mode">rigid-tree</span></div>
           </div>
+          <span class="cad-dims">730.9 × 270.2 mm · 0.5 mm FBB</span>
+          <p class="cad-note">Regular slotted container (200×150×120 mm) with equal-height major and minor flaps folding over 12 orthogonal seams.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/fefco-0201.svg">SVG</a><a class="link-chip" href="assets/models/fefco-0201.pdf">PDF</a><a class="link-chip" href="assets/models/fefco-0201.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=fefco-0201">Preview</a></div>
+        </li>
+        <li class="cad-row" data-model="fefco-0427" data-family="corrugated-fefco">
+          <div class="cad-ident">
+            <span class="cad-name">FEFCO 0427 mailer</span>
+            <div class="cad-badges"><span class="pill-family">Corrugated FEFCO</span><span class="pill-mode">rigid-tree</span></div>
+          </div>
+          <span class="cad-dims">478.5 × 468.2 mm · 0.5 mm FBB</span>
+          <p class="cad-note">Self-locking roll-end folder mailer (200×150×60 mm) closing double-thickness side walls and lock tabs via 16 seams.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/fefco-0427.svg">SVG</a><a class="link-chip" href="assets/models/fefco-0427.pdf">PDF</a><a class="link-chip" href="assets/models/fefco-0427.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=fefco-0427">Preview</a></div>
+        </li>
+        <li class="cad-row" data-model="euro-shopping-bag" data-family="bags-rigid">
+          <div class="cad-ident">
+            <span class="cad-name">Euro shopping bag</span>
+            <div class="cad-badges"><span class="pill-family">Bags &amp; Rigid</span><span class="pill-mode">rigid-tree</span></div>
+          </div>
+          <span class="cad-dims">660.8 × 370.1 mm · 0.45 mm 250gsm</span>
+          <p class="cad-note">Gusseted retail tote (220×100×280 mm) folding a 180° top reinforcement cuff and side V-gussets across 18 seams.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/euro-shopping-bag.svg">SVG</a><a class="link-chip" href="assets/models/euro-shopping-bag.pdf">PDF</a><a class="link-chip" href="assets/models/euro-shopping-bag.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=euro-shopping-bag">Preview</a></div>
+        </li>
+        <li class="cad-row" data-model="rigid-2piece-box-base" data-family="bags-rigid">
+          <div class="cad-ident">
+            <span class="cad-name">Rigid 2-piece box · base</span>
+            <div class="cad-badges"><span class="pill-family">Bags &amp; Rigid</span><span class="pill-mode">rigid-tree · 1/2</span></div>
+          </div>
+          <span class="cad-dims">200.0 × 180.0 mm · 1.5 mm Greyboard</span>
+          <p class="cad-note">V-grooved rigid base core (100×80×50 mm, 4 wall folds) exported with 15 mm paper-overwrap turn-in geometry metadata.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/rigid-2piece-box-base.svg">SVG</a><a class="link-chip" href="assets/models/rigid-2piece-box-base.pdf">PDF</a><a class="link-chip" href="assets/models/rigid-2piece-box-base.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=rigid-2piece-box-base">Preview</a></div>
+        </li>
+        <li class="cad-row" data-model="rigid-2piece-box-lid" data-family="bags-rigid">
+          <div class="cad-ident">
+            <span class="cad-name">Rigid 2-piece box · lid</span>
+            <div class="cad-badges"><span class="pill-family">Bags &amp; Rigid</span><span class="pill-mode">rigid-tree · 2/2</span></div>
+          </div>
+          <span class="cad-dims">149.0 × 129.0 mm · 1.5 mm Greyboard</span>
+          <p class="cad-note">Telescoping rigid lid shell (part 2 of 2) sized with board caliper plus outer wrap allowances over 4 corner folds.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/rigid-2piece-box-lid.svg">SVG</a><a class="link-chip" href="assets/models/rigid-2piece-box-lid.pdf">PDF</a><a class="link-chip" href="assets/models/rigid-2piece-box-lid.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=rigid-2piece-box-lid">Preview</a></div>
+        </li>
+        <li class="cad-row" data-model="zero-glue-tray" data-family="origami-math">
+          <div class="cad-ident">
+            <span class="cad-name">Zero-glue tray</span>
+            <div class="cad-badges"><span class="pill-family">Zero-Glue &amp; Math</span><span class="pill-lock">locked-seams-partial · 4</span></div>
+          </div>
+          <span class="cad-dims">220.0 × 190.0 mm · 0.5 mm FBB</span>
+          <p class="cad-note">Corner-locking glue-free tray (100×70×30 mm) checked at 101 steps across 20 seams with 4 folded gussets locked flat.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/zero-glue-tray.svg">SVG</a><a class="link-chip" href="assets/models/zero-glue-tray.pdf">PDF</a><a class="link-chip" href="assets/models/zero-glue-tray.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=zero-glue-tray">Preview</a></div>
+        </li>
+        <li class="cad-row" data-model="origami-envelope" data-family="origami-math">
+          <div class="cad-ident">
+            <span class="cad-name">Origami card envelope</span>
+            <div class="cad-badges"><span class="pill-family">Zero-Glue &amp; Math</span><span class="pill-mode">rigid-tree · zero glue</span></div>
+          </div>
+          <span class="cad-dims">229.5 × 168.7 mm · 0.35 mm Cotton 300gsm</span>
+          <p class="cad-note">Folded cotton card carrier (110×75 mm) interlocking a curved locking slot and flap tongue across 4 crease seams.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/origami-envelope.svg">SVG</a><a class="link-chip" href="assets/models/origami-envelope.pdf">PDF</a><a class="link-chip" href="assets/models/origami-envelope.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=origami-envelope">Preview</a></div>
+        </li>
+        <li class="cad-row" data-model="hex-petal" data-family="origami-math">
+          <div class="cad-ident">
+            <span class="cad-name">Hexagonal petal box</span>
+            <div class="cad-badges"><span class="pill-family">Zero-Glue &amp; Math</span><span class="pill-mode">rigid-tree</span></div>
+          </div>
+          <span class="cad-dims">244.9 × 217.7 mm · 0.4 mm FBB</span>
+          <p class="cad-note">Six-panel radial petal carton (R40×55 mm) folding hexagonal sidewalls and interlocking floral lid flaps across 13 hinges.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/hex-petal.svg">SVG</a><a class="link-chip" href="assets/models/hex-petal.pdf">PDF</a><a class="link-chip" href="assets/models/hex-petal.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=hex-petal">Preview</a></div>
+        </li>
+        <li class="cad-row" data-model="diamond-box" data-family="origami-math">
+          <div class="cad-ident">
+            <span class="cad-name">Diamond faceted box</span>
+            <div class="cad-badges"><span class="pill-family">Zero-Glue &amp; Math</span><span class="pill-lock">locked-seams-partial · 8</span></div>
+          </div>
+          <span class="cad-dims">252.0 × 140.0 mm · 0.45 mm FBB</span>
+          <p class="cad-note">Faceted diamond prism (60×80 mm) verified across 101 samples on 32 seams while locking 8 oblique triangular facets flat.</p>
+          <div class="cad-links"><a class="link-chip" href="assets/models/diamond-box.svg">SVG</a><a class="link-chip" href="assets/models/diamond-box.pdf">PDF</a><a class="link-chip" href="assets/models/diamond-box.dxf">DXF</a><a class="link-chip link-chip-primary" href="demo/index.html?model=diamond-box">Preview</a></div>
         </li>
       </ul>
-      <div class="math-strip" aria-label="Origami mathematics and bend allowance contracts">
-        <div>
-          <h3>Kawasaki &amp; Maekawa Local Theorems</h3>
-          <p><code>validate_kawasaki_at_vertex</code> checks alternating interior sector sums (180° ± 0.5°) and even degree ≥ 4. Necessary locally, never sufficient for NP-hard global flat-foldability.</p>
+      </div>
+
+      <!-- Collapsible Research & Reference Taxonomy -->
+      <details class="taxonomy-drawer">
+        <summary>
+          <span>Research Patterns (2) &amp; Reference Archetypes (6) — non-3D CLI patterns and unbuilt taxonomy references</span>
+          <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+        </summary>
+        <div class="taxonomy-body">
+          <p class="taxonomy-caveat">Explicit separation contract: <code>miura-ori</code> and <code>deer-base</code> are presentation-only CLI patterns (<code>fold_mode: unavailable</code>, excluded from printer spots and 3D viewers), and the six industry archetypes are taxonomy documentation references with no generator in the library.</p>
+          <div class="table-scroll" role="region" aria-label="Research patterns and reference archetypes table" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Pattern / Archetype</th>
+                  <th scope="col">Family &amp; Scope</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Technical Boundary</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>miura-ori</code></th>
+                  <td>Origami Math · 6×4 tessellation</td>
+                  <td>Research pattern (SVG / R12 DXF)</td>
+                  <td>1-DOF herringbone sleeve (75° skew, 0.3 mm); interior degree-4 Kawasaki/Maekawa sums checked, no 3D tree or spots.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>deer-base</code></th>
+                  <td>Origami Math · 200 mm square</td>
+                  <td>Research pattern (SVG / R12 DXF)</td>
+                  <td>Uniaxial tree-theory figurative base; local vertex flat-foldability validated, excluded from 3D preview and printer profile.</td>
+                </tr>
+                <tr>
+                  <th scope="row">ECMA Display</th>
+                  <td>Folding Cartons · Windowed tuck</td>
+                  <td>Taxonomy · Windowed display</td>
+                  <td>Records transparent patch-film aperture margins and window edge offsets; awaits parametric generator implementation.</td>
+                </tr>
+                <tr>
+                  <th scope="row">ECMA Dispenser</th>
+                  <td>Folding Cartons · Gravity chute</td>
+                  <td>Taxonomy · Gravity dispenser</td>
+                  <td>Documents tear-zipper bridge spacing and front display hopper crease geometry as non-executable taxonomy spec.</td>
+                </tr>
+                <tr>
+                  <th scope="row">FEFCO 0421</th>
+                  <td>Corrugated FEFCO · Front-lock folder</td>
+                  <td>Taxonomy · Flat folder</td>
+                  <td>Specifies one-piece flat mailer wrap with side dust ears and front-wall slots; no CLI blank exporter exists yet.</td>
+                </tr>
+                <tr>
+                  <th scope="row">FEFCO 0711</th>
+                  <td>Corrugated FEFCO · Auto-bottom case</td>
+                  <td>Taxonomy · Auto-bottom</td>
+                  <td>Catalogues flute-anisotropic score offsets for pre-glued corrugated crash bottoms without runnable CAD code.</td>
+                </tr>
+                <tr>
+                  <th scope="row">3-Part Set-Up</th>
+                  <td>Bags &amp; Rigid · Shoulder collar</td>
+                  <td>Taxonomy · Collar rigid</td>
+                  <td>Captures friction-neck collar step clearances between rigid base and lid beyond the active 2-piece generator.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Clamshell Wrap</th>
+                  <td>Bags &amp; Rigid · Magnetic spine</td>
+                  <td>Taxonomy · Hinged rigid</td>
+                  <td>Outlines V-grooved book-spine hinge gaps and concealed closure flap tolerances as unbuilt reference notes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div>
-          <h3>0.45t vs Neutral-Axis Arc (+57.1%)</h3>
-          <p><code>heuristic_045t</code> preserves 0.45·t at 90° (0.2250 mm at 0.5 mm); opt-in <code>--allowance-mode neutral_axis_arc</code> computes rad·(R + K·t) (0.3534 mm at R=0, +57.1%).</p>
+      </details>
+
+      <!-- Asymmetric Split: 102 Clean-Room Specimens + Origami Math Contracts -->
+      <div class="specimen-split" id="specimens">
+        <div class="specimen-panel">
+          <p class="eyebrow">Clean-room catalogue</p>
+          <h3>102 Clean-Room Specimens (Series I &amp; II)</h3>
+          <p>Every specimen ships with Dual-Mode 2D/3D previews, <code>specimen --slug</code> CLI and MCP routing, <code>0/102</code> Möller tri-tri self-piercing, and <code>54/54</code> glued-tube <code>0.00 mm</code> closure.</p>
+          <a class="btn btn-accent" href="demo/gallery.html">
+            <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></svg>
+            <span>Open 102-Specimen Gallery</span>
+          </a>
+          <dl class="specimen-stats">
+            <div><dt>Shopping Bags</dt><dd>13</dd></div>
+            <div><dt>Rigid Boxes</dt><dd>24</dd></div>
+            <div><dt>Folding Boxes</dt><dd>56</dd></div>
+            <div><dt>Gift Carriers</dt><dd>9</dd></div>
+          </dl>
         </div>
-        <div>
-          <h3>Rigid-Tree vs Partial-Lock Honesty</h3>
-          <p>14 blanks articulate every tree hinge (<code>rigid-tree</code>); 3 blanks (<code>diamond-box</code>, <code>zero-glue-tray</code>, <code>crash-lock-box</code>) disclose locked diagonal seams (<code>locked-seams-partial</code>) across 101 samples.</p>
+
+        <div class="math-list" aria-label="Origami mathematics and bend allowance contracts">
+          <div class="math-item">
+            <h3>Kawasaki &amp; Maekawa Local Theorems</h3>
+            <p><code>validate_kawasaki_at_vertex</code> checks alternating interior sector sums (180° ± 0.5°) and even degree ≥ 4. Necessary locally, never sufficient for NP-hard global flat-foldability.</p>
+          </div>
+          <div class="math-item">
+            <h3>0.45t vs Neutral-Axis Arc (+57.1%)</h3>
+            <p><code>heuristic_045t</code> preserves 0.45·t at 90° (0.2250 mm at 0.5 mm); opt-in <code>--allowance-mode neutral_axis_arc</code> computes rad·(R + K·t) (0.3534 mm at R=0, +57.1%).</p>
+          </div>
+          <div class="math-item">
+            <h3>Rigid-Tree vs Partial-Lock Honesty</h3>
+            <p>14 blanks articulate every tree hinge (<code>rigid-tree</code>); 3 blanks (<code>diamond-box</code>, <code>zero-glue-tray</code>, <code>crash-lock-box</code>) disclose locked diagonal seams (<code>locked-seams-partial</code>) across 101 samples.</p>
+          </div>
         </div>
       </div>
-      <div class="specimen-callout" id="specimens" aria-labelledby="specimens-title"><div class="specimen-callout-head"><div><h3 id="specimens-title">102 Clean-Room Specimens (Series I &amp; II)</h3><p>Every specimen ships with Dual-Mode 2D/3D previews, <code>specimen --slug</code> CLI &amp; MCP routing, 0/102 Möller tri-tri self-piercing, and 54/54 glued-tube 0.00 mm closure.</p></div><a class="button" href="demo/gallery.html">Open 102-Specimen Gallery</a></div><dl class="specimen-stats"><div><dt>Shopping Bags</dt><dd>13</dd></div><div><dt>Rigid Boxes</dt><dd>24</dd></div><div><dt>Folding Boxes</dt><dd>56</dd></div><div><dt>Gift Card Carriers</dt><dd>9</dd></div></dl></div>
-      <p class="gallery-note">Live catalogue examples record their exact dimensions, caliper, substrate, and fold mode in <a href="assets/catalog.json">catalog.json</a>; they are not a promise that arbitrary custom parameter combinations fold physically. <a href="demo/gallery.html">Browse all 102 clean-room specimens</a> across Series I and Series II.</p>
+
+      <p class="gallery-note">Live catalogue examples record their exact dimensions, caliper, substrate, and fold mode in <a href="assets/catalog.json">catalog.json</a>; they are not a promise that arbitrary custom parameter combinations fold physically.</p>
     </section>
+
+    <!-- BAND 5: PRINTER HANDOFF -->
     <section class="section" id="printer" aria-labelledby="printer-title">
       <div class="printer-layout">
-        <figure><img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/tuck-printer.png" width="1500" height="1493" loading="lazy" alt="Actual tuck-box printer PDF raster, including the complete bleed envelope and five-spot legend"><figcaption>Actual PDF raster · default 3 mm bleed · five spot resources. Print or import at 100% scale.</figcaption></figure>
-        <div class="printer-copy"><h2 id="printer-title">A handoff with named paths.</h2><p>Export a printer profile with five named spots, 1 pt PDF strokes, a legend and 3 mm default bleed.</p><dl class="spots"><div><dt>CutContour</dt><dd>Cut contour</dd></div><div><dt>CreaseLine</dt><dd>Crease paths</dd></div><div><dt>Perforation</dt><dd>Perforation paths</dd></div><div><dt>Bleed</dt><dd>Exterior allowance</dd></div><div><dt>GlueArea</dt><dd>Glue paths</dd></div></dl><p>Printer DXF is R2000 with millimetre units and y-up coordinates. Presentation DXF is the separate R12 drawing export; its recipient unit/orientation profile is unspecified and it loses mountain/valley direction.</p><nav class="actions" aria-label="Printer downloads"><a href="assets/models/tuck-box.pdf" download>Download printer PDF</a><a href="assets/models/tuck-box.dxf" download>Download printer DXF</a></nav><p class="honest-aside">The legend uses all five spots even when a particular blank has no paths of a given type. Agree the names, bleed and import settings with the recipient.</p></div>
+        <figure class="ds-card paper-card">
+          <img onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt" src="assets/tuck-printer.png" width="1500" height="1493" loading="lazy" alt="Actual tuck-box printer PDF raster, including the complete bleed envelope and five-spot legend">
+          <figcaption class="plate-caption">
+            <span>Actual PDF raster · 3 mm bleed · 5 spots</span>
+            <span>Print or import at 100% scale</span>
+          </figcaption>
+        </figure>
+        <div class="printer-copy">
+          <p class="eyebrow">Prepress exchange</p>
+          <h2 id="printer-title">A handoff with named paths.</h2>
+          <p>Export a printer profile with five named spots, 1 pt PDF strokes, a legend and 3 mm default bleed.</p>
+          <dl class="spots">
+            <div><dt>CutContour</dt><dd>Cut contour</dd></div>
+            <div><dt>CreaseLine</dt><dd>Crease paths</dd></div>
+            <div><dt>Perforation</dt><dd>Perforation paths</dd></div>
+            <div><dt>Bleed</dt><dd>Exterior allowance</dd></div>
+            <div><dt>GlueArea</dt><dd>Glue paths</dd></div>
+          </dl>
+          <p>Printer DXF is R2000 with millimetre units and y-up coordinates. Presentation DXF is the separate R12 drawing export; its recipient unit/orientation profile is unspecified and it loses mountain/valley direction.</p>
+          <nav class="actions" aria-label="Printer downloads">
+            <a class="btn" href="assets/models/tuck-box.pdf" download>
+              <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
+              <span>Download printer PDF</span>
+            </a>
+            <a class="btn" href="assets/models/tuck-box.dxf" download>
+              <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
+              <span>Download printer DXF</span>
+            </a>
+          </nav>
+          <p class="honest-aside">The legend uses all five spots even when a particular blank has no paths of a given type. Agree the names, bleed and import settings with the recipient.</p>
+        </div>
       </div>
     </section>
+
+    <!-- BAND 6A: INTERACTIVE 3D FOLD WORKBENCH -->
     <section class="section" id="preview" aria-labelledby="preview-title">
-      <div class="section-head"><h2 id="preview-title">From flat paths<br>to moving panels.</h2><p>Inspect source-derived rigid-panel motion across all 17 blanks. Toggle between 2D RIP RGB or contrast backing, switch CAD vs Studio Material presets (FBB, Kraft, Spot-UV, Greyboard), or upload artwork UV.</p></div>
-      <iframe class="demo" src="demo/index.html?embed=1" title="Interactive carton model switcher and source-derived fold preview" loading="lazy"></iframe>
-      <div class="demo-caption"><p>Rigid-panel visualization; baseline checks four positions at 0.5 mm tolerance, while coordinated partial-lock motion checks 101 samples plus endpoint/loop closure. The 2D dieline remains available if JavaScript, Three.js r128 or WebGL is unavailable.</p><nav class="actions" aria-label="Viewer links"><a href="demo/index.html">Open the standalone viewer</a><a href="demo/gallery.html">Browse all 102 clean-room specimens</a></nav></div>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Interactive workbench</p>
+          <h2 id="preview-title">From flat paths<br>to moving panels.</h2>
+        </div>
+        <p>Inspect source-derived rigid-panel motion across all 17 blanks. Toggle between 2D RIP RGB or contrast backing, switch CAD vs Studio Material presets (FBB, Kraft, Spot-UV, Greyboard), or upload artwork UV.</p>
+      </div>
+      <div class="demo-frame">
+        <iframe class="demo" src="demo/index.html?embed=1" title="Interactive carton model switcher and source-derived fold preview" loading="lazy"></iframe>
+      </div>
+      <div class="demo-caption">
+        <p>Rigid-panel visualization; baseline checks four positions at 0.5 mm tolerance, while coordinated partial-lock motion checks 101 samples plus endpoint/loop closure. The 2D dieline remains available if JavaScript, Three.js r128 or WebGL is unavailable.</p>
+        <nav class="actions" aria-label="Viewer links">
+          <a class="btn" href="demo/index.html">Open standalone viewer</a>
+          <a class="btn" href="demo/gallery.html">Browse 102 specimens</a>
+        </nav>
+      </div>
     </section>
+
+    <!-- BAND 6B: 15-SECOND MOTION SHOWREEL -->
+    <section class="section" id="showreel" aria-labelledby="showreel-title">
+      <div class="showreel-layout">
+        <figure class="ds-card capture-card" id="showreel-stage" data-playing="false">
+          <img id="showreel-media" src="assets/tuck-fold-75.png" data-poster="assets/tuck-fold-75.png" data-gif="assets/origami-cad-promo.gif" alt="Three-quarter folded 3D tuck carton render" width="1056" height="1056" loading="lazy" onerror="this.onerror=null;this.alt='Image unavailable: '+this.alt">
+          <figcaption class="plate-caption">
+            <span>15-second showreel · 120 BPM · 60fps 3x tmix</span>
+            <span>Monochrome Studio Sequence</span>
+          </figcaption>
+        </figure>
+        <div class="showreel-copy">
+          <p class="eyebrow">Motion showreel</p>
+          <h2 id="showreel-title">15-Second Motion Showreel.<br>Deterministic 120 BPM playback.</h2>
+          <p>Built from the repo’s own dieline renders and fold keyframes at 120 BPM and 60fps 3x tmix. Play the motion loop inline, open the deterministic <code>window.seek(t)</code> Interactive Film HTML player, or download the 1080p60 MP4 master.</p>
+          <nav class="actions" aria-label="Showreel links">
+            <button id="showreel-toggle" type="button" class="btn btn-accent" aria-pressed="false">
+              <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>
+              <span>Play 15s Motion</span>
+            </button>
+            <a class="btn" href="assets/origami-cad-promo.mp4" download>
+              <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
+              <span>1080p MP4</span>
+            </a>
+            <a class="btn" href="assets/origami-cad-promo.html">
+              <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm48.24-94.78-64-40A8,8,0,0,0,100,88v80a8,8,0,0,0,12.24,6.78l64-40a8,8,0,0,0,0-13.56ZM116,153.57V102.43L156.91,128Z"/></svg>
+              <span>Interactive Film</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 7: HONEST WORKFLOW COMPARISON -->
     <section class="section" id="comparison" aria-labelledby="comparison-title">
-      <div class="section-head"><h2 id="comparison-title">Choose the workflow<br>for the job.</h2><p>A parameter-driven blank makes regeneration explicit. Drawing, recipient checks and physical sampling still have their own jobs.</p></div>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Honest trade-offs</p>
+          <h2 id="comparison-title">Choose the workflow<br>for the job.</h2>
+        </div>
+        <p>A parameter-driven blank makes regeneration explicit. Drawing, recipient qualification and physical sampling still keep their own roles.</p>
+      </div>
       <p class="scroll-note">On narrow screens, scroll the comparison horizontally.</p>
-      <div class="table-scroll" role="region" aria-label="Workflow comparison; scroll horizontally" tabindex="0"><table><caption>Workflow trade-offs, without claims about particular vendors.</caption><thead><tr><th scope="col">Task</th><th scope="col">Drawing / separate inspection</th><th scope="col">DESIGN:OS Origami</th></tr></thead><tbody><tr><th scope="row">Geometry changes</th><td>Edit a drawing and inspect each changed path.</td><td>Regenerate from dimensions, caliper and allowance mode; inspect the result.</td></tr>
-<tr><th scope="row">Printer handoff</th><td>Specify the recipient’s layers, spots and scale.</td><td>Start from an explicit five-spot PDF and mm/y-up printer DXF; still qualify the recipient.</td></tr>
-<tr><th scope="row">Fold inspection</th><td>Fold a sample or use a separate simulation workflow.</td><td>Inspect source-derived rigid-panel motion when the continuity gate permits it.</td></tr>
-<tr><th scope="row">Physical qualification</th><td>Check material, fit and manufacturing behaviour.</td><td>The same physical checks remain necessary; the preview does not replace them.</td></tr></tbody></table></div>
+      <div class="table-scroll" role="region" aria-label="Workflow comparison; scroll horizontally" tabindex="0">
+        <table>
+          <caption>Workflow trade-offs, without claims about particular vendors.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Task</th>
+              <th scope="col">Drawing / separate inspection</th>
+              <th scope="col">DESIGN:OS Origami</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Geometry changes</th>
+              <td>Edit a drawing manually and re-check every dependent flap and crease.</td>
+              <td>Regenerate from dimensions, caliper and allowance mode; inspect the result.</td>
+            </tr>
+            <tr>
+              <th scope="row">Printer handoff</th>
+              <td>Specify the recipient’s layers, spots and scale by hand per template.</td>
+              <td>Start from an explicit five-spot PDF and mm/y-up printer DXF; still qualify the recipient.</td>
+            </tr>
+            <tr>
+              <th scope="row">Fold inspection</th>
+              <td>Fold a physical mock-up or move into a separate 3D CAD workflow.</td>
+              <td>Inspect source-derived rigid-panel motion when the continuity gate permits it.</td>
+            </tr>
+            <tr>
+              <th scope="row">Physical qualification</th>
+              <td>Verify paperboard grain, tooling bounce and assembly tolerances directly.</td>
+              <td>The same physical checks remain necessary; the 3D preview does not replace them.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p class="honest-aside">Use a recipient-qualified CAD/prepress workflow for accepted manufacturing exchange. Use a physical sample to establish fold/fit. These generated files and previews do not establish either outcome.</p>
     </section>
-    <section class="section" id="faq" aria-labelledby="faq-title"><div class="faq-layout"><h2 id="faq-title">Before you<br>cut or fold.</h2><div class="faq-list"><details id="faq-1"><summary>What does DESIGN:OS Origami generate?</summary><p>It generates 15 flagship parametric packaging products as 17 separate SVG and presentation R12 DXF blanks (<code>generate --type</code>), plus 102 clean-room specimens (<code>specimen --slug</code>, Series I: 50 / Series II: 52 across Shopping Bags 13, Rigid Boxes 24, Folding Boxes 56, Gift Card Carriers 9), standalone Dual-Mode 2D/3D viewers, optional Blender 5.2+ 7-substrate Studio OBJ exports, and a separate printer profile with five-spot PDF and R2000 DXF. Two-piece products export two independently named blanks. Miura-ori and deer-base are presentation-only research patterns.</p></details>
-<details id="faq-2"><summary>Which cartons have a 3D fold preview?</summary><p>All 17 flagship catalogue blanks (<code>generate --type</code>) and all 102 clean-room specimens (<code>specimen --slug</code>, Series I: 50 / Series II: 52 across Shopping Bags 13, Rigid Boxes 24, Folding Boxes 56, Gift Card Carriers 9) ship with qualified source-derived Dual-Mode 3D previews: 14 flagship blanks articulate via a rigid spanning tree, 3 flagship blanks (<code>diamond-box</code>, <code>zero-glue-tray</code>, <code>crash-lock-box</code>) use coordinated <code>locked-seams-partial</code> previews, and the 102 specimens are verified at <code>0/102</code> Möller tri-tri self-piercing and <code>0.00 mm</code> glued-tube seam closure. Availability depends on the generated geometry; it does not prove physical fold/fit.</p></details>
-<details id="faq-3"><summary>What is in the printer profile?</summary><p>The defaults are CutContour, CreaseLine, Perforation, Bleed and GlueArea, with 1 pt PDF strokes, a five-spot legend and 3 mm bleed. Printer DXF is R2000 with millimetre units and y-up coordinates. Recipient RIP/CAD import is not verified.</p></details>
-<details id="faq-4"><summary>How do bend allowance modes work?</summary><p>Default <code>heuristic_045t</code> applies 0.45 × caliper at 90°. Passing <code>--allowance-mode neutral_axis_arc</code> switches to arc geometry <code>rad × (R + K × caliper)</code>, which adds 57.1% allowance at 0.5 mm caliper and R=0.</p></details>
-<details id="faq-5"><summary>Does the preview prove the carton will fold and fit?</summary><p>No. The baseline checks continuity at 25%, 50%, 75% and 100% with a 0.5 mm tolerance. Coordinated partial-lock motion must additionally pass 101 samples and endpoint/loop closure checks. The preview does not prove continuous-time motion, collision avoidance, material behaviour, glue closure or physical fold/fit.</p></details>
-<details id="faq-6"><summary>What are the license and browser requirements?</summary><p>Original repository work is licensed under PolyForm Shield 1.0.0 (free to use and modify, including for paid work; you may not resell it or ship a competing product from it); third-party references retain their own rights. The static landing page has no analytics, cookies or widgets. The embedded viewer requires JavaScript, WebGL and the pinned Three.js r128 script; its 2D dieline remains available when 3D cannot load.</p></details></div></div></section>
+
+    <!-- BAND 8: FAQ ACCORDION (1:1 WITH JSON-LD FAQPAGE) -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="faq-layout">
+        <div class="faq-intro">
+          <p class="eyebrow">Frequently asked</p>
+          <h2 id="faq-title">Before you<br>cut or fold.</h2>
+          <p>Exact file formats, continuity gates, allowance math, and polyform licensing.</p>
+        </div>
+        <div class="faq-list">
+          <details id="faq-1">
+            <summary>
+              <span>What does DESIGN:OS Origami generate?</span>
+              <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+            </summary>
+            <p>It generates 15 flagship products as 17 SVG and R12 DXF blanks (<code>generate --type</code>), plus 102 clean-room specimens (<code>specimen --slug</code> across Series I: 50 and Series II: 52), Dual-Mode 2D/3D viewers, opt-in Blender 5.2+ Studio OBJ exports, and five-spot printer PDFs and R2000 DXFs. Miura-ori and deer-base are presentation-only research patterns.</p>
+          </details>
+          <details id="faq-2">
+            <summary>
+              <span>Which cartons have a 3D fold preview?</span>
+              <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+            </summary>
+            <p>All 17 flagship blanks and all 102 clean-room specimens (13 Shopping Bags, 24 Rigid Boxes, 56 Folding Boxes, 9 Gift Card Carriers) include source-derived Dual-Mode 3D previews: 14 flagship blanks use rigid-tree articulation, 3 (diamond-box, zero-glue-tray, crash-lock-box) use locked-seams-partial, and 102/102 pass 0 self-piercing and 0.00 mm tube-closure checks.</p>
+          </details>
+          <details id="faq-3">
+            <summary>
+              <span>What is in the printer profile?</span>
+              <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+            </summary>
+            <p>The defaults are CutContour, CreaseLine, Perforation, Bleed and GlueArea, with 1 pt PDF strokes, a five-spot legend and 3 mm bleed. Printer DXF is R2000 with millimetre units and y-up coordinates. Recipient RIP/CAD import is not verified.</p>
+          </details>
+          <details id="faq-4">
+            <summary>
+              <span>How do bend allowance modes work?</span>
+              <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+            </summary>
+            <p>Default <code>heuristic_045t</code> applies 0.45 * caliper at 90 degrees for baseline carton compatibility. Passing <code>--allowance-mode neutral_axis_arc</code> switches to arc geometry rad * (R + K * caliper), which adds 57.1% allowance at 0.5 mm caliper and R=0.</p>
+          </details>
+          <details id="faq-5">
+            <summary>
+              <span>Does the preview prove the carton will fold and fit?</span>
+              <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+            </summary>
+            <p>No. The baseline checks continuity at 25%, 50%, 75% and 100% with a 0.5 mm tolerance. Coordinated partial-lock motion must additionally pass 101 samples and endpoint/loop closure checks. The preview does not prove continuous-time motion, collision avoidance, material behaviour, glue closure or physical fold/fit.</p>
+          </details>
+          <details id="faq-6">
+            <summary>
+              <span>What are the licence and browser requirements?</span>
+              <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+            </summary>
+            <p>Original repository work is source-available under PolyForm Shield 1.0.0 (free to use and modify, including commercial projects; you may not resell it or ship a competing product); third-party works keep their own licences. This static page uses zero analytics, cookies or external widgets. The 3D viewer needs JavaScript, WebGL and pinned Three.js r128; 2D dielines always load.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 9: QUICKSTART TERMINAL & SAFE LOOP -->
     <section class="section quickstart" id="quickstart" aria-labelledby="quickstart-title">
-      <h2 id="quickstart-title">Generate your first blank.</h2><p>From the repository checkout, with Python ≥3.10 and zero third-party packages. Generate presentation files, five-spot printer exchange files, neutral-axis allowances, or caliper-extruded Studio OBJ meshes.</p>
-      <pre><code>PYTHONPATH=src python3 -P -B -m origami_cad.cli generate --type tuck-box --output-dir output
-PYTHONPATH=src python3 -P -B -m origami_cad.cli generate --type tuck-box --profile printer --output-dir output
-PYTHONPATH=src python3 -P -B -m origami_cad.cli generate --type tuck-123-bottom --allowance-mode neutral_axis_arc --studio-obj --output-dir output
-PYTHONPATH=src python3 -P -B -m origami_cad.cli specimen --list
-PYTHONPATH=src python3 -P -B -m origami_cad.cli specimen --slug triangle-box --profile printer --output-dir output-specimen
-find output -maxdepth 1 -type f | sort</code></pre>
-      <p class="code-caption">The sorted file list for the first tuck-box presentation + printer run:</p><pre><code>output/TuckBox_80x50x120.dxf
+      <div class="quickstart-head">
+        <p class="eyebrow">Pure-stdlib runtime</p>
+        <h2 id="quickstart-title">Generate your first blank.</h2>
+        <p>From the repository checkout, with Python ≥3.10 and zero third-party packages (<code>dependencies = []</code>, <code>python3 -P -B</code>). Run unit tests, generate presentation and five-spot printer exports, inspect any of the 102 specimens, or run the 13-check skill pipeline.</p>
+      </div>
+      <div class="quickstart-grid">
+        <div>
+<pre class="ds-code"><code>git clone https://github.com/jangtrinh/design-os-origami.git
+cd design-os-origami
+PYTHONPATH=.:src:tests python3 -P -B -m unittest discover -s tests -v</code></pre>
+<pre class="ds-code"><code>PYTHONPATH=src python3 -P -B -m origami_cad.cli generate \
+  --type tuck-box --output-dir output
+PYTHONPATH=src python3 -P -B -m origami_cad.cli generate \
+  --type tuck-box --profile printer --output-dir output
+PYTHONPATH=src python3 -P -B -m origami_cad.cli generate \
+  --type tuck-123-bottom --allowance-mode neutral_axis_arc \
+  --studio-obj --output-dir output</code></pre>
+<pre class="ds-code"><code>PYTHONPATH=src python3 -P -B -m origami_cad.cli specimen --list
+PYTHONPATH=src python3 -P -B -m origami_cad.cli specimen \
+  --slug triangle-box --profile printer --output-dir output-specimen</code></pre>
+<pre class="ds-code"><code>python3 -P -B skills/es-origami-cad/build.py --repo-root . \
+  --spec skills/es-origami-cad/examples/rigid-2piece-box-printer.json \
+  --output-dir /tmp/rigid-box-run
+python3 -P -B skills/es-origami-cad/validate.py --repo-root . \
+  --output-dir /tmp/rigid-box-run
+python3 -P -B scripts/self_check.py</code></pre>
+        </div>
+        <div>
+          <ol class="safe-loop">
+            <li>Generate the presentation files and inspect the full SVG blank. Keep each earlier delivery in a separate output directory before regenerating.</li>
+            <li>Generate the printer profile and inspect its PDF legend, spot names, bleed and dimensions at 100% scale.</li>
+            <li>Open the generated viewer, inspect available fold motion and partial-lock badges, then qualify RIP/CAD import and physical fold/fit with the recipient before manufacturing.</li>
+          </ol>
+          <p class="code-caption">Sorted output from a presentation + five-spot printer run on <code>tuck-box</code>:</p>
+<pre class="ds-code"><code>output/TuckBox_80x50x120.dxf
 output/TuckBox_80x50x120.svg
 output/TuckBox_80x50x120_printer.dxf
 output/TuckBox_80x50x120_printer.pdf
 output/TuckBox_80x50x120_viewer.html</code></pre>
-      <ol class="safe-loop"><li>Generate the presentation files and inspect the full SVG blank. Keep each earlier delivery in a separate output directory before regenerating.</li><li>Generate the printer profile and inspect its PDF legend, spot names, bleed and dimensions at 100% scale.</li><li>Open the generated viewer, inspect available fold motion and partial-lock badges, then qualify RIP/CAD import and physical fold/fit with the recipient before manufacturing.</li></ol>
+        </div>
+      </div>
     </section>
+
+    <!-- BAND 10A: VERIFICATION LIMITS & CONTRACTS -->
     <section class="section" id="limits" aria-labelledby="limits-title">
-      <div class="limits"><h2 id="limits-title">What is NOT verified</h2><ul><li>Recipient RIP/CAD import and prepress acceptance are not verified.</li><li>Physical fold/fit, material springback, grain, tooling and manufacturing tolerances are not verified.</li><li>The baseline samples four positions; coordinated partial-lock motion also passes 101 samples and endpoint/loop closure checks, with the same 0.5 mm seam tolerance. Continuous-time motion, automatic locking and collision avoidance are not verified.</li></ul><p>Score allowances are geometric formulas, not material test certificates. The 10 knowledge documents follow Ontology v2 provenance (36 multi-publisher cited claims across 22 publishers with independent R12 audit), yet documentation never substitutes for physical sample cutting or recipient RIP qualification.</p></div>
-      <div class="read-next"><h3>Read the contracts.</h3><ul class="link-list"><li><a href="demo/gallery.html">102-Specimen Interactive Gallery (Series I &amp; II)</a></li><li><a href="cookbook.md">Prompt &amp; CLI cookbook</a></li><li><a href="printer-profile.md">Printer profile: spots, bleed, scale and exchange limits</a></li><li><a href="fold-preview.md">Fold preview: extraction, continuity and motion limits</a></li><li><a href="ai-hosts/index.md">Use with your local AI host</a></li><li><a href="https://github.com/jangtrinh/design-os-origami#readme">README</a></li></ul><p class="publication-note">The public repository name and canonical URL are prepared for publication. Remote availability is not verified.</p></div>
+      <div class="limits">
+        <p class="eyebrow">Verification boundary</p>
+        <h2 id="limits-title">What is NOT verified</h2>
+        <ul>
+          <li>Recipient RIP/CAD import and prepress acceptance are not verified (<code>recipient import unverified</code>).</li>
+          <li>Physical fold/fit, material springback, grain, tooling and manufacturing tolerances are not verified (<code>physical fold/fit unverified</code>).</li>
+          <li>The baseline samples four positions; coordinated partial-lock motion also passes 101 samples and endpoint/loop closure checks, with the same 0.5 mm seam tolerance. Continuous-time motion, automatic locking and collision avoidance are not verified.</li>
+        </ul>
+        <p>Score allowances are geometric formulas, not material test certificates. The 10 knowledge documents follow Ontology v2 provenance (36 multi-publisher cited claims across 22 publishers, verified by independent R12 audit <code>stop-sufficient</code>), yet documentation never substitutes for physical sample cutting or recipient RIP qualification.</p>
+      </div>
+
+      <div class="read-next">
+        <h3>Read the contracts.</h3>
+        <div class="link-list">
+          <a class="ds-icon-row" href="demo/gallery.html">
+            <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></svg>
+            <span class="ds-icon-row-label">102-Specimen Interactive Gallery (Series I &amp; II)</span>
+            <span class="ds-icon-row-meta">gallery</span>
+            <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+          </a>
+          <a class="ds-icon-row" href="https://github.com/jangtrinh/design-os-origami/blob/main/docs/cookbook.md">
+            <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg>
+            <span class="ds-icon-row-label">Prompt &amp; CLI cookbook</span>
+            <span class="ds-icon-row-meta">recipes</span>
+            <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+          </a>
+          <a class="ds-icon-row" href="https://github.com/jangtrinh/design-os-origami/blob/main/docs/printer-profile.md">
+            <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M214.67,72H200V40a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8V72H41.33C27.36,72,16,82.77,16,96v80a8,8,0,0,0,8,8H56v32a8,8,0,0,0,8,8H192a8,8,0,0,0,8-8V184h32a8,8,0,0,0,8-8V96C240,82.77,228.64,72,214.67,72ZM72,48H184V72H72ZM184,208H72V160H184Zm40-40H200V152a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8v16H32V96c0-4.41,4.19-8,9.33-8H214.67c5.14,0,9.33,3.59,9.33,8Zm-24-52a12,12,0,1,1-12-12A12,12,0,0,1,200,116Z"/></svg>
+            <span class="ds-icon-row-label">Printer profile: spots, bleed, scale and exchange limits</span>
+            <span class="ds-icon-row-meta">prepress</span>
+            <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+          </a>
+          <a class="ds-icon-row" href="https://github.com/jangtrinh/design-os-origami/blob/main/docs/fold-preview.md">
+            <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg>
+            <span class="ds-icon-row-label">Fold preview: extraction, continuity and motion limits</span>
+            <span class="ds-icon-row-meta">kinematics</span>
+            <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+          </a>
+          <a class="ds-icon-row" href="https://github.com/jangtrinh/design-os-origami/blob/main/docs/ai-hosts/index.md">
+            <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,128a8,8,0,0,1-3,6.25l-40,32a8,8,0,1,1-10-12.5L107.19,128,75,102.25a8,8,0,1,1,10-12.5l40,32A8,8,0,0,1,128,128Zm48,24H136a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm56-96V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Z"/></svg>
+            <span class="ds-icon-row-label">Use with your local AI host</span>
+            <span class="ds-icon-row-meta">hosts</span>
+            <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+          </a>
+          <a class="ds-icon-row" href="https://github.com/jangtrinh/design-os-origami#readme">
+            <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
+            <span class="ds-icon-row-label">GitHub README</span>
+            <span class="ds-icon-row-meta">source</span>
+            <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+          </a>
+        </div>
+        <p class="publication-note">The public repository name and canonical URL are prepared for publication. Remote availability is not verified.</p>
+      </div>
+    </section>
+
+    <!-- BAND 10B: 13-ENGINE DESIGN:OS DIRECTORY -->
+    <section class="section ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
+      <p class="eyebrow">DESIGN:OS ecosystem</p>
+      <h2 id="ecosystem-title">13 source-available engines in DESIGN:OS</h2>
+      <p><code>design-os-origami</code> is one of the 13 source-available engines built on the shared DESIGN:OS standard.</p>
+      <div class="link-list">
+        <a class="ds-icon-row eco-lead" href="https://jangtrinh.github.io/design-os/">
+          <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,128a8,8,0,0,1-3,6.25l-40,32a8,8,0,1,1-10-12.5L107.19,128,75,102.25a8,8,0,1,1,10-12.5l40,32A8,8,0,0,1,128,128Zm48,24H136a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm56-96V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Z"/></svg>
+          <span class="ds-icon-row-label">DESIGN:OS CLI — Multi-runtime design CLI for Claude Code, Codex &amp; Antigravity</span>
+          <span class="ds-icon-row-meta">cli</span>
+          <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </a>
+        <a class="ds-icon-row" href="https://jangtrinh.github.io/design-os-knowledge-builder/">
+          <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></svg>
+          <span class="ds-icon-row-label">Knowledge Builder — Multimodal knowledge compiler with UKMC.v1 contract</span>
+          <span class="ds-icon-row-meta">compiler</span>
+          <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </a>
+        <a class="ds-icon-row" href="https://jangtrinh.github.io/design-os-figma-plugin/">
+          <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M235.32,73.37,182.63,20.69a16,16,0,0,0-22.63,0L20.68,160a16,16,0,0,0,0,22.63l52.69,52.68a16,16,0,0,0,22.63,0L235.32,96A16,16,0,0,0,235.32,73.37ZM84.68,224,32,171.31l32-32,26.34,26.35a8,8,0,0,0,11.32-11.32L75.31,128,96,107.31l26.34,26.35a8,8,0,0,0,11.32-11.32L107.31,96,128,75.31l26.34,26.35a8,8,0,0,0,11.32-11.32L139.31,64l32-32L224,84.69Z"/></svg>
+          <span class="ds-icon-row-label">Figma Plugin &amp; CLI — Live canvas bridge for AI agents on Figma Free</span>
+          <span class="ds-icon-row-meta">plugin</span>
+          <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </a>
+        <a class="ds-icon-row" href="https://jangtrinh.github.io/design-os-svg-animation/">
+          <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm48.24-94.78-64-40A8,8,0,0,0,100,88v80a8,8,0,0,0,12.24,6.78l64-40a8,8,0,0,0,0-13.56ZM116,153.57V102.43L156.91,128Z"/></svg>
+          <span class="ds-icon-row-label">SVG Animation Engine — Deterministic vector animation &amp; 1080p 60fps pipeline</span>
+          <span class="ds-icon-row-meta">engine</span>
+          <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </a>
+        <a class="ds-icon-row" href="https://jangtrinh.github.io/design-os-3d-blender/">
+          <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg>
+          <span class="ds-icon-row-label">3D Blender Agent — Mechanical parts generation with Three.js CAD viewer</span>
+          <span class="ds-icon-row-meta">3d / cad</span>
+          <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </a>
+        <a class="ds-icon-row" href="https://jangtrinh.github.io/design-os-drone-showcase/">
+          <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M230.64,49.36a32,32,0,0,0-45.26,0h0a31.9,31.9,0,0,0-5.16,6.76L152,48.42A32,32,0,0,0,97.37,25.36h0a32.06,32.06,0,0,0-5.76,37.41L57.67,93.32a32.05,32.05,0,0,0-40.31,4.05h0a32,32,0,0,0,42.89,47.41l70,51.36a32,32,0,1,0,47.57-14.69l27.39-77.59q1.38.12,2.76.12a32,32,0,0,0,22.63-54.62Zm-122-12.69h0a16,16,0,1,1,0,22.64A16,16,0,0,1,108.68,36.67Zm-80,94.65a16,16,0,0,1,0-22.64h0a16,16,0,1,1,0,22.64Zm142.65,88a16,16,0,0,1-22.63-22.63h0a16,16,0,1,1,22.63,22.63Zm-8.55-43.18a32,32,0,0,0-23,7.08l-70-51.36a32.17,32.17,0,0,0-1.34-26.65l33.95-30.55a32,32,0,0,0,45.47-10.81L176,71.56a32,32,0,0,0,14.12,27Zm56.56-92.84A16,16,0,1,1,196.7,60.68h0a16,16,0,0,1,22.63,22.63Z"/></svg>
+          <span class="ds-icon-row-label">OPAH ONE Drone — 249g indoor drone showcase with scroll-scrub kinematics</span>
+          <span class="ds-icon-row-meta">hardware</span>
+          <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </a>
+        <a class="ds-icon-row" href="https://jangtrinh.github.io/design-os-github-page/">
+          <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></svg>
+          <span class="ds-icon-row-label">GitHub Pages Engine — 9-tier scaffolder with SEO, AEO &amp; GEO</span>
+          <span class="ds-icon-row-meta">pages</span>
+          <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </a>
+        <a class="ds-icon-row" href="https://jangtrinh.github.io/design-os-apple/">
+          <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></svg>
+          <span class="ds-icon-row-label">Apple Design OS — Native SwiftUI 6.2 component system for Apple OS</span>
+          <span class="ds-icon-row-meta">swiftui</span>
+          <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </a>
+        <a class="ds-icon-row" href="https://jangtrinh.github.io/design-os-pedagogy/">
+          <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg>
+          <span class="ds-icon-row-label">Agent Teacher — Evidence-graded pedagogy library and curriculum runtime</span>
+          <span class="ds-icon-row-meta">pedagogy</span>
+          <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </a>
+        <a class="ds-icon-row" href="https://jangtrinh.github.io/design-os-origami/">
+          <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z"/></svg>
+          <span class="ds-icon-row-label">Origami CAD — Parametric packaging dielines, spot PDFs &amp; 3D fold previews</span>
+          <span class="ds-icon-row-meta">packaging</span>
+          <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </a>
+        <a class="ds-icon-row" href="https://jangtrinh.github.io/design-os-voice-ux/">
+          <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg>
+          <span class="ds-icon-row-label">Voice UX Architecture — Full-duplex barge-in FSMs &amp; sub-500ms voice specs</span>
+          <span class="ds-icon-row-meta">voice-ai</span>
+          <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </a>
+        <a class="ds-icon-row" href="https://jangtrinh.github.io/design-os-code2flow/">
+          <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></svg>
+          <span class="ds-icon-row-label">Code2Flow — Local-first codebase-to-user-flow audit CLI across 7 frameworks</span>
+          <span class="ds-icon-row-meta">ast / audit</span>
+          <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </a>
+        <a class="ds-icon-row" href="https://jangtrinh.github.io/design-os-generative-ui/">
+          <svg class="ph" data-lead="true" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg>
+          <span class="ds-icon-row-label">Generative UI — Streaming interactive visual runtime with morphdom &amp; WebGL</span>
+          <span class="ds-icon-row-meta">runtime</span>
+          <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+        </a>
+      </div>
     </section>
   </main>
-  <footer class="wrap"><a href="https://github.com/jangtrinh/design-os-origami">GitHub</a><a href="https://github.com/jangtrinh/design-os-origami/blob/main/LICENSE">PolyForm Shield license</a><a href="https://www.jang.work/?utm_source=github&utm_medium=pages&utm_campaign=design-os-origami">jang.work</a><a href="#top">Back to top</a></footer>
-<script src="assets/viewer-embed.js"></script>
-<script>
-(() => {
-  const tabs = [...document.querySelectorAll('.family-tab[data-filter]')];
-  const cards = [...document.querySelectorAll('.gallery .model')];
-  const status = document.getElementById('explorer-status');
-  if (!tabs.length || !cards.length) return;
-  function applyFilter(filter) {
-    for (const tab of tabs) {
-      const selected = tab.dataset.filter === filter;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-    }
-    let live = 0, research = 0, ref = 0;
-    for (const card of cards) {
-      const show = filter === 'all' || card.dataset.family === filter;
-      card.hidden = !show;
-      if (show) {
-        if (card.dataset.kind === 'live') live++;
-        else if (card.dataset.kind === 'research') research++;
-        else ref++;
+
+  <footer class="wrap">
+    <span>Built by <a href="https://www.jang.work/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=design-os-origami">Jang Trịnh</a> · DESIGN:OS Origami CAD</span>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="https://github.com/jangtrinh/design-os-origami">
+        <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a href="https://github.com/jangtrinh/design-os-origami/blob/main/LICENSE">
+        <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z"/></svg>
+        <span>PolyForm Shield 1.0.0</span>
+      </a>
+      <a href="https://buymeacoffee.com/jangtrinh">
+        <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm40,8a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,120,64Zm32,0a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,152,64Zm96,56v8a40,40,0,0,1-37.51,39.91,96.59,96.59,0,0,1-27,40.09H208a8,8,0,0,1,0,16H32a8,8,0,0,1,0-16H56.54A96.3,96.3,0,0,1,24,136V88a8,8,0,0,1,8-8H208A40,40,0,0,1,248,120ZM200,96H40v40a80.27,80.27,0,0,0,45.12,72h69.76A80.27,80.27,0,0,0,200,136Zm32,24a24,24,0,0,0-16-22.62V136a95.78,95.78,0,0,1-1.2,15A24,24,0,0,0,232,128Z"/></svg>
+        <span>Buy Me a Coffee</span>
+      </a>
+      <a href="#top">
+        <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></svg>
+        <span>Back to top</span>
+      </a>
+    </nav>
+  </footer>
+
+  <script src="assets/viewer-embed.js"></script>
+  <script>
+  (() => {
+    const tabs = [...document.querySelectorAll('.family-tab[data-filter]')];
+    const rows = [...document.querySelectorAll('.cad-register .cad-row')];
+    const status = document.getElementById('explorer-status');
+    const panel = document.getElementById('cad-register-panel');
+    if (tabs.length && rows.length) {
+      const labels = {
+        all: '4 packaging families',
+        'folding-cartons': 'Folding Cartons',
+        'corrugated-fefco': 'Corrugated FEFCO',
+        'bags-rigid': 'Bags & Rigid',
+        'origami-math': 'Zero-Glue & Origami Math'
+      };
+      function applyFilter(filter) {
+        let activeTab = null;
+        for (const tab of tabs) {
+          const selected = tab.dataset.filter === filter;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected) activeTab = tab;
+        }
+        if (panel && activeTab && activeTab.id) {
+          panel.setAttribute('aria-labelledby', activeTab.id);
+        }
+        let visibleCount = 0;
+        for (const row of rows) {
+          const show = filter === 'all' || row.dataset.family === filter;
+          row.hidden = !show;
+          if (show) visibleCount++;
+        }
+        if (status) {
+          const scope = labels[filter] || filter;
+          status.textContent = `Showing ${visibleCount} live parametric CAD blank${visibleCount === 1 ? '' : 's'} across ${scope}.`;
+        }
       }
+      tabs.forEach((tab, idx) => {
+        tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+        tab.addEventListener('click', () => applyFilter(tab.dataset.filter));
+        tab.addEventListener('keydown', event => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          let next = idx;
+          if (event.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = tabs.length - 1;
+          tabs[next].focus();
+          applyFilter(tabs[next].dataset.filter);
+        });
+      });
     }
-    if (status) {
-      const total = live + research + ref;
-      status.textContent = `Showing ${total} entries: ${live} live parametric CAD blanks, ${research} research pattern${research === 1 ? '' : 's'} (no 3D), and ${ref} reference archetype${ref === 1 ? '' : 's'} (no generator yet).`;
+
+    const media = document.getElementById('showreel-media');
+    const stage = document.getElementById('showreel-stage');
+    const toggle = document.getElementById('showreel-toggle');
+    if (media && stage && toggle) {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const playIcon = '<path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/>';
+      const stopIcon = '<path d="M200,32H56A24,24,0,0,0,32,56V200a24,24,0,0,0,24,24H200a24,24,0,0,0,24-24V56A24,24,0,0,0,200,32Zm8,168a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H200a8,8,0,0,1,8,8Z"/>';
+      function setPlaying(playing) {
+        const active = Boolean(playing);
+        media.src = active ? media.dataset.gif : media.dataset.poster;
+        media.alt = active ? 'Origami CAD 15-second 120 BPM monochrome motion showreel' : 'Three-quarter folded 3D tuck carton render';
+        stage.dataset.playing = String(active);
+        toggle.setAttribute('aria-pressed', String(active));
+        const svg = toggle.querySelector('svg');
+        const label = toggle.querySelector('span');
+        if (svg) svg.innerHTML = active ? stopIcon : playIcon;
+        if (label) label.textContent = active ? 'Stop 15s Motion' : 'Play 15s Motion';
+      }
+      if (reducedMotion) setPlaying(false);
+      toggle.addEventListener('click', () => {
+        const next = toggle.getAttribute('aria-pressed') !== 'true';
+        setPlaying(next);
+      });
     }
-  }
-  tabs.forEach((tab, idx) => {
-    tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
-    tab.addEventListener('click', () => applyFilter(tab.dataset.filter));
-    tab.addEventListener('keydown', event => {
-      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-      event.preventDefault();
-      let next = idx;
-      if (event.key === 'ArrowRight') next = (idx + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = tabs.length - 1;
-      tabs[next].focus();
-      applyFilter(tabs[next].dataset.filter);
-    });
-  });
-})();
-</script>
+  })();
+  </script>
 </body>
 </html>
