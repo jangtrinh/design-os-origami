@@ -59,12 +59,20 @@ class Facet2D:
     fold_angle_deg: float = 0.0               # target angle relative to base
 
 
+ALLOWANCE_MODES = ("heuristic_045t", "neutral_axis_arc")
+
+
 class OrigamiCreasePattern:
     """Represents a 2D crease pattern with packaging and origami validation."""
 
-    def __init__(self, name: str, thickness_mm: float = 0.5):
-        self.name = name
-        self.thickness_mm = thickness_mm
+    def __init__(self, name: str, thickness_mm: float = 0.5, *,
+                 substrate: str = "folding-boxboard-fbb",
+                 allowance_mode: str = "heuristic_045t",
+                 grain_direction: str = "cross-crease"):
+        if allowance_mode not in ALLOWANCE_MODES:
+            raise ValueError(f"Unknown allowance_mode: {allowance_mode!r}")
+        self.name, self.thickness_mm = name, thickness_mm
+        self.substrate, self.allowance_mode, self.grain_direction = substrate, allowance_mode, grain_direction
         self.creases: List[CreaseLine] = []
         self.facets: List[Facet2D] = []
 
@@ -76,10 +84,18 @@ class OrigamiCreasePattern:
     def add_facet(self, name: str, vertices: List[Point2D], hinge_crease_index: Optional[int] = None, fold_angle_deg: float = 0.0):
         self.facets.append(Facet2D(name, vertices, hinge_crease_index, fold_angle_deg))
 
-    def calculate_score_allowance(self, angle_deg: float = 90.0, k_factor: float = 0.45) -> float:
-        """Calculate paperboard thickness bend allowance."""
-        # For 90 degree fold: Delta L = 0.5 * thickness
-        return (angle_deg / 180.0) * (k_factor * 2.0 * self.thickness_mm)
+    def calculate_score_allowance(self, angle_deg: float = 90.0, k_factor: float = 0.45,
+                                  allowance_mode: str = "heuristic_045t", bend_radius_mm: float = 0.0) -> float:
+        """Paperboard bend allowance: ``heuristic_045t`` (0.45*t at 90 deg) or ``neutral_axis_arc`` (rad*(R+K*t), ~57.1% larger)."""
+        if allowance_mode == "heuristic_045t":
+            return (angle_deg / 180.0) * (k_factor * 2.0 * self.thickness_mm)
+        if allowance_mode == "neutral_axis_arc":
+            return math.radians(angle_deg) * (bend_radius_mm + k_factor * self.thickness_mm)
+        raise ValueError(f"Unknown allowance_mode: {allowance_mode!r}")
+
+    def compute_crease_allowance(self, angle_deg: float = 90.0, k_factor: float = 0.45, bend_radius_mm: float = 0.0) -> float:
+        """Calculate bend allowance using this pattern's configured ``allowance_mode``."""
+        return self.calculate_score_allowance(angle_deg, k_factor, self.allowance_mode, bend_radius_mm)
 
     def validate_kawasaki_at_vertex(self, vertex: Point2D, tolerance_deg: float = 0.5) -> Tuple[bool, str]:
         """

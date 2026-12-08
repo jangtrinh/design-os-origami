@@ -10,7 +10,7 @@ import unittest
 class TestMoreProductsCLI(unittest.TestCase):
     def test_new_types_export_one_file_per_blank(self):
         from origami_cad.product_registry import product_blanks
-        for slug in ('fefco-0201', 'fefco-0427', 'sleeve-tray', 'food-box'):
+        for slug in ('fefco-0201', 'fefco-0427', 'sleeve-tray', 'food-box', 'euro-shopping-bag', 'rigid-2piece-box', 'origami-envelope', 'tuck-123-bottom'):
             with self.subTest(slug=slug), tempfile.TemporaryDirectory() as directory:
                 expected = product_blanks(slug, width=180, depth=125, height=65, thickness=.6)
                 for profile, suffixes in (('presentation', ('.svg', '.dxf', '_viewer.html')),
@@ -33,12 +33,14 @@ class TestMoreProductsCLI(unittest.TestCase):
 
     def test_two_piece_names_and_registered_counts(self):
         from origami_cad.product_registry import PRODUCTS, catalog_blanks, product_blanks
-        self.assertEqual(len(PRODUCTS),11)
-        entries=catalog_blanks()
-        self.assertEqual(len(entries),12)
-        self.assertEqual(len({e['slug'] for e in entries}),12)
-        self.assertEqual([e['part'] for e in entries if e['product']=='sleeve-tray'],['sleeve','tray'])
-        self.assertEqual(len(product_blanks('sleeve-tray')),2)
+        self.assertEqual(len(PRODUCTS), 15)
+        entries = catalog_blanks()
+        self.assertEqual(len(entries), 17)
+        self.assertEqual(len({e['slug'] for e in entries}), 17)
+        self.assertEqual([e['part'] for e in entries if e['product'] == 'sleeve-tray'], ['sleeve', 'tray'])
+        self.assertEqual(len(product_blanks('sleeve-tray')), 2)
+        self.assertEqual([e['part'] for e in entries if e['product'] == 'rigid-2piece-box'], ['base', 'lid'])
+        self.assertEqual(len(product_blanks('rigid-2piece-box')), 2)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "type": "rigid-2piece-box",
+  "parameters": {"width": 100, "depth": 80, "height": 50, "thickness": 1.5},
+  "profiles": ["presentation", "printer"],
+  "printer": {"bleed_mm": 3},
+  "preview_requirement": "available"
+}

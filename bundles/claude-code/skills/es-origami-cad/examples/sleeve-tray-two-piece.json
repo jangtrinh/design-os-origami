@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "type": "sleeve-tray",
+  "parameters": {"width": 120, "depth": 80, "height": 35, "thickness": 0.5},
+  "profiles": ["presentation", "printer"],
+  "printer": {"bleed_mm": 3},
+  "preview_requirement": "available"
+}

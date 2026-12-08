@@ -1,10 +1,10 @@
-# 12 blanks. 12 with 3D.
+# 17 blanks. 17 with 3D.
 
 ### DESIGN:OS Origami CAD (`design-os-origami`)
 
 **Parametric packaging dielines, Kawasaki/Maekawa foldability verification, spot-color print PDFs/DXFs, and source-derived 3D fold previews.**
 
-Generate production-ready tuck boxes, mailers, sleeves, trays, and origami crease patterns with zero third-party Python dependencies and a 13-check mechanical validation gate.
+Generate 15 parametric packaging products (17 physical blanks) plus 2 research crease patterns with zero third-party Python dependencies (`dependencies = []`, `python3 -I`) and a 13-check mechanical validation gate.
 
 <p align="center">
   <img src="docs/images/cover.png" alt="DESIGN:OS Origami CAD — 2:1 Axonometric Technical Architecture" width="840">
@@ -19,55 +19,53 @@ Generate production-ready tuck boxes, mailers, sleeves, trays, and origami creas
 </p>
 
 <p align="center">
-  <a href="#quickstart">Quickstart</a> · <a href="#what-it-makes">What it makes</a> · <a href="#installation">Install</a> · <a href="#how-it-works">How it works</a> · <a href="#commands--diagnostics">Commands</a> · <a href="#quality-bar--limitations">Limits</a>
+  <a href="#quickstart">Quickstart</a> · <a href="#what-it-makes">What it makes</a> · <a href="#two-runtime-architecture">Architecture</a> · <a href="#installation">Install</a> · <a href="#commands--diagnostics">Commands</a> · <a href="#quality-bar--limitations">Limits</a>
 </p>
 
 ---
 
 ## Why this exists
 
-Asking a general LLM to draw a packaging dieline produces disconnected SVG lines that cannot fold in 3D, lack paperboard caliper allowances, and fail commercial die-cutting separation checks. **`design-os-origami`** is a pure-Python stdlib parametric CAD engine with topological graph verification, spot-color PDF/DXF generation, and source-derived 3D fold kinematics.
+Asking a general LLM to draw a packaging dieline produces disconnected SVG lines that cannot fold in 3D, ignore paperboard caliper allowances, and fail commercial die-cutting separation checks. **`design-os-origami`** pairs a pure-stdlib Python parametric CAD engine (Runtime 1) with an optional Blender 5.2+ Cycles / MaterialX studio bridge (Runtime 2).
 
 | Dimension | Generic AI / Manual Workflow | DESIGN:OS Origami CAD (`DESIGN:OS`) |
 | :--- | :--- | :--- |
-| **Fold Topology** | Hallucinated SVG rectangles with unattached flaps | Mathematically verified planar face graph + Kawasaki/Maekawa flat-foldability checks |
-| **Printer Exchange** | RGB screen drawings rejected by pre-press RIPs | True `/Separation` spot-color PDF (`CUT`, `CREASE_VALLEY`, `CREASE_MOUNTAIN`, `BLEED`) + R2000 DXF |
-| **3D Fold Preview** | Fake decorative mockups disconnected from the dieline | Exact polygon faces and signed hinge angles derived directly from the 2D crease pattern |
-| **Runtime Footprint** | Heavy CAD binaries or cloud subscriptions | 100% Python standard library runtime (`dependencies = []`) |
-| **Privacy & Telemetry** | Opaque cloud telemetry or unverified third-party APIs | **Zero telemetry** — 100% local execution ([`PRIVACY.md`](PRIVACY.md) audited) |
+| **Product Coverage** | Single ad-hoc carton sketch | **15 products (17 blanks)**: tuck, hex-petal, diamond, zero-glue tray, gable, pillow, crash-lock, FEFCO 0201/0427, sleeve+tray, food-box, Euro shopping bag, rigid 2-piece box, origami envelope, 1-2-3 bottom |
+| **Caliper & Allowance** | Zero-thickness lines | Explicit `--thickness`, `--substrate`, and `--allowance-mode` (`heuristic_045t` default or `neutral_axis_arc` opt-in) |
+| **Printer Exchange** | RGB screen drawings rejected by RIPs | Five `/Separation` spots (`CutContour`, `CreaseLine`, `Perforation`, `Bleed`, `GlueArea`) PDF + R2000 `$INSUNITS=4` mm/y-up DXF |
+| **Dual-Mode 3D Viewer** | Fake mockups disconnected from the dieline | Source-derived rigid-panel kinematics (`rigid-tree` / `locked-seams-partial`) with CAD \| Studio material switcher & UV artwork |
+| **Runtime Footprint** | Heavy CAD binaries or cloud subscriptions | Runtime 1: 100% Python stdlib (`dependencies = []`, `python3 -I`); Runtime 2: opt-in Blender 5.2+ (`scripts/studio_bridge/render_carton.py`) |
+| **Privacy & Telemetry** | Opaque cloud telemetry or external APIs | **Zero telemetry** — 100% local execution ([`PRIVACY.md`](PRIVACY.md) audited) |
 
 ---
 
 ## Quickstart
 
-### 1. Install the plugin or CLI
-
-**In Claude Code:**
-
-```text
-/plugin marketplace add jangtrinh/design-os-origami
-/plugin install design-os-origami@design-os-origami
-```
-
-**Or from your terminal (Codex, Gemini CLI, Antigravity, OpenCode, or standalone CLI):**
+### 1. Run tests & generate a blank (Runtime 1 — Pure Stdlib)
 
 ```bash
 git clone https://github.com/jangtrinh/design-os-origami.git
 cd design-os-origami
-PYTHONPATH=src python3 -B -m unittest discover -s tests -v
+PYTHONPATH=src:tests python3 -I -B -m unittest discover -s tests -v
+
+# Generate SVG, R12 DXF, Dual-Mode CAD | Studio HTML viewer, and Studio .obj/.mtl
+PYTHONPATH=src python3 -I -m origami_cad.cli generate \
+  --type tuck-123-bottom --width 80 --depth 60 --height 110 --thickness 0.5 \
+  --allowance-mode neutral_axis_arc --substrate folding-boxboard-fbb --studio-obj \
+  --output-dir ./output/tuck123
 ```
 
-### 2. Ask in plain English
+### 2. Build & validate via the declarative skill pipeline
 
-Open your project in your AI coding agent and describe what you need:
+```bash
+python3 skills/es-origami-cad/build.py --repo-root . \
+  --spec skills/es-origami-cad/examples/rigid-2piece-box-printer.json \
+  --output-dir /tmp/rigid-box-run
 
-> "Generate a reverse-tuck end carton (120x80x45mm, 0.45mm paperboard) with print bleed, spot-color PDF/DXF dielines, and 3D fold preview."
+python3 skills/es-origami-cad/validate.py --repo-root . --output-dir /tmp/rigid-box-run
+```
 
-> "Validate this packaging output directory across all 13 mechanical checks (topology, Kawasaki/Maekawa, DXF layers, and printer spots)."
-
-> "Render a 9-panel visual inspection contact sheet for our sleeve-and-tray packaging spec and verify zero panel collisions."
-
-### 3. Verify your setup
+### 3. Verify your repository checkout
 
 ```bash
 python3 scripts/self_check.py
@@ -81,14 +79,15 @@ Every deliverable produced by `design-os-origami` is backed by a deterministic v
 
 <p align="center">
   <img src="docs/images/cover.png" alt="DESIGN:OS Origami CAD Output Specimen" width="840"><br>
-  <sub>Prompt: <code>"Generate a reverse-tuck end carton (120x80x45mm, 0.45mm paperboard) with print bleed, spot-color PDF/DXF dielines, and 3D fold preview."</code></sub>
+  <sub>Prompt: <code>"Generate a 1-2-3 snap-lock bottom carton (80x60x110mm, 0.5mm FBB) with print bleed, spot-color PDF/DXF dielines, and dual-mode 3D preview."</code></sub>
 </p>
 
 | Deliverable / Mode | Best for | Output Format | Verification Gate |
 | :--- | :--- | :--- | :--- |
-| **Production Dieline Suite** | Generating cutter-ready vector files with caliper & bleed allowances | `SVG + Spot-Color PDF + AutoCAD DXF + FOLD JSON` | `13-check validate.py gate PASS` |
-| **Interactive 3D Fold Viewer** | Inspecting flat-to-folded hinge progression in the browser | `Self-contained HTML + fold-model JSON` | `preview_records_match parity check` |
-| **9-Panel Visual Evidence Sheet** | Headless Chromium inspection sheet (`L1`–`L9`) for human pre-press review | `evidence/look-sheet.png + receipt.json` | `look.py 9-checkpoint verifier` |
+| **Presentation & Dual-Mode Viewer** | CAD dielines and interactive CAD \| Studio 3D inspection | `SVG + R12 DXF + Dual-Mode HTML` | `validate.py` (`svg-layers`, `topology`, `fold-metadata`) |
+| **Printer Exchange Profile** | Die-maker / RIP handoff with 5 spots & 3 mm default bleed | `Spot-Color PDF + R2000 mm/y-up DXF` | `validate.py` (`printer-spots`, `printer-exchange`) |
+| **12-Checkpoint Visual Evidence** | Offline Chromium inspection (`L1`–`L12`: M/V contrast, `375x812` mobile, Studio shading) | `evidence/look-sheet.png + receipt.json` | `look.py` 12-checkpoint verifier |
+| **Opt-In Studio Bridge (Runtime 2)** | Caliper-extruded `+Y` up lookdev & Blender 5.2+ Cycles / glTF 2.0 | `_studio.obj/.mtl + studio_manifest.json` | `sanitize_delivery_assets.py --verify` |
 
 ### 15-Second Motion Showreel (`120 BPM` · `60fps 3x tmix` · `B&W + 50 Shades of Gray`)
 
@@ -99,91 +98,39 @@ Every deliverable produced by `design-os-origami` is backed by a deterministic v
 
 ---
 
+## Two-Runtime Architecture
+
+1. **Runtime 1 — Pure-Stdlib CAD & MCP Core (`src/origami_cad/`, `skills/es-origami-cad/`)**:
+   Runs in `python3 -I` with `dependencies = []` (`<= 200` lines/module). Computes parametric nets, topology checks, `heuristic_045t` / `neutral_axis_arc` allowances, spot-color PDF/DXF exports, Dual-Mode CAD \| Studio HTML viewers, and `+Y` up `.obj`/`.mtl` exports (`--studio-obj`).
+2. **Runtime 2 — Optional Studio Render Bridge (`scripts/studio_bridge/`, `skills/es-origami-studio/`)**:
+   Kept outside `skills/es-origami-cad/` so portable host bundles remain pure stdlib. Renders `--studio-obj` outputs in Blender 5.2+ Cycles (`scripts/studio_bridge/render_carton.py`) with MaterialX / Principled BSDF (`KHR_materials_clearcoat`, `KHR_materials_sheen`) and sanitizes assets via `scripts/studio_bridge/sanitize_delivery_assets.py`. Never applies FDM 3D-print checks (`signed_volume`, `min_wall_mm`, 45-degree overhangs) to thin sheet packaging.
+
+---
+
 ## Installation
 
-Choose the setup that matches your AI coding agent. Every option installs the same canonical skill (`skills/es-origami-cad/SKILL.md`) and `/doctor` diagnostic suite.
+Choose your AI coding agent. Every portable host bundle installs `skills/es-origami-cad/SKILL.md` and `/doctor`.
 
 ### Claude Code
-
-Run these two commands inside Claude Code:
 
 ```text
 /plugin marketplace add jangtrinh/design-os-origami
 /plugin install design-os-origami@design-os-origami
 ```
 
-### OpenAI Codex
+### OpenAI Codex, Gemini CLI, Antigravity & Other Harnesses
 
-Install to your personal Codex skills directory:
-
-```bash
-git clone https://github.com/jangtrinh/design-os-origami.git /tmp/design-os-origami
-mkdir -p ~/.codex/skills/es-origami-cad ~/.codex/prompts
-cp -R /tmp/design-os-origami/skills/es-origami-cad/* ~/.codex/skills/es-origami-cad/
-cp /tmp/design-os-origami/prompts/doctor.md ~/.codex/prompts/es-origami-cad-doctor.md
-rm -rf /tmp/design-os-origami
-```
-
-### Gemini CLI & Google Antigravity
-
-```bash
-git clone https://github.com/jangtrinh/design-os-origami.git /tmp/design-os-origami
-mkdir -p ~/.gemini/skills/es-origami-cad
-cp -R /tmp/design-os-origami/skills/es-origami-cad/* ~/.gemini/skills/es-origami-cad/
-rm -rf /tmp/design-os-origami
-```
-
-### OpenCode, Cursor, Windsurf & Other Agent Harnesses
-
-```bash
-git clone https://github.com/jangtrinh/design-os-origami.git /tmp/design-os-origami
-mkdir -p ~/.agents/skills/es-origami-cad
-cp -R /tmp/design-os-origami/skills/es-origami-cad/* ~/.agents/skills/es-origami-cad/
-rm -rf /tmp/design-os-origami
-```
-
-<details>
-<summary>Verify or uninstall</summary>
-
-**Verify installation:**
-
-```bash
-python3 scripts/self_check.py
-```
-
-Or run `/doctor` inside Claude Code / Codex to inspect installed skill paths, plugin manifests, and gate health.
-
-**Uninstall:**
-
-```bash
-rm -rf ~/.claude/skills/es-origami-cad ~/.codex/skills/es-origami-cad ~/.gemini/skills/es-origami-cad ~/.agents/skills/es-origami-cad
-```
-
-</details>
+- **Codex**: copy `skills/es-origami-cad/*` to `~/.codex/skills/es-origami-cad/` and `prompts/doctor.md` to `~/.codex/prompts/es-origami-cad-doctor.md`.
+- **Gemini CLI / Antigravity / Cursor**: copy `skills/es-origami-cad/*` to `~/.gemini/skills/es-origami-cad/` (or `~/.agents/skills/es-origami-cad/`). Optionally copy `skills/es-origami-studio/SKILL.md` for Runtime 2 studio rendering.
 
 ---
 
-## Usage & Prompt Cookbook
+## Usage, Workflows & Prompt Cookbook
 
-Once installed, `skills/es-origami-cad/SKILL.md` activates automatically when your prompt matches its domain triggers. Browse [`docs/cookbook.md`](docs/cookbook.md) for copy-paste prompt recipes.
-
-**Generate & Scaffold**
-
-```text
-"Generate a reverse-tuck end carton (120x80x45mm, 0.45mm paperboard) with print bleed, spot-color PDF/DXF dielines, and 3D fold preview."
-```
-
-**Audit & Verify**
-
-```text
-"Validate this packaging output directory across all 13 mechanical checks (topology, Kawasaki/Maekawa, DXF layers, and printer spots)."
-```
-
-**Export & Automate**
-
-```text
-"Render a 9-panel visual inspection contact sheet for our sleeve-and-tray packaging spec and verify zero panel collisions."
-```
+Browse [`docs/cookbook.md`](docs/cookbook.md) for copy-paste recipes, or run the built-in workflows:
+- `.agents/workflows/origami-dieline.md` — build, validate, and inspect any of the 17 blanks
+- `.agents/workflows/origami-new-style.md` — clean-room new packaging style checklist
+- `.agents/workflows/origami-studio-render.md` — opt-in Runtime 2 Blender Cycles render & sanitization
 
 ---
 
@@ -191,90 +138,10 @@ Once installed, `skills/es-origami-cad/SKILL.md` activates automatically when yo
 
 | Command | Environment | What it does |
 | :--- | :--- | :--- |
-| `/doctor` | Claude Code / Codex | Read-only diagnostic check of installed skill paths, plugin manifests, and runtime prerequisites |
+| `/doctor` | Claude Code / Codex | Read-only diagnostic check of installed skill paths, manifests, and runtime prerequisites |
 | `python3 scripts/self_check.py` | Terminal / CI | Deterministic offline verification of manifests, skill contracts, and governance files |
-| `python3 -B scripts/skill_contract.py --check && python3 -B scripts/sync_host_bundles.py --check` | Terminal / CI | Verify canonical skill contract and portable host bundle synchronization across Claude Code, Codex, and Gemini |
-
----
-
-## How it works
-
-1. **Intent Routing** — Your AI agent matches your request against `skills/es-origami-cad/SKILL.md` frontmatter triggers.
-2. **Progressive Context Loading** — Only the entry-point `SKILL.md` router loads initially; detailed recipes and scripts load on demand.
-3. **Deterministic Execution** — Domain scripts and contracts execute locally with reproducible inputs and outputs.
-4. **Gate Verification** — `scripts/self_check.py` and domain verifiers (`PYTHONPATH=src python3 -B -m unittest discover -s tests -v`) validate the artifact before completion.
-5. **Zero-Telemetry Delivery** — Verified files are written directly to your workspace with zero external network calls.
-
-```text
-User Prompt / CLI Invocation
-            │
-            ▼
-┌───────────────────────────────────────────────┐
-│ skills/es-origami-cad/SKILL.md
-│ Progressive disclosure router & hard rules    │
-└───────────┬───────────────────────────────────┘
-            │ loads on demand
-            ▼
-┌───────────────────────────────────────────────┐
-│ python3 -B scripts/skill_contract.py --check && python3 -B scripts/sync_host_bundles.py --check
-│ Deterministic build & contract enforcement    │
-└───────────┬───────────────────────────────────┘
-            │ verifies
-            ▼
-┌───────────────────────────────────────────────┐
-│ python3 scripts/self_check.py + /doctor       │
-│ Zero-telemetry local verification gate        │
-└───────────────────────────────────────────────┘
-```
-
-### What loads when
-
-`design-os-origami` uses progressive context disclosure so your agent's context window stays fast and focused:
-
-| File | Loaded when |
-| :--- | :--- |
-| `skills/es-origami-cad/SKILL.md` | Always (~100–150 lines) — routing rules, triggers, and execution workflow |
-| `docs/cookbook.md` | When selecting multi-step prompt recipes or domain patterns |
-| `commands/doctor.md` / `prompts/doctor.md` | Only when running `/doctor` diagnostics |
-| `llms.txt` | When indexed by AI answer engines, RAG pipelines, or repo crawlers |
-
----
-
-## File structure
-
-```text
-design-os-origami/
-├── .claude-plugin/
-│   ├── plugin.json                 # Claude Code plugin manifest
-│   └── marketplace.json            # Claude Code marketplace catalog
-├── .codex-plugin/
-│   └── plugin.json                 # OpenAI Codex plugin & interface manifest
-├── .agents/
-│   └── plugins/marketplace.json    # Cross-agent local plugin registry
-├── .factory-plugin/
-│   ├── plugin.json                 # Factory / Droid plugin manifest
-│   └── marketplace.json            # Factory marketplace metadata
-├── skills/
-│   └── es-origami-cad/
-│       └── SKILL.md                # Canonical agent skill entrypoint
-├── commands/
-│   └── doctor.md                   # /doctor diagnostic slash command
-├── prompts/
-│   └── doctor.md                   # Codex diagnostic prompt mirror
-├── scripts/
-│   └── self_check.py               # Deterministic repository & skill self-check
-├── docs/
-│   ├── cookbook.md                 # Copy-paste prompt recipes by job
-│   └── llms.txt                    # GEO / LLM discovery index
-├── PRIVACY.md                      # Zero-telemetry & local-first privacy commitment
-├── SECURITY.md                     # Vulnerability disclosure & security policy
-├── CONTRIBUTING.md                 # Contribution workflow & verification rules
-├── CODE_OF_CONDUCT.md              # Contributor Covenant code of conduct
-├── CHANGELOG.md                    # Release history
-├── llms.txt                        # Root LLM indexing manifest
-├── LICENSE                         # PolyForm Shield 1.0.0
-└── README.md
-```
+| `python3 -B scripts/skill_contract.py --check && python3 -B scripts/sync_host_bundles.py --check` | Terminal / CI | Verify canonical skill contract and portable host bundle synchronization |
+| `python3 scripts/studio_bridge/sanitize_delivery_assets.py --verify <path>` | Terminal / CI | Verify PNG chunk cleanliness and zero path/internal leaks in delivery assets |
 
 ---
 
@@ -282,16 +149,15 @@ design-os-origami/
 
 ### It's working if...
 
-- `python3 scripts/self_check.py` prints `ok: design-os-origami self-check passed (es-origami-cad)` and exits `0`.
-- `PYTHONPATH=src python3 -B -m unittest discover -s tests -v` passes with zero contract or test regressions.
-- Your AI coding agent loads `skills/es-origami-cad/SKILL.md` automatically when given any prompt from [`docs/cookbook.md`](docs/cookbook.md).
-- Network traffic during execution remains zero (guaranteed by [`PRIVACY.md`](PRIVACY.md)).
+- `python3 scripts/self_check.py` exits `0`.
+- `PYTHONPATH=src:tests python3 -I -B -m unittest discover -s tests -v` passes with zero regressions.
+- `python3 -B scripts/skill_contract.py --check && python3 -B scripts/sync_host_bundles.py --check` exit `0`.
 
-### When not to use
+### Honest limits & when not to use
 
-- Curved thermoformed plastic blisters, blow-molded bottles, or injection-molded enclosures (use `design-os-3d-blender`).
-- Substituting for physical sample cutting on your target paperboard stock (`PHYSICAL_FOLD_FIT` always requires a real physical sample).
-- Freeform artistic illustration unrelated to foldable sheet geometry.
+- `PHYSICAL_FOLD_FIT: NOT VERIFIED.` and `RECIPIENT_IMPORT: NOT VERIFIED.` — sampled 3D continuity (`0.5 mm` seam tolerance) and studio renders never substitute for physical board sample cutting or recipient RIP/CAD import verification.
+- `--allowance-mode` defaults to `heuristic_045t` (`0.45 * t` at 90 deg) for backwards compatibility; `neutral_axis_arc` (`rad * (R + K * t)`, `+57.1%` at `t = 0.5 mm, R = 0`) is opt-in and must be disclosed on handover.
+- Curved thermoformed plastic blisters or solid injection-molded parts belong in `design-os-3d-blender`, not thin-sheet folding CAD.
 
 ---
 
@@ -317,26 +183,8 @@ design-os-origami/
 
 ---
 
-## Author
+## Author, Governance & License
 
-Built by [Jang Trịnh](https://www.jang.work/?utm_source=github&utm_medium=readme&utm_campaign=design-os-origami). More projects, case studies and writing at [jang.work](https://www.jang.work/?utm_source=github&utm_medium=readme&utm_campaign=design-os-origami).
+Built by [Jang Trịnh](https://www.jang.work/?utm_source=github&utm_medium=readme&utm_campaign=design-os-origami). See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`SECURITY.md`](SECURITY.md), [`PRIVACY.md`](PRIVACY.md), [`CHANGELOG.md`](CHANGELOG.md), and [`llms.txt`](llms.txt).
 
----
-
-## Contributing, Governance & License
-
-- **Contributing**: See [`CONTRIBUTING.md`](CONTRIBUTING.md) for pull request guidelines and verification gates (`python3 scripts/self_check.py`).
-- **Code of Conduct**: Governed by [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
-- **Security & Privacy**: Zero telemetry — see [`SECURITY.md`](SECURITY.md) and [`PRIVACY.md`](PRIVACY.md).
-- **Changelog & LLM Index**: Track releases in [`CHANGELOG.md`](CHANGELOG.md) and machine-readable index in [`llms.txt`](llms.txt).
-- **License**: [PolyForm Shield 1.0.0](LICENSE) © [Jang Trinh](https://github.com/jangtrinh). Free to use and modify, including for paid client work; you may not resell it or build a competing product from it.
-
----
-
-If `design-os-origami` saves you time, a star on GitHub helps other engineers and AI agents find it.
-
-<p align="left">
-  <a href="https://buymeacoffee.com/jangtrinh">
-    <img src="https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee">
-  </a>
-</p>
+Licensed under [PolyForm Shield 1.0.0](LICENSE) © [Jang Trinh](https://github.com/jangtrinh).

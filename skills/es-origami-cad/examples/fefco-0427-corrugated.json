@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "type": "fefco-0427",
+  "parameters": {"width": 200, "depth": 150, "height": 60, "thickness": 1.5},
+  "profiles": ["presentation", "printer"],
+  "printer": {"bleed_mm": 3},
+  "preview_requirement": "available"
+}

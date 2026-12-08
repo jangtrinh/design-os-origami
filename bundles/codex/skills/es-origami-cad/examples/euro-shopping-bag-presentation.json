@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "type": "euro-shopping-bag",
+  "parameters": {"width": 220, "depth": 100, "height": 280, "thickness": 0.45},
+  "profiles": ["presentation"],
+  "printer": {},
+  "preview_requirement": "available"
+}

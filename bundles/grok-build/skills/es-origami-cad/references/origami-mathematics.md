@@ -24,7 +24,7 @@ are distinct from the product's packaging-family parameter schema.
 
 For an interior vertex of even degree 2n, consecutive sectors must sum to 360°.
 Kawasaki's alternating sectors sum to 180° each for local flat-foldability under
-its idealized assumptions. A assigned flat fold must also satisfy Maekawa's
+its idealized assumptions. An assigned flat fold must also satisfy Maekawa's
 `abs(M - V) == 2`. Generic CREASE is not a mountain/valley assignment.
 
 Right: sectors `[60, 110, 120, 70]` have alternating sums 180° and 180°.
@@ -63,3 +63,4 @@ def alternating_sectors_ok(sectors, tolerance=0.5):
 
 Diagnostics are check identifiers from [rules.md](../rules.md), not invented
 mathematical exception strings. Local success does not decide layer ordering.
+When NOT to use: certifying physical fold-fit or global NP-hard origami foldability.

@@ -105,7 +105,8 @@ class FoldFaces(unittest.TestCase):
                 model = build_fold_model(cp)
                 self.assertEqual(model, {'available': False,
                     'status': '3D fold preview not available for this pattern',
-                    'faces': [], 'root': None, 'hinges': [], 'non_tree_folds': []})
+                    'faces': [], 'root': None, 'hinges': [], 'non_tree_folds': [],
+                    'fold_mode': 'unavailable', 'locked_hinges': 0, 'fold_phases': []})
 
     def test_fold_outside_material_cannot_be_silently_dropped(self):
         cp = rectangle()

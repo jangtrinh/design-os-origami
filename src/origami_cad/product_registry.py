@@ -14,6 +14,10 @@ PRODUCTS = (
     ('fefco-0427', 'FEFCO 0427 mailer', 'generate_fefco_0427'),
     ('sleeve-tray', 'Sleeve + tray', 'generate_sleeve_tray'),
     ('food-box', 'Hinged food box', 'generate_food_box'),
+    ('euro-shopping-bag', 'Euro shopping bag', 'generate_euro_shopping_bag'),
+    ('rigid-2piece-box', 'Rigid 2-piece box', 'generate_rigid_2piece_box'),
+    ('origami-envelope', 'Origami card envelope', 'generate_origami_envelope'),
+    ('tuck-123-bottom', '1-2-3 snap-lock carton', 'generate_tuck_123_bottom'),
 )
 
 
@@ -30,7 +34,7 @@ def product_blanks(slug, **dimensions):
         arguments.pop('depth', None)
     else:
         arguments.pop('radius', None)
-    if slug in {'diamond-box'}:
+    if slug in {'diamond-box', 'origami-envelope'}:
         arguments.pop('depth', None)
     result = getattr(packaging, names[slug])(**arguments)
     blanks = tuple(result) if isinstance(result, (tuple, list)) else (result,)
@@ -45,7 +49,12 @@ def catalog_blanks():
     for slug, label, _ in PRODUCTS:
         blanks = product_blanks(slug)
         for index, cp in enumerate(blanks):
-            part = ('sleeve', 'tray')[index] if slug == 'sleeve-tray' else None
+            if slug == 'sleeve-tray':
+                part = ('sleeve', 'tray')[index]
+            elif slug == 'rigid-2piece-box':
+                part = ('base', 'lid')[index]
+            else:
+                part = None
             entries.append(dict(slug=slug+'-'+part if part else slug,
                                 label=label+' · '+part if part else label,
                                 product=slug, part=part, cp=cp))

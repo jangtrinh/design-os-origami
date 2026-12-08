@@ -2,11 +2,11 @@
 
 Run [look.py](look.py) only after [validate.py](validate.py). Supply a prepared
 user cache; the harness never installs or downloads dependencies. It reuses the
-product's public capture path and the actual generated viewer HTML.
+product's public capture path and the actual generated dual-mode CAD | Studio viewer HTML.
 
 Fixed sheet: full SVG blank, then 25%, 50%, 75%, 100% fold-progress shots at a
 1440px desktop viewport. Each shot labels the model, progress and availability.
-Responsive checks: SKIPPED (owner default). Do not claim physical simulation.
+Responsive mobile probes (`375x812`) check zero horizontal overflow; do not claim physical simulation.
 
 | Item | Check | Home |
 | --- | --- | --- |
@@ -19,8 +19,11 @@ Responsive checks: SKIPPED (owner default). Do not claim physical simulation.
 | L7 | Sampled continuity matches source data | Product geometry checks |
 | L8 | No unexpected console/resource failure or external request | Browser assertions |
 | L9 | Unavailable preview retains 2D SVG and honest status | Browser assertion |
+| L10 | SVG M/V contrast & glue hatch distinguish folds while Raw RGB toggle restores `#DIELINE_LAYER` | Browser + human eyes |
+| L11 | `375x812` mobile viewport has zero horizontal overflow (`scrollWidth <= innerWidth`) | Browser assertion |
+| L12 | Studio Material shading variance across stock presets preserves immutable `#fold-model` | Browser + hash assertion |
 
-Right: open the saved sheet and inspect L1–L3, alongside measured L4–L9 output.
+Right: open the saved sheet and inspect L1–L3 and L10–L12, alongside measured L4–L9 output.
 Wrong: call a zero exit “looks good”, or treat a visible rectangle as nonblank 3D.
 
 | Symptom | Action | When NOT to use a shortcut |

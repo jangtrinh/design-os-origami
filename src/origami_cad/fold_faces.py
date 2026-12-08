@@ -122,6 +122,57 @@ def _extract_fold_model(cp):
         return _unavailable()
 
 
+def _fold_phases(model):
+    """Assign ordered [start_t, 1.0] intervals so walls precede outer flaps and end at 1.0."""
+    hinges = model.get('hinges', [])
+    if not model.get('available') or not hinges:
+        return []
+    children = {f['id']: [] for f in model['faces']}
+    for i, h in enumerate(hinges):
+        children[h['parent']].append((i, h['child']))
+    depth, sub, to_root = {model['root']: 0}, {}, {model['root']: set()}
+
+    def walk(u):
+        s = 1
+        for idx, v in children[u]:
+            depth[v], to_root[v] = depth[u] + 1, to_root[u] | {idx}
+            s += walk(v)
+        sub[u] = s
+        return s
+
+    walk(model['root'])
+    max_d = max(depth.values(), default=0)
+    starts = [
+        0.0 if (max_d <= 1 or sub[h['child']] >= 3 or (depth[h['child']] == 1 and sub[h['child']] >= 2))
+        else (0.25 if (depth[h['child']] == 1 or sub[h['child']] == 2) else 0.5)
+        for h in hinges
+    ]
+    # Hinges sharing a non-tree loop must share start_t so closed loops never tear mid-fold.
+    parent = list(range(len(hinges)))
+    find = lambda x: x if parent[x] == x else find(parent[x])
+    for f in model.get('non_tree_folds', []):
+        cycle = sorted(to_root.get(f['parent'], set()) ^ to_root.get(f['child'], set()))
+        for idx in cycle[1:]:
+            parent[find(idx)] = find(cycle[0])
+    groups = {}
+    for i in range(len(hinges)):
+        groups.setdefault(find(i), []).append(i)
+    for comp in groups.values():
+        lo = min(starts[k] for k in comp)
+        for k in comp:
+            starts[k] = lo
+    return [[starts[i], 1.0] for i in range(len(hinges))]
+
+
+def _with_honesty(model, locked_hinges=0):
+    """Attach locked_hinges, fold_mode, and fold_phases metadata to a fold model dict."""
+    locked = int(locked_hinges)
+    if not model['available']:
+        return dict(model, locked_hinges=locked, fold_mode='unavailable', fold_phases=[])
+    mode = 'locked-seams-partial' if locked > 0 else 'rigid-tree'
+    return dict(model, locked_hinges=locked, fold_mode=mode, fold_phases=_fold_phases(model))
+
+
 def build_fold_model(cp):
     """JSON-safe preview, available only when sampled uncut seams stay joined."""
     model = _extract_fold_model(cp)
@@ -129,9 +180,9 @@ def build_fold_model(cp):
         try:
             report = continuity_report(model)
         except (ValueError, ArithmeticError):
-            return _unavailable()
+            return _with_honesty(_unavailable())
         if not report['valid']:
             model = _unavailable('3D fold preview not available: this pattern '
                                  'needs coordinated or non-rigid folding')
         model['continuity'] = report
-    return model
+    return _with_honesty(model)

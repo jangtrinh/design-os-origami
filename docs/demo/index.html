@@ -1,24 +1,32 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://jangtrinh.github.io/design-os-origami/demo/index.html">
-<title>Choose a blank · DESIGN:OS Origami fold preview</title><style>
-:root{--paper:#FFFFFF;--ink:#232327;--secondary:#6F6F78;--surface:#F4F4F6;--border:#E0E0E4;--line:#898992}
+<title>Choose a blank · DESIGN:OS Origami fold preview</title><style>:root{--paper:#FFFFFF;--ink:#232327;--secondary:#55555E;--surface:#F4F4F6;--border:#E0E0E4;--line:#898992}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1120px;margin:auto;padding:24px 20px}h1{font-size:24px;line-height:1.3;margin:12px 0 8px}p{max-width:60ch;color:var(--secondary);font-size:14px}
+main{max-width:1120px;margin:auto;padding:24px 20px}
+body.embed main{max-width:none;padding:18px 20px}
+body.embed .back,body.embed h1,body.embed .intro-copy{display:none}
+h1{font-size:24px;line-height:1.3;margin:12px 0 8px}p{max-width:60ch;color:var(--secondary);font-size:14px}
 .back{display:inline-flex;min-height:44px;align-items:center;color:var(--ink)}.chips{display:flex;flex-wrap:wrap;margin:16px -4px 0}
+body.embed .chips{margin-top:0}
 .chips a{display:flex;min-height:44px;align-items:center;margin:4px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;color:var(--ink);text-decoration:none;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
 .chips a[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-iframe{display:block;width:100%;height:1100px;border:0}iframe[hidden]{display:none}#selection-status{margin:12px 0 0}
+iframe{display:block;width:100%;height:620px;border:0}iframe[hidden]{display:none}#selection-status{margin:12px 0 8px}
 @media(hover:hover){.chips a:hover:not([aria-current]){background:var(--surface)}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-</style></head>
+@media(max-width:640px){body.embed main{padding:14px 12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}</style>
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+</head>
 <body><main><a class="back" href="../index.html">Back to DESIGN:OS Origami</a>
-<h1>Choose a blank.</h1><p>12 blanks · 12 with 3D. Each drawing and preview uses its actual source geometry.</p>
-<nav class="chips" aria-label="Choose a blank"><a href="tuck-box.html" data-model="tuck-box">Tuck box</a><a href="hex-petal.html" data-model="hex-petal">Hexagonal petal box</a><a href="diamond-box.html" data-model="diamond-box">Diamond faceted box</a><a href="zero-glue-tray.html" data-model="zero-glue-tray">Zero-glue tray</a><a href="gable-box.html" data-model="gable-box">Gable handle box</a><a href="pillow-box.html" data-model="pillow-box">Pillow box</a><a href="crash-lock-box.html" data-model="crash-lock-box">Crash-lock box</a><a href="fefco-0201.html" data-model="fefco-0201">FEFCO 0201 RSC</a><a href="fefco-0427.html" data-model="fefco-0427">FEFCO 0427 mailer</a><a href="sleeve-tray-sleeve.html" data-model="sleeve-tray-sleeve">Sleeve + tray · sleeve</a><a href="sleeve-tray-tray.html" data-model="sleeve-tray-tray">Sleeve + tray · tray</a><a href="food-box.html" data-model="food-box">Hinged food box</a></nav>
+<h1>Choose a blank.</h1><p class="intro-copy">17 blanks · 17 with 3D. Each drawing and preview uses its actual source geometry.</p>
+<nav class="chips" aria-label="Choose a blank"><a href="tuck-box.html" data-model="tuck-box">Tuck box</a><a href="hex-petal.html" data-model="hex-petal">Hexagonal petal box</a><a href="diamond-box.html" data-model="diamond-box">Diamond faceted box</a><a href="zero-glue-tray.html" data-model="zero-glue-tray">Zero-glue tray</a><a href="gable-box.html" data-model="gable-box">Gable handle box</a><a href="pillow-box.html" data-model="pillow-box">Pillow box</a><a href="crash-lock-box.html" data-model="crash-lock-box">Crash-lock box</a><a href="fefco-0201.html" data-model="fefco-0201">FEFCO 0201 RSC</a><a href="fefco-0427.html" data-model="fefco-0427">FEFCO 0427 mailer</a><a href="sleeve-tray-sleeve.html" data-model="sleeve-tray-sleeve">Sleeve + tray · sleeve</a><a href="sleeve-tray-tray.html" data-model="sleeve-tray-tray">Sleeve + tray · tray</a><a href="food-box.html" data-model="food-box">Hinged food box</a><a href="euro-shopping-bag.html" data-model="euro-shopping-bag">Euro shopping bag</a><a href="rigid-2piece-box-base.html" data-model="rigid-2piece-box-base">Rigid 2-piece box · base</a><a href="rigid-2piece-box-lid.html" data-model="rigid-2piece-box-lid">Rigid 2-piece box · lid</a><a href="origami-envelope.html" data-model="origami-envelope">Origami card envelope</a><a href="tuck-123-bottom.html" data-model="tuck-123-bottom">1-2-3 snap-lock carton</a></nav>
 <p id="selection-status" role="status" aria-live="polite">Select a blank to inspect.</p>
 <iframe id="blank-viewer" src="tuck-box.html" title="Actual 2D dieline and fold preview" aria-busy="true"></iframe>
 <noscript><p>Use the model links to open each standalone 2D drawing. 3D requires JavaScript and WebGL.</p></noscript>
-</main><script id="blank-choices" type="application/json">[{"slug": "tuck-box", "label": "Tuck box", "file": "tuck-box.html", "available": true, "deep_link": "index.html?model=tuck-box"}, {"slug": "hex-petal", "label": "Hexagonal petal box", "file": "hex-petal.html", "available": true, "deep_link": "index.html?model=hex-petal"}, {"slug": "diamond-box", "label": "Diamond faceted box", "file": "diamond-box.html", "available": true, "deep_link": "index.html?model=diamond-box"}, {"slug": "zero-glue-tray", "label": "Zero-glue tray", "file": "zero-glue-tray.html", "available": true, "deep_link": "index.html?model=zero-glue-tray"}, {"slug": "gable-box", "label": "Gable handle box", "file": "gable-box.html", "available": true, "deep_link": "index.html?model=gable-box"}, {"slug": "pillow-box", "label": "Pillow box", "file": "pillow-box.html", "available": true, "deep_link": "index.html?model=pillow-box"}, {"slug": "crash-lock-box", "label": "Crash-lock box", "file": "crash-lock-box.html", "available": true, "deep_link": "index.html?model=crash-lock-box"}, {"slug": "fefco-0201", "label": "FEFCO 0201 RSC", "file": "fefco-0201.html", "available": true, "deep_link": "index.html?model=fefco-0201"}, {"slug": "fefco-0427", "label": "FEFCO 0427 mailer", "file": "fefco-0427.html", "available": true, "deep_link": "index.html?model=fefco-0427"}, {"slug": "sleeve-tray-sleeve", "label": "Sleeve + tray \u00b7 sleeve", "file": "sleeve-tray-sleeve.html", "available": true, "deep_link": "index.html?model=sleeve-tray-sleeve"}, {"slug": "sleeve-tray-tray", "label": "Sleeve + tray \u00b7 tray", "file": "sleeve-tray-tray.html", "available": true, "deep_link": "index.html?model=sleeve-tray-tray"}, {"slug": "food-box", "label": "Hinged food box", "file": "food-box.html", "available": true, "deep_link": "index.html?model=food-box"}]</script><script>
+</main><script id="blank-choices" type="application/json">[{"slug": "tuck-box", "label": "Tuck box", "file": "tuck-box.html", "available": true, "deep_link": "index.html?model=tuck-box"}, {"slug": "hex-petal", "label": "Hexagonal petal box", "file": "hex-petal.html", "available": true, "deep_link": "index.html?model=hex-petal"}, {"slug": "diamond-box", "label": "Diamond faceted box", "file": "diamond-box.html", "available": true, "deep_link": "index.html?model=diamond-box"}, {"slug": "zero-glue-tray", "label": "Zero-glue tray", "file": "zero-glue-tray.html", "available": true, "deep_link": "index.html?model=zero-glue-tray"}, {"slug": "gable-box", "label": "Gable handle box", "file": "gable-box.html", "available": true, "deep_link": "index.html?model=gable-box"}, {"slug": "pillow-box", "label": "Pillow box", "file": "pillow-box.html", "available": true, "deep_link": "index.html?model=pillow-box"}, {"slug": "crash-lock-box", "label": "Crash-lock box", "file": "crash-lock-box.html", "available": true, "deep_link": "index.html?model=crash-lock-box"}, {"slug": "fefco-0201", "label": "FEFCO 0201 RSC", "file": "fefco-0201.html", "available": true, "deep_link": "index.html?model=fefco-0201"}, {"slug": "fefco-0427", "label": "FEFCO 0427 mailer", "file": "fefco-0427.html", "available": true, "deep_link": "index.html?model=fefco-0427"}, {"slug": "sleeve-tray-sleeve", "label": "Sleeve + tray \u00b7 sleeve", "file": "sleeve-tray-sleeve.html", "available": true, "deep_link": "index.html?model=sleeve-tray-sleeve"}, {"slug": "sleeve-tray-tray", "label": "Sleeve + tray \u00b7 tray", "file": "sleeve-tray-tray.html", "available": true, "deep_link": "index.html?model=sleeve-tray-tray"}, {"slug": "food-box", "label": "Hinged food box", "file": "food-box.html", "available": true, "deep_link": "index.html?model=food-box"}, {"slug": "euro-shopping-bag", "label": "Euro shopping bag", "file": "euro-shopping-bag.html", "available": true, "deep_link": "index.html?model=euro-shopping-bag"}, {"slug": "rigid-2piece-box-base", "label": "Rigid 2-piece box \u00b7 base", "file": "rigid-2piece-box-base.html", "available": true, "deep_link": "index.html?model=rigid-2piece-box-base"}, {"slug": "rigid-2piece-box-lid", "label": "Rigid 2-piece box \u00b7 lid", "file": "rigid-2piece-box-lid.html", "available": true, "deep_link": "index.html?model=rigid-2piece-box-lid"}, {"slug": "origami-envelope", "label": "Origami card envelope", "file": "origami-envelope.html", "available": true, "deep_link": "index.html?model=origami-envelope"}, {"slug": "tuck-123-bottom", "label": "1-2-3 snap-lock carton", "file": "tuck-123-bottom.html", "available": true, "deep_link": "index.html?model=tuck-123-bottom"}]</script><script>if (new URLSearchParams(location.search).get('embed') === '1') document.body.classList.add('embed');
 const choices = JSON.parse(document.getElementById('blank-choices').textContent);
 const frame = document.getElementById('blank-viewer'), status = document.getElementById('selection-status');
 const links = [...document.querySelectorAll('[data-model]')];
@@ -33,8 +41,9 @@ function choose(slug, updateURL) {
     status.textContent = 'Unknown blank. Choose a model above.'; return;
   }
   frame.hidden = false; frame.setAttribute('aria-busy','true');
+  frame.style.height = '540px';
   frame.title = entry.label + ': actual 2D dieline and fold preview';
-  frame.src = entry.file;
+  frame.src = entry.file + '?embed=1';
   status.textContent = entry.label + (entry.available ? ' · 3D preview available' : ' · 2D available; 3D preview unavailable');
   if (updateURL) history.pushState(null,'',entry.deep_link);
 }
@@ -52,7 +61,10 @@ const selected = () => new URLSearchParams(location.search).get('model') || choi
 addEventListener('popstate',()=>choose(selected(),false));
 choose(selected(),false);
 if (window.parent !== window) {
-  const notify = () => parent.postMessage({type:'origami-catalog-height',height:document.documentElement.scrollHeight}, '*');
+  const mainEl = document.querySelector('main');
+  const notify = () => {
+    const rectHeight = mainEl ? Math.ceil(mainEl.getBoundingClientRect().height) : document.body.scrollHeight;
+    parent.postMessage({type:'origami-catalog-height',height:Math.max(200, rectHeight)}, '*');
+  };
   new ResizeObserver(notify).observe(document.body); addEventListener('load',notify);
-}
-</script></body></html>
+}</script></body></html>

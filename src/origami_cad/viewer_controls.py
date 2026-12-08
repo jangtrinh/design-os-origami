@@ -1,4 +1,4 @@
-"""Accessible fold progress, explicit playback and fail-closed runtime states."""
+"""Accessible fold progress, dual-mode UI, artwork UV & 2D/3D hover sync."""
 
 VIEWER_CONTROLS = r'''
 (() => {
@@ -9,8 +9,41 @@ VIEWER_CONTROLS = r'''
   const play = document.getElementById('play-btn');
   const reset = document.getElementById('reset-btn');
   const status = document.getElementById('fold-status');
+  const ripToggle = document.getElementById('rip-toggle');
+  const svgEl = document.querySelector('.cad-canvas svg');
+  const modeBtns = Array.from(document.querySelectorAll('[data-mode]'));
+  const studioBar = document.getElementById('studio-bar');
+  const stockSelect = document.getElementById('stock-preset');
+  const artInput = document.getElementById('artwork-input');
+  const clearArtBtn = document.getElementById('clear-art-btn');
+  const facePolys = Array.from(document.querySelectorAll('.dieline-face[data-face-idx]'));
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let scene, value = 0, playing = false, frame = null, previous = null, failed = false;
+  let scene = null, value = 0, playing = false, frame = null, previous = null, failed = false;
+
+  if (ripToggle && svgEl) {
+    ripToggle.addEventListener('click', () => {
+      const next = !svgEl.classList.toggle('raw-rgb') ? 'false' : 'true';
+      ripToggle.setAttribute('aria-pressed', next);
+    });
+  }
+
+  function sync2DFace(activeIdx) {
+    for (const poly of facePolys) {
+      poly.classList.toggle('is-active', activeIdx !== null && Number(poly.dataset.faceIdx) === activeIdx);
+    }
+  }
+  for (const poly of facePolys) {
+    poly.addEventListener('pointerenter', () => {
+      const idx = Number(poly.dataset.faceIdx);
+      sync2DFace(idx);
+      if (scene && !failed) scene.highlightFace(idx);
+    });
+    poly.addEventListener('pointerleave', () => {
+      sync2DFace(null);
+      if (scene && !failed) scene.highlightFace(null);
+    });
+  }
+
   function pause() {
     playing = false; previous = null;
     if (frame !== null) cancelAnimationFrame(frame);
@@ -21,6 +54,12 @@ VIEWER_CONTROLS = r'''
     if (scene) scene.stop();
     pause(); slider.setAttribute('aria-disabled', 'true'); slider.tabIndex = -1;
     play.disabled = true; reset.disabled = true;
+    document.querySelectorAll('[data-view],[data-mode]').forEach(btn => { btn.disabled = true; });
+    if (stockSelect) stockSelect.disabled = true;
+    if (artInput) artInput.disabled = true;
+    if (clearArtBtn) clearArtBtn.disabled = true;
+    const canvas = viewport.querySelector('canvas');
+    if (canvas) { canvas.tabIndex = -1; canvas.style.pointerEvents = 'none'; }
     viewport.setAttribute('aria-busy', 'false');
     status.setAttribute('aria-live', 'assertive'); status.textContent = message;
   }
@@ -31,22 +70,61 @@ VIEWER_CONTROLS = r'''
     slider.setAttribute('aria-valuenow', String(Math.round(value)));
     slider.setAttribute('aria-valuetext', `${Math.round(value)} percent`);
     percent.textContent = `${Math.round(value)}%`;
-    try { scene.setFold(value/100); }
+    try { scene.setFold(value / 100); }
     catch (error) { fail('3D fold preview failed. Reload to retry; the 2D dieline remains available.'); }
   }
+
   if (!model.available) { fail(model.status); return; }
   if (typeof THREE === 'undefined') {
     fail('3D library could not load. Check your connection and reload; the 2D dieline remains available.');
     return;
   }
-  try { scene = createFoldScene(model, viewport); }
+  const calMatch = (document.querySelector('.dimensions')?.textContent || '').match(/Caliper\s+([0-9.]+)\s*mm/);
+  const caliperMm = calMatch ? parseFloat(calMatch[1]) : 0.5;
+  try { scene = createFoldScene(model, viewport, caliperMm, sync2DFace); }
   catch (error) {
     viewport.replaceChildren();
     fail('WebGL fold preview unavailable. Enable WebGL and reload; the 2D dieline remains available.');
     return;
   }
+
   slider.setAttribute('aria-disabled', 'false'); slider.tabIndex = 0;
   reset.disabled = false; viewport.setAttribute('aria-busy', 'false');
+  for (const btn of modeBtns) btn.disabled = false;
+
+  function applyMode(mode) {
+    const isStudio = mode === 'studio';
+    for (const btn of modeBtns) btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
+    if (studioBar) studioBar.hidden = !isStudio;
+    scene.setMode(mode);
+  }
+  for (const btn of modeBtns) btn.addEventListener('click', () => applyMode(btn.dataset.mode));
+  if (stockSelect) stockSelect.addEventListener('change', () => scene.setPreset(stockSelect.value));
+  if (artInput) {
+    artInput.addEventListener('change', () => {
+      const file = artInput.files && artInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          scene.setArtwork(img);
+          applyMode('studio');
+          if (clearArtBtn) clearArtBtn.hidden = false;
+        };
+        img.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  if (clearArtBtn) {
+    clearArtBtn.addEventListener('click', () => {
+      if (artInput) artInput.value = '';
+      clearArtBtn.hidden = true;
+      scene.setArtwork(null);
+    });
+  }
+
   function motionState() {
     if (failed) return;
     if (motion.matches) pause();
@@ -59,15 +137,15 @@ VIEWER_CONTROLS = r'''
     fail('WebGL connection lost. Reload to retry; the 2D dieline remains available.');
   });
   slider.addEventListener('keydown', event => {
-    const values = {ArrowLeft: value-1, ArrowDown: value-1, ArrowRight: value+1,
-      ArrowUp: value+1, Home: 0, End: 100};
+    const values = {ArrowLeft: value - 1, ArrowDown: value - 1, ArrowRight: value + 1,
+      ArrowUp: value + 1, Home: 0, End: 100};
     if (Object.prototype.hasOwnProperty.call(values, event.key)) {
       event.preventDefault(); pause(); setValue(values[event.key]);
     }
   });
   function pointerValue(event) {
     const track = slider.querySelector('.slider-track').getBoundingClientRect();
-    setValue((event.clientX-track.left)/track.width*100);
+    setValue((event.clientX - track.left) / track.width * 100);
   }
   slider.addEventListener('pointerdown', event => {
     if (slider.getAttribute('aria-disabled') === 'true' || event.button !== 0) return;
@@ -83,7 +161,7 @@ VIEWER_CONTROLS = r'''
   function tick(timestamp) {
     frame = null;
     if (!playing || motion.matches) { pause(); return; }
-    if (previous !== null) setValue(value+(timestamp-previous)/60);
+    if (previous !== null) setValue(value + (timestamp - previous) / 60);
     previous = timestamp;
     if (value >= 100) pause();
     if (playing) frame = requestAnimationFrame(tick);
@@ -97,6 +175,13 @@ VIEWER_CONTROLS = r'''
     frame = requestAnimationFrame(tick);
   });
   reset.addEventListener('click', () => { pause(); setValue(0); });
+  document.addEventListener('keydown', event => {
+    if (failed || event.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(event.target.tagName)) return;
+    if (event.key === 'm' || event.key === 'M') {
+      const next = modeBtns.find(b => b.getAttribute('aria-pressed') === 'false')?.dataset.mode || 'cad';
+      applyMode(next);
+    }
+  });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   window.addEventListener('pagehide', pause);
 })();

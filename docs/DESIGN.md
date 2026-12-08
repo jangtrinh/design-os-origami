@@ -2,7 +2,7 @@
 colors:
   paper: "#FFFFFF"
   ink: "#232327"
-  secondary: "#6F6F78"
+  secondary: "#55555E"
   hairline: "#A4A4AC"
   canvas: "#F4F4F6"
   viewer-border: "#E0E0E4"
@@ -37,101 +37,116 @@ spacing:
 Authority: accepted product brief and viewer reference tokens, then es-designer
 floors. This is a static Persuade surface; the standalone viewer is an Operate
 surface. The page inherits the light viewer’s paper, ink and secondary colours;
-the brief selects the hairline colour. Exported SVG canvases use white and technical layer colours, with the complete
-blank uncropped and no baked title or legend text.
+the brief selects the hairline colour (`#A4A4AC`), while `--secondary` uses
+`#55555E` so supporting text maintains ≥4.5:1 WCAG AA contrast on both `#FFFFFF`
+paper and `#F4F4F6` canvas surfaces. Exported SVG canvases use white and
+technical layer colours, with the complete blank uncropped and no baked title or
+legend text.
 
-## One blank, multiple outputs
+## Unified Dieline × Lit 3D Carton hero showcase
 
-The hero pairs the source-specific proposition “12 blanks. 10 with 3D.” with two
-real images: the full flat source SVG and the actual source-derived 100% fold
-capture. Between them, a four-row continuity register displays the real tuck
-gate from catalog.json: 25/50/75/100%, 12 shared edges, 0.5mm gap tolerance.
-The two unavailable catalogue blanks are part of this tool’s identity. The title and every image have a clear 32px separation at all breakpoints.
-The owner explicitly selected separation over the earlier default interlock.
-The actual source-generated forms, technical paths and moving hinge panels
-provide the subject-specific visual identity. The images remain separate,
-uncropped and unmodified. They share the tuck geometry; the catalogue names
-its dimensions without implying physical qualification.
+This layout **explicitly supersedes line 50’s legacy 32px separation rule**
+(“The owner explicitly selected separation over the earlier default interlock”)
+in favour of a unified **Dieline × Lit 3D Carton** hero showcase (`images/cover.png`)
+paired with the source-bound proposition “17 blanks. 17 with 3D.” and **one
+single primary CTA** (`Try the 17 CAD Blanks`).
 
-The scroll changes composition: source net / measured gate / preview, facts register, sequential
-pipeline, catalogue cards, printer sheet and spot register, embedded viewer,
-comparison table, semantic FAQ, quickstart and explicit limits. The redundant
-large tuck blank and five-image fold strip have been removed; the catalogue
-and interactive viewer already expose those artifacts. Catalogue cards are the
-only repeated card grid.
+Instead of splitting the above-the-fold hero into two disconnected thumbnail
+columns around a middle gate table, the unified cover composes flat vector
+dieline paths and lit folded carton geometry in a single framed visual plate
+(`1px solid var(--hairline)`, `12px` radius). Source-derived continuity metrics
+(15 parametric products, 17 blanks, 14 `rigid-tree` + 3 `locked-seams-partial`,
+≤ 0.5 mm seam tolerance) sit directly in the project facts register without
+implying physical qualification.
 
-Gate interpretation: the twelve semantic gallery entries contain real images,
-headings and downloads, despite a primitive-shape advisory. Literal-CSS type
-inspection omits the resolved 128px clamp heading. Uppercase SVG/PDF/DXF labels
-are file-format actions rather than ornamental section kickers. Rendered probes
-and actual image/text structure govern these documented advisories.
+The scroll follows a clear sequence: unified hero showcase + primary CTA, facts
+register, 3-step pipeline (`Dieline & Allowance` → `Printer Handoff` → `Dual-Mode
+3D Fold & Studio`), **4-Family + Origami Math Specimen Explorer**, printer sheet
+and five-spot register, collapsed `?embed=1` interactive viewer, workflow
+comparison table, semantic FAQ, quickstart CLI commands, and explicit
+verification limits.
+
+## 4-Family + Origami Math Specimen Explorer
+
+The catalogue section organizes all **15 parametric products (17 exported
+blanks)** across four industrial packaging families plus origami math:
+
+1. **Folding Cartons**: `tuck-box`, `tuck-123-bottom`, `crash-lock-box`,
+   `gable-box`, `pillow-box`, `sleeve-tray` (2 separate blanks: `sleeve` + `tray`),
+   and `food-box`.
+2. **Corrugated & Mailers (FEFCO)**: `fefco-0201` (RSC) and `fefco-0427`
+   (self-locking folder mailer).
+3. **Retail Bags & Rigid Set-Up Boxes**: `euro-shopping-bag` and
+   `rigid-2piece-box` (2 separate blanks: `base` + `lid` with greyboard wrap
+   clearances).
+4. **Zero-Glue & Origami Math**: `zero-glue-tray`, `origami-envelope`,
+   `hex-petal`, `diamond-box`, plus the two CLI presentation-only research
+   patterns (`miura-ori` and `deer-base`) and core mathematical contracts
+   (Kawasaki’s theorem, Maekawa’s theorem, Bern–Hayes global NP-hardness
+   boundary, and `0.45*t` vs `neutral_axis_arc` `+57.1%` bend allowance).
+
+Interactive family filter tabs (`role="tablist"`) allow scoping the specimen grid
+without JavaScript dependencies for baseline readability (all specimens remain
+rendered in DOM when scripts are disabled). Every specimen carries an honest
+provenance tag:
+
+- **`[LIVE PARAMETRIC CAD]`** — backed by an executable generator in
+  `src/origami_cad/`, `catalog.json`, downloadable SVG/PDF/DXF files, and its
+  deep-linked 2D/3D viewer (`rigid-tree` or `locked-seams-partial`).
+- **`[RESEARCH PATTERN · NO 3D PREVIEW]`** — `miura-ori` and `deer-base`,
+  available via CLI `--profile presentation` SVG/R12 DXF only (`fold_mode:
+  unavailable`, no printer spot profile).
+- **`[REFERENCE ARCHETYPE · NO GENERATOR YET]`** — unimplemented structural
+  archetypes shown strictly as non-executable taxonomy references with zero
+  fake download buttons, zero synthetic thumbnails, and zero third-party
+  trademarks.
 
 ## Type and interaction
 
-System sans for prose and headings; monospace for commands, paths and measured
-dimensions. Body 16px; supporting prose 14px; labels 12px minimum. Display type
-uses a 14.25vh desktop scale bounded at 72–128px, with a 44–60px narrow-screen
-override. Reading containers are bounded at 58ch, including captions, FAQ rows,
-printer copy, card copy and safety lists; rendered line length is measured
-separately because the font’s zero glyph is wider than its average character. Heading
-tracking never exceeds -0.04em. All link groups, navigation and FAQ summaries
-have at least 44px target height. Running-text links retain the inline exception.
+System sans for prose and headings; monospace for commands, paths, badges and
+measured dimensions. Body 16px; supporting prose 14px; labels 12px minimum.
+Display type uses a 14.25vh desktop scale bounded at 64–120px, with a 40–56px
+narrow-screen override. Reading containers are bounded at 58ch. Heading tracking
+never exceeds -0.04em. All interactive targets (links, filter tabs, buttons, FAQ
+summaries) maintain at least 44px target height.
 
-Each interactive element has a visible keyboard focus ring and hover/active
-feedback. Hover rules run only under `@media (hover: hover)`. FAQ uses native semantic details/summary as explicitly required by the
-brief. The landing page uses a small local script for iframe sizing; JSON-LD is metadata.
-The embedded source viewer loads the pinned Three.js runtime for its 3D pane.
-Inline image-error handlers preserve the failed source URL and prefix the
-existing alternative text with “Image unavailable”. No replacement artwork is
-presented as evidence. The actual
-viewer is embedded directly and has a standalone entrypoint.
+Each interactive element has a visible keyboard focus ring (`2px solid var(--ink)`)
+and hover/active feedback gated under `@media (hover: hover)`. FAQ uses native
+semantic `<details>/<summary>`. Inline image-error handlers preserve the failed
+source URL and prefix existing alt text with “Image unavailable”.
 
-## Generated demo tokens
+## Generated demo tokens & collapsed `?embed=1` framing
 
-The generated demo inherits `viewer_style.py`: border #E0E0E4, line #898992,
-back #EEF0F4, 12px card, 11px inset media edge, 6px controls and a 50% radius on
-a square 14px slider thumb. These are deliberate source tokens, not overrides
-of the landing page’s hairline. No detector rules are ignored.
+The generated demo inherits `viewer_style.py`: border `#E0E0E4`, line `#898992`,
+back `#EEF0F4`, secondary `#55555E`, 12px card, 6px controls and a 50% radius on
+a square 14px slider thumb.
+
+When `docs/index.html` embeds the model switcher (`src="demo/index.html?embed=1"`),
+both the catalog shell (`demo/index.html?embed=1`) and the selected blank viewer
+(`<slug>.html?embed=1`) enter `body.embed` mode:
+
+- Redundant inner navigation bars, repeated outer paddings, and inner `.pane`
+  card borders (`border: 0; border-radius: 0`) collapse so the outer
+  `iframe.demo` hairline card renders as **one clean container** rather than
+  triple-nested borders (`iframe > iframe > .pane`).
+- `demo/index.html` resets `#blank-viewer` baseline height before switching
+  models and reports `<main>` bounding height via `ResizeObserver` +
+  `postMessage('origami-catalog-height')` to `viewer-embed.js`, preventing both
+  clipped viewports and inner double vertical scrollbars.
 
 ## Layout and motion
 
-Cards and large media use the brief’s 12px radius; an edge child inset by the
-1px card border uses 11px, following the same arc. There is no stacked border and
-shadow. No decorative animation or scroll conductor is needed for this static
-story. Reduced motion is respected; the viewer owns its motion controls.
+Cards and large media use a 12px radius (`11px` for inset borders). There is no
+stacked border + drop shadow. No decorative animation or scroll conductor is
+used on the landing page; reduced motion is respected across all CSS and
+embedded viewer controls.
 
-The 1024px and 767px layout breakpoints reduce columns and stack the hero copy, navigation,
-printer and FAQ layouts. The comparison remains a horizontal table inside a
-focusable scroll region with a visible scroll instruction. Code wraps within
-its surface. The iframe’s 817px and 480px height breakpoints allow its own
-stacked panels and wrapped camera controls to remain visible without nested
-vertical scrolling at the measured widths. These source rules are a design intention; viewport and sibling
-probes, focus/hover evidence, UI/slop/a11y gates and screenshots establish the
-rendered result separately.
+Breakpoints at `1024px` and `767px` (tested down to `375px` mobile viewport)
+stack multi-column layouts cleanly with zero horizontal document overflow
+(`scrollWidth <= 375`). Comparison tables remain inside a focusable horizontal
+scroll region (`overflow-x: auto`).
 
 Source of content values: [generated catalogue](assets/catalog.json),
-[printer profile](printer-profile.md), [fold contract](fold-preview.md), and
+[printer profile](printer-profile.md), [fold preview](fold-preview.md), and
 [public overview](index.html). Preserve source/copy parity when updating either
 the site or the repository README.
-
-The measured four-sample register and dashed seam rules recur through pipeline,
-printer spot rows and viewer caption. They use the existing hairline token; bright
-technical path colours remain confined to generated CAD output. The redundant
-printer raster was removed from the hero and appears once in its printer section.
-
-
-## Source-derived model switcher
-
-The Operate catalogue inherits the light viewer tokens. Mono chips are native
-links: 44px minimum targets, visible focus, selected ink/paper state, wrapping
-rows at narrow widths. Selecting changes the actual standalone source viewer and
-its deep link; unknown choices hide the iframe and announce an error. Unqualified
-models retain a 2D viewer with unavailable status. Existing camera/fold controls
-are reused, not substituted with illustrated animation.
-
-Two-piece products expose each named blank independently. The landing iframe
-accepts bounded height messages only from its own generated catalogue window;
-the catalogue accepts height only from its own blank window. This removes nested
-vertical clipping as model layouts change. The landing's small local script owns
-only iframe sizing; no analytics or third-party widget is added. Source rendering,
-qualification and interaction proof remain separate checks.

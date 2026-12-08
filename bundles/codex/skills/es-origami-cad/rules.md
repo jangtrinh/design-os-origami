@@ -1,7 +1,8 @@
 # Mechanical rules and their homes
 
 Every numbered rule has an enforcing home. Checks print `<check>: <what to fix>`;
-see [validate.py](validate.py). Eye-only decisions are numbered in [look.md](look.md).
+see [validate.py](validate.py). Eye-only decisions and browser probes are numbered
+in [look.md](look.md).
 
 ## 1. Bind the executable contract
 Statement: use the contract generated from this checkout, not an edited copy.
@@ -9,12 +10,12 @@ Keep it (API): build/validate resolve `--repo-root`; source and contract hashes 
 Rejected when: `contract` finds stale, changed or mismatched contract bytes.
 
 ## 2. Use a bounded declarative input
-Statement: supply applicable finite positive dimensions/caliper, known keys and profiles.
+Statement: supply applicable finite positive dimensions/caliper, known keys and profiles across the 15 registered products (17 blanks) or 2 research patterns.
 Keep it (API): build reads the normalized JSON schema; maximum 200 lines and 64 KiB.
 Rejected when: `input` finds an invalid/ignored parameter, schema or incompatible output request.
 
 ## 3. Deliver every requested file
-Statement: requested profiles produce a complete artifact set with confined relative paths.
+Statement: requested profiles produce a complete artifact set with confined relative paths, keeping multi-blank products (`sleeve-tray`, `rigid-2piece-box`) separated per blank.
 Keep it (API): build creates a fresh staged run; validator follows its declared artifacts.
 Rejected when: `artifact-files` finds missing, linked or escaping paths or incomplete outputs.
 
@@ -30,7 +31,7 @@ Rejected when: `svg-layers` finds missing/misassigned required layers or colors.
 
 ## 6. Preserve actual mountain/valley metadata
 Statement: actual M/V SVG segments retain `data-fold`; generic CREASE has no invented direction.
-Keep it (API): exporter consumes the source crease type. Presentation DXF collapses M/V to CREASE.
+Keep it (API): exporter consumes the source crease type; presentation DXF collapses M/V to CREASE, and viewer presentation contrast stays outside raw `#DIELINE_LAYER` exports.
 Rejected when: `fold-metadata` finds missing or wrong direction on source M/V segments.
 
 ## 7. Preserve geometric topology
@@ -54,7 +55,7 @@ Keep it (API): generate both profiles from identical resolved inputs; preserve e
 Rejected when: `printer-exchange` finds wrong units/orientation/resources/scale/bleed metadata.
 
 ## 11. Preserve honest preview availability
-Statement: source-derived qualification determines available versus unavailable preview.
+Statement: source-derived qualification determines available versus unavailable preview (`rigid-tree` vs `locked-seams-partial` vs `unavailable`).
 Keep it (API): require `available` only when the sampled gate passes; otherwise permit unavailable.
 Rejected when: `preview-status` contradicts qualification or exposes fabricated fallback geometry.
 
@@ -69,11 +70,12 @@ Keep it (API): rebuild after any change; capture evidence separately from immuta
 Rejected when: `artifact-hashes` finds changed bytes or a mismatched hash.
 
 ## 14. Inspect and report the limits
-Statement: machine success does not qualify taste, physical assembly or recipient import.
-Keep it (API): inspect look items L1–L3; report the exact handover fields in [SKILL.md](SKILL.md).
+Statement: machine success does not qualify taste, physical assembly or recipient import, and Runtime 1 stdlib CAD (`dependencies = []`) stays isolated from optional Runtime 2 Blender studio renders and FDM 3D-print checks.
+Keep it (API): inspect look items L1–L3 and L10–L12; report the exact handover fields in [SKILL.md](SKILL.md) and explicit `--allowance-mode` (`heuristic_045t` default vs `neutral_axis_arc` opt-in).
 Rejected when: human look items L1–L3 show unclear, clipped or mismatched output; no automated taste score.
 
 When NOT to use: these checks are not a material qualification, food-contact
 approval, printer RIP/CAD import receipt or proof of collision-free continuous motion.
-The mandated π(R + Kt)/2 and current default 0.45t heuristic differ; no claim of
-formula compliance is permitted. Geometry correction belongs to a separate scope.
+The default `heuristic_045t` (0.45t at 90°) and opt-in `neutral_axis_arc` (π(R + Kt)/2,
++57.1% at t=0.5, R=0) are explicit CLI/engine choices; no claim of unverified
+physical formula compliance is permitted.

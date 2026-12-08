@@ -17,12 +17,15 @@ def create_parser():
 
     # Subcommand: generate
     gen_p = subparsers.add_parser("generate", help="Generate packaging dieline and 3D folding viewer")
-    gen_p.add_argument("--type", choices=["tuck-box", "miura-ori", "hex-petal", "diamond-box", "zero-glue-tray", "gable-box", "pillow-box", "crash-lock-box", "fefco-0201", "fefco-0427", "sleeve-tray", "food-box", "deer-base"], default="tuck-box", help="Pattern type")
+    gen_p.add_argument("--type", choices=["tuck-box", "miura-ori", "hex-petal", "diamond-box", "zero-glue-tray", "gable-box", "pillow-box", "crash-lock-box", "fefco-0201", "fefco-0427", "sleeve-tray", "food-box", "euro-shopping-bag", "rigid-2piece-box", "origami-envelope", "tuck-123-bottom", "deer-base"], default="tuck-box", help="Pattern type")
     gen_p.add_argument("--width", type=float, default=None, help="Width in mm (default depends on model)")
     gen_p.add_argument("--depth", type=float, default=None, help="Depth in mm (default depends on model)")
     gen_p.add_argument("--height", type=float, default=None, help="Height in mm; tray wall height (default depends on model)")
     gen_p.add_argument("--radius", type=float, default=40.0, help="Base radius in mm (for hex-petal)")
     gen_p.add_argument("--thickness", type=float, default=0.5, help="Paperboard caliper/thickness in mm")
+    gen_p.add_argument("--allowance-mode", choices=["heuristic_045t", "neutral_axis_arc"], default="heuristic_045t", help="Bend allowance formula mode")
+    gen_p.add_argument("--substrate", type=str, default=None, help="Optional substrate metadata label")
+    gen_p.add_argument("--studio-obj", action="store_true", help="Also export caliper-extruded .obj/.mtl/studio_manifest.json")
     gen_p.add_argument("--output-dir", type=str, default="./output", help="Output directory")
 
     gen_p.add_argument("--profile", choices=["presentation", "printer"], default="presentation")
@@ -36,11 +39,19 @@ def create_parser():
 def generate_blanks(args):
     """One reusable dispatch boundary; preserves the original CLI defaults."""
     if args.type == "deer-base":
-        return (generate_deer_bird_base(size=args.width if args.width is not None else 200.0),)
-    if args.type == "miura-ori":
-        return (generate_miura_ori_sleeve(),)
-    return product_blanks(args.type, width=50.0 if args.type == "diamond-box" and args.width is None else args.width,
-                          depth=args.depth, height=args.height, radius=args.radius, thickness=args.thickness)
+        blanks = (generate_deer_bird_base(size=args.width if args.width is not None else 200.0),)
+    elif args.type == "miura-ori":
+        blanks = (generate_miura_ori_sleeve(),)
+    else:
+        blanks = product_blanks(args.type, width=50.0 if args.type == "diamond-box" and args.width is None else args.width,
+                                depth=args.depth, height=args.height, radius=args.radius, thickness=args.thickness)
+    allowance_mode = getattr(args, "allowance_mode", "heuristic_045t")
+    substrate = getattr(args, "substrate", None)
+    for cp in blanks:
+        cp.allowance_mode = allowance_mode
+        if substrate is not None:
+            cp.substrate = substrate
+    return blanks
 
 
 def main():
@@ -86,6 +97,13 @@ def _export_blank(cp, args, out_dir, parser):
     print(f"    - SVG 2D Dieline:  {svg_file}")
     print(f"    - DXF 2D CAD:      {dxf_file}")
     print(f"    - 3D Fold Viewer:  {html_file}")
+    if getattr(args, "studio_obj", False):
+        from origami_cad.studio_export import export_studio_obj
+        obj_file = out_dir / f"{cp.name}_studio.obj"
+        export_studio_obj(cp, str(obj_file), fold_t=1.0,
+                          substrate=getattr(args, "substrate", None),
+                          allowance_mode=getattr(args, "allowance_mode", None))
+        print(f"    - Studio 3D OBJ:   {obj_file}")
 
 
 if __name__ == "__main__":

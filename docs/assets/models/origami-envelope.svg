@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 259.46 198.71" width="259.46mm" height="198.71mm" style="background:#FFFFFF;">
+  <defs>
+    <style>
+      .cut { stroke: #FF0000; stroke-width: 1.2; fill: none; stroke-linecap: round; }
+      .crease { stroke: #00FF00; stroke-width: 1.0; stroke-dasharray: 4, 3; fill: none; }
+      .perf { stroke: #0000FF; stroke-width: 1.0; stroke-dasharray: 2, 2; fill: none; }
+      .glue { stroke: #FF00FF; stroke-width: 1.2; stroke-dasharray: 1, 2; fill: none; }
+    </style>
+  </defs>
+  <g id="DIELINE_LAYER">
+    <g id="CREASE" class="crease">
+      <line x1="74.57" y1="60.19" x2="74.57" y2="135.50"/>
+      <line x1="184.89" y1="60.19" x2="184.89" y2="135.50"/>
+      <line x1="74.57" y1="135.50" x2="184.89" y2="135.50"/>
+      <line x1="74.57" y1="60.19" x2="184.89" y2="60.19"/>
+    </g>
+    <g id="GLUE" class="glue">
+    </g>
+    <g id="CUT" class="cut">
+      <line x1="74.57" y1="135.50" x2="15.00" y2="124.96"/>
+      <line x1="15.00" y1="124.96" x2="15.00" y2="70.73"/>
+      <line x1="15.00" y1="70.73" x2="74.57" y2="60.19"/>
+      <line x1="184.89" y1="60.19" x2="244.46" y2="70.73"/>
+      <line x1="244.46" y1="70.73" x2="244.46" y2="124.96"/>
+      <line x1="244.46" y1="124.96" x2="184.89" y2="135.50"/>
+      <line x1="184.89" y1="135.50" x2="174.28" y2="183.71"/>
+      <line x1="174.28" y1="183.71" x2="85.17" y2="183.71"/>
+      <line x1="85.17" y1="183.71" x2="74.57" y2="135.50"/>
+      <line x1="74.57" y1="60.19" x2="83.61" y2="24.04"/>
+      <line x1="83.61" y1="24.04" x2="108.46" y2="24.04"/>
+      <line x1="108.46" y1="24.04" x2="112.08" y2="15.00"/>
+      <line x1="112.08" y1="15.00" x2="147.38" y2="15.00"/>
+      <line x1="147.38" y1="15.00" x2="150.99" y2="24.04"/>
+      <line x1="150.99" y1="24.04" x2="175.85" y2="24.04"/>
+      <line x1="175.85" y1="24.04" x2="184.89" y2="60.19"/>
+      <line x1="111.08" y1="169.40" x2="148.38" y2="169.40"/>
+      <line x1="148.38" y1="169.40" x2="148.38" y2="170.90"/>
+      <line x1="148.38" y1="170.90" x2="111.08" y2="170.90"/>
+      <line x1="111.08" y1="170.90" x2="111.08" y2="169.40"/>
+    </g>
+    <g id="PERFORATE" class="perf">
+    </g>
+  </g>
+</svg>

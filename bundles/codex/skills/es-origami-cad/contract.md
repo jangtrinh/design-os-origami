@@ -1,4 +1,4 @@
-<!-- sha256: 9032a5ef61aeb8f817ebab59754efa00ee433cda53d443279e1ff0f1e19cc1fc -->
+<!-- sha256: b2d6a503460a6d2e7c26fe480e8fd33c469d533c885245d42cb0a74bf7a05c1f -->
 # Generated executable contract
 
 Do not edit. Run `python3 scripts/skill_contract.py`.
@@ -20,6 +20,10 @@ Do not edit. Run `python3 scripts/skill_contract.py`.
         "fefco-0427",
         "sleeve-tray",
         "food-box",
+        "euro-shopping-bag",
+        "rigid-2piece-box",
+        "origami-envelope",
+        "tuck-123-bottom",
         "deer-base"
       ],
       "default": "tuck-box",
@@ -67,6 +71,33 @@ Do not edit. Run `python3 scripts/skill_contract.py`.
         "--thickness"
       ],
       "type": "float"
+    },
+    {
+      "choices": [
+        "heuristic_045t",
+        "neutral_axis_arc"
+      ],
+      "default": "heuristic_045t",
+      "flags": [
+        "--allowance-mode"
+      ],
+      "type": "str"
+    },
+    {
+      "choices": null,
+      "default": null,
+      "flags": [
+        "--substrate"
+      ],
+      "type": "str"
+    },
+    {
+      "choices": null,
+      "default": false,
+      "flags": [
+        "--studio-obj"
+      ],
+      "type": "str"
     },
     {
       "choices": null,
@@ -140,7 +171,7 @@ Do not edit. Run `python3 scripts/skill_contract.py`.
   "limits": [
     "Sampled source-derived continuity is not continuous-time or physical fit proof.",
     "Printer PDF: five spots, 1 pt; DXF: mm/y-up. Recipient import unverified.",
-    "Allowance heuristic at 90 degrees is 0.45*t; mandated formula unresolved."
+    "Allowance heuristic_045t (0.45*t at 90 deg) default preserved; neutral_axis_arc (+57.1% at t=0.5) opt-in via --allowance-mode."
   ],
   "output_names": {
     "presentation": [
@@ -167,6 +198,12 @@ Do not edit. Run `python3 scripts/skill_contract.py`.
       "height": 80.0,
       "thickness": 0.5,
       "width": 50.0
+    },
+    "euro-shopping-bag": {
+      "depth": 100.0,
+      "height": 280.0,
+      "thickness": 0.5,
+      "width": 220.0
     },
     "fefco-0201": {
       "depth": 150.0,
@@ -198,17 +235,34 @@ Do not edit. Run `python3 scripts/skill_contract.py`.
       "thickness": 0.5
     },
     "miura-ori": {},
+    "origami-envelope": {
+      "height": 75.0,
+      "thickness": 0.5,
+      "width": 110.0
+    },
     "pillow-box": {
       "depth": 40.0,
       "height": 110.0,
       "thickness": 0.5,
       "width": 90.0
     },
+    "rigid-2piece-box": {
+      "depth": 80.0,
+      "height": 50.0,
+      "thickness": 0.5,
+      "width": 100.0
+    },
     "sleeve-tray": {
       "depth": 80.0,
       "height": 35.0,
       "thickness": 0.5,
       "width": 120.0
+    },
+    "tuck-123-bottom": {
+      "depth": 60.0,
+      "height": 110.0,
+      "thickness": 0.5,
+      "width": 80.0
     },
     "tuck-box": {
       "depth": 50.0,
@@ -228,7 +282,7 @@ Do not edit. Run `python3 scripts/skill_contract.py`.
     "printer"
   ],
   "schema_version": 1,
-  "source_hash": "95606d78ef780885c2a6483ae9966e8d2f7662758ce26688e14c9b763b2c3def",
+  "source_hash": "fae8c4139f27d3947210b48ff4089332995dd04b83e84070e06b77bfaae04dac",
   "spots": {
     "bleed": "Bleed",
     "crease": "CreaseLine",

@@ -1,7 +1,7 @@
 {
   "name": "design-os-origami",
   "description": "Parametric packaging dielines, Kawasaki/Maekawa foldability verification, spot-color print PDFs/DXFs, and source-derived 3D fold previews.",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "author": {
     "name": "Jang Trinh",
     "url": "https://github.com/jangtrinh"

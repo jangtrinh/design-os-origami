@@ -10,7 +10,10 @@
       250.45
     ],
     "caliper_mm": 0.5,
+    "substrate": "folding-boxboard-fbb",
     "preview_available": true,
+    "fold_mode": "rigid-tree",
+    "locked_hinges": 0,
     "continuity": {
       "valid": true,
       "tolerance_mm": 0.5,
@@ -78,7 +81,10 @@
       217.67406090454742
     ],
     "caliper_mm": 0.4,
+    "substrate": "folding-boxboard-fbb",
     "preview_available": true,
+    "fold_mode": "rigid-tree",
+    "locked_hinges": 0,
     "continuity": {
       "valid": true,
       "tolerance_mm": 0.5,
@@ -145,7 +151,10 @@
       140.0
     ],
     "caliper_mm": 0.45,
+    "substrate": "folding-boxboard-fbb",
     "preview_available": true,
+    "fold_mode": "locked-seams-partial",
+    "locked_hinges": 8,
     "continuity": {
       "valid": true,
       "tolerance_mm": 0.5,
@@ -309,7 +318,10 @@
       190.0
     ],
     "caliper_mm": 0.5,
+    "substrate": "folding-boxboard-fbb",
     "preview_available": true,
+    "fold_mode": "locked-seams-partial",
+    "locked_hinges": 4,
     "continuity": {
       "valid": true,
       "tolerance_mm": 0.5,
@@ -443,8 +455,8 @@
       "parameters": {
         "width": 100.0,
         "depth": 70.0,
-        "thickness": 0.5,
-        "height": 30.0
+        "height": 30.0,
+        "thickness": 0.5
       },
       "profiles": [
         "presentation",
@@ -474,7 +486,10 @@
       304.5870949562872
     ],
     "caliper_mm": 0.5,
+    "substrate": "folding-boxboard-fbb",
     "preview_available": true,
+    "fold_mode": "rigid-tree",
+    "locked_hinges": 0,
     "continuity": {
       "valid": true,
       "tolerance_mm": 0.5,
@@ -542,7 +557,10 @@
       135.38596748434907
     ],
     "caliper_mm": 0.5,
+    "substrate": "folding-boxboard-fbb",
     "preview_available": true,
+    "fold_mode": "rigid-tree",
+    "locked_hinges": 0,
     "continuity": {
       "valid": true,
       "tolerance_mm": 0.5,
@@ -610,7 +628,10 @@
       196.35999999999999
     ],
     "caliper_mm": 0.5,
+    "substrate": "folding-boxboard-fbb",
     "preview_available": true,
+    "fold_mode": "locked-seams-partial",
+    "locked_hinges": 4,
     "continuity": {
       "valid": true,
       "tolerance_mm": 0.5,
@@ -775,7 +796,10 @@
       270.225
     ],
     "caliper_mm": 0.5,
+    "substrate": "folding-boxboard-fbb",
     "preview_available": true,
+    "fold_mode": "rigid-tree",
+    "locked_hinges": 0,
     "continuity": {
       "valid": true,
       "tolerance_mm": 0.5,
@@ -843,7 +867,10 @@
       468.225
     ],
     "caliper_mm": 0.5,
+    "substrate": "folding-boxboard-fbb",
     "preview_available": true,
+    "fold_mode": "rigid-tree",
+    "locked_hinges": 0,
     "continuity": {
       "valid": true,
       "tolerance_mm": 0.5,
@@ -911,7 +938,10 @@
       81.0
     ],
     "caliper_mm": 0.5,
+    "substrate": "folding-boxboard-fbb",
     "preview_available": true,
+    "fold_mode": "rigid-tree",
+    "locked_hinges": 0,
     "continuity": {
       "valid": true,
       "tolerance_mm": 0.5,
@@ -979,7 +1009,10 @@
       150.225
     ],
     "caliper_mm": 0.5,
+    "substrate": "folding-boxboard-fbb",
     "preview_available": true,
+    "fold_mode": "rigid-tree",
+    "locked_hinges": 0,
     "continuity": {
       "valid": true,
       "tolerance_mm": 0.5,
@@ -1047,7 +1080,10 @@
       405.45
     ],
     "caliper_mm": 0.5,
+    "substrate": "folding-boxboard-fbb",
     "preview_available": true,
+    "fold_mode": "rigid-tree",
+    "locked_hinges": 0,
     "continuity": {
       "valid": true,
       "tolerance_mm": 0.5,
@@ -1085,6 +1121,330 @@
         "width": 160.0,
         "depth": 120.0,
         "height": 70.0,
+        "thickness": 0.5
+      },
+      "profiles": [
+        "presentation",
+        "printer"
+      ],
+      "preview_requirement": "allow-unavailable",
+      "printer": {
+        "bleed_mm": 3.0,
+        "spots": {
+          "cut": "CutContour",
+          "crease": "CreaseLine",
+          "perforation": "Perforation",
+          "bleed": "Bleed",
+          "glue": "GlueArea"
+        }
+      }
+    }
+  },
+  {
+    "slug": "euro-shopping-bag",
+    "label": "Euro shopping bag",
+    "product": "euro-shopping-bag",
+    "part": null,
+    "source_name": "EuroShoppingBag_220x100x280",
+    "blank_mm": [
+      660.8100000000001,
+      370.111375
+    ],
+    "caliper_mm": 0.45,
+    "substrate": "fbb-250gsm-coated",
+    "preview_available": true,
+    "fold_mode": "rigid-tree",
+    "locked_hinges": 0,
+    "continuity": {
+      "valid": true,
+      "tolerance_mm": 0.5,
+      "samples": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "checked_edges": 18,
+      "max_gap_mm": 1.5888218580782548e-13,
+      "worst": {
+        "progress": 1.0,
+        "faces": [
+          9,
+          12
+        ],
+        "endpoint": [
+          560.6075,
+          0.0
+        ]
+      }
+    },
+    "dense_continuity": null,
+    "files": {
+      "svg": "assets/models/euro-shopping-bag.svg",
+      "pdf": "assets/models/euro-shopping-bag.pdf",
+      "dxf": "assets/models/euro-shopping-bag.dxf"
+    },
+    "demo": "demo/index.html?model=euro-shopping-bag",
+    "inputs": {
+      "schema_version": 1,
+      "type": "euro-shopping-bag",
+      "parameters": {
+        "width": 220.0,
+        "depth": 100.0,
+        "height": 280.0,
+        "thickness": 0.45
+      },
+      "profiles": [
+        "presentation",
+        "printer"
+      ],
+      "preview_requirement": "allow-unavailable",
+      "printer": {
+        "bleed_mm": 3.0,
+        "spots": {
+          "cut": "CutContour",
+          "crease": "CreaseLine",
+          "perforation": "Perforation",
+          "bleed": "Bleed",
+          "glue": "GlueArea"
+        }
+      }
+    }
+  },
+  {
+    "slug": "rigid-2piece-box-base",
+    "label": "Rigid 2-piece box \u00b7 base",
+    "product": "rigid-2piece-box",
+    "part": "base",
+    "source_name": "RigidBoxBase_100x80x50",
+    "blank_mm": [
+      200.0,
+      180.0
+    ],
+    "caliper_mm": 1.5,
+    "substrate": "rigid-greyboard-plus-wrap",
+    "preview_available": true,
+    "fold_mode": "rigid-tree",
+    "locked_hinges": 0,
+    "continuity": {
+      "valid": true,
+      "tolerance_mm": 0.5,
+      "samples": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "checked_edges": 4,
+      "max_gap_mm": 0.0,
+      "worst": null
+    },
+    "dense_continuity": null,
+    "files": {
+      "svg": "assets/models/rigid-2piece-box-base.svg",
+      "pdf": "assets/models/rigid-2piece-box-base.pdf",
+      "dxf": "assets/models/rigid-2piece-box-base.dxf"
+    },
+    "demo": "demo/index.html?model=rigid-2piece-box-base",
+    "inputs": {
+      "schema_version": 1,
+      "type": "rigid-2piece-box",
+      "parameters": {
+        "width": 100.0,
+        "depth": 80.0,
+        "height": 50.0,
+        "thickness": 1.5
+      },
+      "profiles": [
+        "presentation",
+        "printer"
+      ],
+      "preview_requirement": "allow-unavailable",
+      "printer": {
+        "bleed_mm": 3.0,
+        "spots": {
+          "cut": "CutContour",
+          "crease": "CreaseLine",
+          "perforation": "Perforation",
+          "bleed": "Bleed",
+          "glue": "GlueArea"
+        }
+      }
+    }
+  },
+  {
+    "slug": "rigid-2piece-box-lid",
+    "label": "Rigid 2-piece box \u00b7 lid",
+    "product": "rigid-2piece-box",
+    "part": "lid",
+    "source_name": "RigidBoxLid_100x80x50",
+    "blank_mm": [
+      149.0,
+      129.0
+    ],
+    "caliper_mm": 1.5,
+    "substrate": "rigid-greyboard-plus-wrap",
+    "preview_available": true,
+    "fold_mode": "rigid-tree",
+    "locked_hinges": 0,
+    "continuity": {
+      "valid": true,
+      "tolerance_mm": 0.5,
+      "samples": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "checked_edges": 4,
+      "max_gap_mm": 0.0,
+      "worst": null
+    },
+    "dense_continuity": null,
+    "files": {
+      "svg": "assets/models/rigid-2piece-box-lid.svg",
+      "pdf": "assets/models/rigid-2piece-box-lid.pdf",
+      "dxf": "assets/models/rigid-2piece-box-lid.dxf"
+    },
+    "demo": "demo/index.html?model=rigid-2piece-box-lid",
+    "inputs": {
+      "schema_version": 1,
+      "type": "rigid-2piece-box",
+      "parameters": {
+        "width": 100.0,
+        "depth": 80.0,
+        "height": 50.0,
+        "thickness": 1.5
+      },
+      "profiles": [
+        "presentation",
+        "printer"
+      ],
+      "preview_requirement": "allow-unavailable",
+      "printer": {
+        "bleed_mm": 3.0,
+        "spots": {
+          "cut": "CutContour",
+          "crease": "CreaseLine",
+          "perforation": "Perforation",
+          "bleed": "Bleed",
+          "glue": "GlueArea"
+        }
+      }
+    }
+  },
+  {
+    "slug": "origami-envelope",
+    "label": "Origami card envelope",
+    "product": "origami-envelope",
+    "part": null,
+    "source_name": "OrigamiEnvelope_110x75",
+    "blank_mm": [
+      229.4552,
+      168.7056
+    ],
+    "caliper_mm": 0.35,
+    "substrate": "uncoated-cotton-cover-300gsm",
+    "preview_available": true,
+    "fold_mode": "rigid-tree",
+    "locked_hinges": 0,
+    "continuity": {
+      "valid": true,
+      "tolerance_mm": 0.5,
+      "samples": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "checked_edges": 4,
+      "max_gap_mm": 0.0,
+      "worst": null
+    },
+    "dense_continuity": null,
+    "files": {
+      "svg": "assets/models/origami-envelope.svg",
+      "pdf": "assets/models/origami-envelope.pdf",
+      "dxf": "assets/models/origami-envelope.dxf"
+    },
+    "demo": "demo/index.html?model=origami-envelope",
+    "inputs": {
+      "schema_version": 1,
+      "type": "origami-envelope",
+      "parameters": {
+        "width": 110.0,
+        "height": 75.0,
+        "thickness": 0.35
+      },
+      "profiles": [
+        "presentation",
+        "printer"
+      ],
+      "preview_requirement": "allow-unavailable",
+      "printer": {
+        "bleed_mm": 3.0,
+        "spots": {
+          "cut": "CutContour",
+          "crease": "CreaseLine",
+          "perforation": "Perforation",
+          "bleed": "Bleed",
+          "glue": "GlueArea"
+        }
+      }
+    }
+  },
+  {
+    "slug": "tuck-123-bottom",
+    "label": "1-2-3 snap-lock carton",
+    "product": "tuck-123-bottom",
+    "part": null,
+    "source_name": "Tuck123Bottom_80x60x110",
+    "blank_mm": [
+      295.9,
+      231.587
+    ],
+    "caliper_mm": 0.5,
+    "substrate": "folding-boxboard-fbb",
+    "preview_available": true,
+    "fold_mode": "rigid-tree",
+    "locked_hinges": 0,
+    "continuity": {
+      "valid": true,
+      "tolerance_mm": 0.5,
+      "samples": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "checked_edges": 12,
+      "max_gap_mm": 3.1776437161565096e-14,
+      "worst": {
+        "progress": 0.5,
+        "faces": [
+          9,
+          11
+        ],
+        "endpoint": [
+          294.9,
+          110.0
+        ]
+      }
+    },
+    "dense_continuity": null,
+    "files": {
+      "svg": "assets/models/tuck-123-bottom.svg",
+      "pdf": "assets/models/tuck-123-bottom.pdf",
+      "dxf": "assets/models/tuck-123-bottom.dxf"
+    },
+    "demo": "demo/index.html?model=tuck-123-bottom",
+    "inputs": {
+      "schema_version": 1,
+      "type": "tuck-123-bottom",
+      "parameters": {
+        "width": 80.0,
+        "depth": 60.0,
+        "height": 110.0,
         "thickness": 0.5
       },
       "profiles": [

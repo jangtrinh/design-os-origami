@@ -1,35 +1,5 @@
 [
   {
-    "id": "origami-geometry-theorems",
-    "path": "origami-geometry-theorems.md",
-    "sha256": "95555f71db168a573006eb68139eb1171375fa8d73b0ce329d257bf2fe3e6bd3"
-  },
-  {
-    "id": "crease-kinematics-folding",
-    "path": "crease-kinematics-folding.md",
-    "sha256": "6a92e5183a662fe6449099faff634f2c7eb44d79fc0c18fb667753c6a6a94c37"
-  },
-  {
-    "id": "packaging-dieline-standards",
-    "path": "packaging-dieline-standards.md",
-    "sha256": "efde6e274da5f0a26e89572ea5405a5ccdfe6fb01c4fcc368997182fa974a0dd"
-  },
-  {
-    "id": "zero-glue-self-locking-tray",
-    "path": "catalog/zero-glue-self-locking-tray.md",
-    "sha256": "108e1e73578ac4377df6ebbceb19aa3d8716ad5f60cbcccdd3696413be416781"
-  },
-  {
-    "id": "diamond-faceted-box",
-    "path": "catalog/diamond-faceted-box.md",
-    "sha256": "bce062fbf8172127e28838212fb535045a40088955b42fe5c05f40b285e73ff5"
-  },
-  {
-    "id": "creative-packaging-taxonomy",
-    "path": "catalog/creative-packaging-taxonomy.md",
-    "sha256": "f5f3f6e14474ca531fbfab09516684be4b07a285249867b3c088b5276aa39619"
-  },
-  {
     "id": "tree-theory-uniaxial-bases",
     "path": "tree-theory-uniaxial-bases.md",
     "sha256": "9d76401ef4cd3ae00ec6f4b053e55be15fe0f412ddb16d0b474aedf36659690b"
@@ -43,5 +13,40 @@
     "id": "lang-white-tailed-deer-reference",
     "path": "lang-white-tailed-deer-reference.md",
     "sha256": "8da409cf3ed8ad91f7018fafad68595282f6caf13f1744ad088a59701ac3f05a"
+  },
+  {
+    "id": "caliper-allowance-and-substrate-anisotropy",
+    "path": "caliper-allowance-and-substrate-anisotropy.md",
+    "sha256": "946f70b2ceadd07002926b6e004c2f68a5490013240c696469aa6c0d0da1165f"
+  },
+  {
+    "id": "carton-closure-and-lock-families",
+    "path": "carton-closure-and-lock-families.md",
+    "sha256": "49fced591398c825160545b10c34c83e5a397f810f994c939c9089d1165c8562"
+  },
+  {
+    "id": "curved-crease-and-nonrigid-surfaces",
+    "path": "curved-crease-and-nonrigid-surfaces.md",
+    "sha256": "cb4663820f38265cba204532b3d26962a0eae0b301fef5631ecdcb1bc05b72ad"
+  },
+  {
+    "id": "kinematic-continuity-and-honesty-gates",
+    "path": "kinematic-continuity-and-honesty-gates.md",
+    "sha256": "9aed07a6ee4dd960f325030724ed57f8f2afb1f8d09e2115382d233024c78c82"
+  },
+  {
+    "id": "prepress-spot-and-dxf-exchange",
+    "path": "prepress-spot-and-dxf-exchange.md",
+    "sha256": "4041efb9ace6a39baf7e85fef31c6974363e54caa84c786bf538a67dbcc48546"
+  },
+  {
+    "id": "rigid-greyboard-and-wrap-architecture",
+    "path": "rigid-greyboard-and-wrap-architecture.md",
+    "sha256": "8f2fe0b7c02687e9bd48bffc8e20dadceed0a039605770af5f8ecf3865e03822"
+  },
+  {
+    "id": "runtime1-cad-to-runtime2-studio-bridge",
+    "path": "runtime1-cad-to-runtime2-studio-bridge.md",
+    "sha256": "f056dab80cf9ee68e7430e34908ed8283f3e1ad259bca4505c300fe66caf304d"
   }
 ]

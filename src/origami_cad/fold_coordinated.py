@@ -4,7 +4,7 @@ import math
 from origami_cad.fold_closure import (closure_report, clusters, endpoint_report,
                                       loop_closure, rigid_locks)
 from origami_cad.fold_continuity import TOLERANCE_MM, _seams, continuity_report
-from origami_cad.fold_faces import _extract_fold_model, _unavailable, build_fold_model
+from origami_cad.fold_faces import _extract_fold_model, _unavailable, _with_honesty, build_fold_model
 from origami_cad.fold_kinematics import least_squares_schedule
 
 __all__ = ['DENSE_SAMPLES', 'apply_schedule', 'build_coordinated_fold_model',
@@ -89,7 +89,7 @@ def build_coordinated_fold_model(cp, samples=None):
             loop=loop_closure(base, schedule)))
     extracted = _extract_fold_model(cp)
     if not extracted['available']:
-        return dict(extracted, coordination=coordination)
+        return _with_honesty(dict(extracted, coordination=coordination), 0)
     cluster, locks = clusters(extracted)
     source = [h['angle_deg'] for h in extracted['hinges']]
     locked = [0.0 if cluster[h['parent']] == cluster[h['child']] else a
@@ -108,12 +108,12 @@ def build_coordinated_fold_model(cp, samples=None):
         result = qualify(extracted, schedule, samples)
         results.append(_summary(name, result))
         if result['valid']:
-            return dict(result['model'], status='', continuity=result['continuity'],
-                        coordination=dict(coordination, candidate=name, locked=locks,
-                                          schedule_deg=result['schedule_deg'],
-                                          endpoint=result['endpoint'], closure=result['closure'],
-                                          loop=result['loop'], candidates=results))
+            return _with_honesty(dict(result['model'], status='', continuity=result['continuity'],
+                                      coordination=dict(coordination, candidate=name, locked=locks,
+                                                        schedule_deg=result['schedule_deg'],
+                                                        endpoint=result['endpoint'], closure=result['closure'],
+                                                        loop=result['loop'], candidates=results)), len(locks))
     model = _unavailable(UNAVAILABLE_COORDINATED)
     model['continuity'] = results[0]['continuity']
     model['coordination'] = dict(coordination, locked=locks, candidates=results)
-    return model
+    return _with_honesty(model, len(locks))

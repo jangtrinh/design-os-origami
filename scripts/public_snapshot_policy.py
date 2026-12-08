@@ -8,15 +8,23 @@ import subprocess
 
 TREES = ("src", "tests", "docs", "knowledge", "skills", "bundles")
 ROOT_FILES = ("README.md", "LICENSE", "pyproject.toml", ".gitignore")
-PUBLIC_SCRIPTS = ("build_public_snapshot.py", "e2e_figurative_gate.py",
+PUBLIC_SCRIPTS = ("build_public_snapshot.py", "build_docs_assets.py", "e2e_figurative_gate.py",
                   "public_snapshot_policy.py", "public_snapshot_links.py", "public_manifest.txt",
-                  "skill_contract.py", "sync_host_bundles.py", "host_config.py",
-                  "run_mcp.py", "capture-viewer.cjs", "check_host_bundle_release.py")
+                  "self_check.py", "skill_contract.py", "sync_host_bundles.py", "host_config.py",
+                  "run_mcp.py", "capture-viewer.cjs", "check_host_bundle_release.py",
+                  "studio_bridge/render_carton.py", "studio_bridge/sanitize_delivery_assets.py")
 PUBLIC_FIXED = (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json",
+                ".agents/workflows/origami-dieline.md",
+                ".agents/workflows/origami-new-style.md",
+                ".agents/workflows/origami-studio-render.md",
                 ".grok-plugin/marketplace.json", ".github/workflows/ci.yml")
+OPTIONAL_PUBLIC = ("CHANGELOG.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md",
+                   "PRIVACY.md", "SECURITY.md", "llms.txt",
+                   "commands/doctor.md", "prompts/doctor.md")
 HIDDEN_ROOTS = (".claude-plugin", ".agents", ".grok-plugin", ".github")
 MANIFEST = Path("scripts/public_manifest.txt")
-EXCLUDED = {"plans", ".brv", "AGENTS.md", "CONTEXT.md", "HANDOFF.md", "__pycache__"}
+EXCLUDED = {"plans", ".brv", "AGENTS.md", "CLAUDE.md", ".project-agent.md",
+            "CONTEXT.md", "HANDOFF.md", "__pycache__"}
 # Fragment assembly lets the policy and its tests undergo the same raw-byte scan.
 PATH_SIGNATURES = ("/Us" + "ers/", "/private/" + "tmp", "orca/" + "workspaces")
 NAME_SIGNATURES = ("So" + "l", "As" + "tra", "Co" + "dex worker", "Hai" + "ku",
@@ -73,7 +81,7 @@ def tracked_paths(source):
 
 
 def public_path(path):
-    return (path in map(Path, (*ROOT_FILES, *PUBLIC_FIXED)) or path.parts[0] in TREES or
+    return (path in map(Path, (*ROOT_FILES, *PUBLIC_FIXED, *OPTIONAL_PUBLIC)) or path.parts[0] in TREES or
             path.as_posix() in {"scripts/" + name for name in PUBLIC_SCRIPTS})
 
 
@@ -128,6 +136,9 @@ def collect(source):
                     raise SnapshotError(f"Unexpected public-area file: {rel.as_posix()}")
                 seen.add(rel)
     seen.update(map(Path, ROOT_FILES))
+    for rel in map(Path, OPTIONAL_PUBLIC):
+        if rel in selected:
+            seen.add(rel)
     if seen != selected:
         raise SnapshotError("Missing manifested files: " + str(sorted(map(str, selected - seen))))
     for rel in selected:

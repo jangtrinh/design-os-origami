@@ -52,7 +52,7 @@ def contract_data(repo):
                 spots=DEFAULT_SPOTS, bleed_mm=3.0,
                 limits=['Sampled source-derived continuity is not continuous-time or physical fit proof.',
                         'Printer PDF: five spots, 1 pt; DXF: mm/y-up. Recipient import unverified.',
-                        'Allowance heuristic at 90 degrees is 0.45*t; mandated formula unresolved.'])
+                        'Allowance heuristic_045t (0.45*t at 90 deg) default preserved; neutral_axis_arc (+57.1% at t=0.5) opt-in via --allowance-mode.'])
 
 
 def render_contract(repo):
