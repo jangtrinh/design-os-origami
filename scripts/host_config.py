@@ -69,7 +69,7 @@ def expected_manifests(root, version):
             manifest['contextFileName'] = 'GEMINI.md'
             expected[base / 'gemini-extension.json'] = json_bytes(manifest)
             expected[base / 'GEMINI.md'] = (b'# DESIGN:OS Origami\n\n'
-                b'Load [es-origami-cad](skills/es-origami-cad/SKILL.md).\n'
+                b'Load [es-origami-cad](skills/es-origami-cad/SKILL.md) and [es-origami-studio](skills/es-origami-studio/SKILL.md).\n'
                 b'Use the original product checkout as --repo-root; this bundle carries no engine.\n'
                 b'Installation and MCP setup: https://jangtrinh.github.io/design-os-origami/ai-hosts/gemini-cli.md\n')
         else:

@@ -15,14 +15,16 @@
    - Add `--type` choice in `src/origami_cad/cli.py`.
 
 4. **Verify Topology, Fold Continuity & Printer Exchange**:
-   - Confirm `validate_topology()` / `dieline_topology.violations(cp)` returns zero violations across default, asymmetric, and zero-caliper cases.
-   - Confirm `build_preview_model(cp)` qualifies honestly (`rigid-tree` or `locked-seams-partial`) and passes `test_stdlib_runtime`, `test_production_dieline_topology`, and printer PDF/R2000 DXF checks.
+   - Confirm `artifact_topology.violations(cp)` and `dieline_topology.violations(cp)` return zero violations across default, asymmetric, and zero-caliper cases.
+   - Confirm `build_preview_model(cp)` qualifies honestly (`rigid-tree` or `locked-seams-partial`) and passes `test_stdlib_runtime`, `test_production_dieline_topology`, `test_more_products_cli`, and printer PDF/R2000 DXF checks.
 
 5. **Sync Contracts, Host Bundles, Docs & Public Snapshot**:
    ```bash
    python3 -B scripts/skill_contract.py
    python3 -B scripts/sync_host_bundles.py
+   python3 -B scripts/build_docs_assets.py --skip-pngs
    python3 scripts/self_check.py
    PYTHONPATH=src:tests python3 -B -m unittest discover -s tests -v
+   python3 -B scripts/build_public_snapshot.py --output-dir /tmp/public-snapshot-check
    ```
-   Update docs assets (`docs/assets/catalog.json`, `docs/assets/source-manifest.json`, `docs/demo/*.html`), `README.md`, `llms.txt`, `docs/llms.txt`, and `scripts/public_manifest.txt`, then run snapshot closure checks.
+   Update docs assets via `scripts/build_docs_assets.py` (`docs/assets/catalog.json`, `docs/assets/source-manifest.json`, `docs/index.html`, `docs/demo/*.html`, `docs/sitemap.xml`), update `README.md`, `llms.txt`, `docs/llms.txt`, `skills/es-origami-cad/`, and `scripts/public_manifest.txt`, then run snapshot closure checks.

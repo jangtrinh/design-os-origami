@@ -13,7 +13,11 @@ PUBLIC_SCRIPTS = ("build_public_snapshot.py", "build_docs_assets.py", "e2e_figur
                   "self_check.py", "skill_contract.py", "sync_host_bundles.py", "host_config.py",
                   "run_mcp.py", "capture-viewer.cjs", "check_host_bundle_release.py",
                   "studio_bridge/render_carton.py", "studio_bridge/sanitize_delivery_assets.py")
-PUBLIC_FIXED = (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json",
+PUBLIC_FIXED = (".claude-plugin/marketplace.json", ".codex-plugin/plugin.json",
+                ".factory-plugin/plugin.json", ".factory-plugin/marketplace.json",
+                ".agents/plugins/marketplace.json",
+                ".agents/agents/origami-cad-engineer.md",
+                ".agents/agents/origami-studio-director.md",
                 ".agents/workflows/origami-dieline.md",
                 ".agents/workflows/origami-new-style.md",
                 ".agents/workflows/origami-studio-render.md",
@@ -21,14 +25,14 @@ PUBLIC_FIXED = (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.
 OPTIONAL_PUBLIC = ("CHANGELOG.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md",
                    "PRIVACY.md", "SECURITY.md", "llms.txt",
                    "commands/doctor.md", "prompts/doctor.md")
-HIDDEN_ROOTS = (".claude-plugin", ".agents", ".grok-plugin", ".github")
+HIDDEN_ROOTS = (".claude-plugin", ".codex-plugin", ".factory-plugin", ".agents", ".grok-plugin", ".github")
 MANIFEST = Path("scripts/public_manifest.txt")
 EXCLUDED = {"plans", ".brv", "AGENTS.md", "CLAUDE.md", ".project-agent.md",
             "CONTEXT.md", "HANDOFF.md", "__pycache__"}
 # Fragment assembly lets the policy and its tests undergo the same raw-byte scan.
 PATH_SIGNATURES = ("/Us" + "ers/", "/private/" + "tmp", "orca/" + "workspaces")
 NAME_SIGNATURES = ("So" + "l", "As" + "tra", "Co" + "dex worker", "Hai" + "ku",
-                   "gpt" + "-6", "Claude" + " handoff")
+                   "gpt" + "-6", "Claude" + " handoff", "Tet" + "ris")
 PATTERNS = tuple((s, re.compile(re.escape(s.encode()), re.I)) for s in PATH_SIGNATURES)
 PATTERNS += tuple((s, re.compile(rb"(?<![A-Za-z0-9])" + re.escape(s.encode()) +
                                 rb"(?![A-Za-z0-9])", re.I)) for s in NAME_SIGNATURES[:4])

@@ -12,6 +12,15 @@ from origami_cad.cli_contract import SKILL, contract_data, digest, contract_curr
 RUN_SCHEMA = {'type': 'string', 'pattern': '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$'}
 
 
+def _mime_type(name):
+    suffix = Path(name).suffix.lower()
+    if suffix == '.obj':
+        return 'model/obj'
+    if suffix == '.mtl':
+        return 'text/plain'
+    return mimetypes.guess_type(name)[0] or 'application/octet-stream'
+
+
 def schema(properties, required):
     return {'type': 'object', 'properties': properties, 'required': required, 'additionalProperties': False}
 
@@ -21,7 +30,7 @@ TOOLS = [
     dict(name='origami_build', description='Build one new declared run; never overwrite or retry the same run ID.', inputSchema=schema({'run_id': RUN_SCHEMA, 'spec': {'type': 'object'}}, ['run_id', 'spec'])),
     dict(name='origami_validate', description='Offline source-bound validation of one generated run.', inputSchema=schema({'run_id': RUN_SCHEMA}, ['run_id'])),
     dict(name='origami_look', description='Offline fixed look sheet using explicitly provisioned browser cache.', inputSchema=schema({'run_id': RUN_SCHEMA}, ['run_id'])),
-    dict(name='origami_read_artifact', description='Read a manifest-listed artifact, hash verified, at most1MiB.', inputSchema=schema({'run_id': RUN_SCHEMA, 'filename': {'type': 'string', 'maxLength': 200}}, ['run_id', 'filename'])),
+    dict(name='origami_read_artifact', description='Read a manifest-listed artifact, hash verified, at most 1 MiB.', inputSchema=schema({'run_id': RUN_SCHEMA, 'filename': {'type': 'string', 'maxLength': 200}}, ['run_id', 'filename'])),
 ]
 
 
@@ -51,7 +60,7 @@ class ToolService:
         if not isinstance(args, dict) or set(args) - set(shape['properties']) or set(shape['required']) - set(args):
             raise ValueError('Invalid tool arguments')
         if len(json.dumps(args, allow_nan=False).encode()) > MAX_INPUT:
-            raise ValueError('Tool arguments exceed64KiB')
+            raise ValueError('Tool arguments exceed 64 KiB')
         if 'run_id' in args:
             self.run_path(args['run_id'])
         if 'spec' in args and not isinstance(args['spec'], dict):
@@ -107,12 +116,12 @@ class ToolService:
                 raise ValueError('Artifact is not manifest-listed')
             target = safe_file(path, filename)
             if target.stat().st_size > 1024 * 1024:
-                raise ValueError('Artifact read exceeds1MiB')
+                raise ValueError('Artifact read exceeds 1 MiB')
             data = target.read_bytes()
             sha = digest(data)
             if filename in listed and listed[filename] != sha:
                 raise ValueError('Artifact hash mismatch')
-            mime = mimetypes.guess_type(filename)[0] or 'application/octet-stream'
+            mime = _mime_type(filename)
             encoding = 'base64' if mime.startswith('image/') or mime == 'application/pdf' else 'utf-8'
             content = base64.b64encode(data).decode() if encoding == 'base64' else data.decode('utf-8')
             return {'filename': filename, 'mime_type': mime, 'sha256': sha, 'encoding': encoding, 'data': content}
@@ -120,6 +129,5 @@ class ToolService:
 
     @staticmethod
     def artifacts(path, receipt):
-        return [dict(filename=name, path=str(path / name), sha256=sha,
-                     mime_type=mimetypes.guess_type(name)[0] or 'application/octet-stream')
+        return [dict(filename=name, path=str(path / name), sha256=sha, mime_type=_mime_type(name))
                 for name, sha in receipt['files'].items()]

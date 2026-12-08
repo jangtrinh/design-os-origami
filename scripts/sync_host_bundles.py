@@ -8,10 +8,12 @@ import sys
 from host_config import server_config, expected_manifests, product_version
 
 SKILL = Path('skills/es-origami-cad')
+STUDIO_SKILL = Path('skills/es-origami-studio')
 HOSTS = ('claude-code', 'codex', 'gemini', 'grok-build')
 ROOTS = tuple(map(Path, ('bundles', '.claude-plugin', '.agents/plugins', '.grok-plugin')))
 REQUIRED = ('SKILL.md', 'rules.md', 'concepts.md', 'look.md', 'ATTRIBUTION.md',
             'contract.md', 'build.py', 'validate.py', 'look.py')
+STUDIO_REQUIRED = ('SKILL.md',)
 
 
 def json_bytes(value):
@@ -45,9 +47,9 @@ def inventory(root, roots):
     return found
 
 
-def skill_files(root):
-    files = inventory(root, (SKILL,))
-    missing = [name for name in REQUIRED if SKILL / name not in files]
+def _read_skill_tree(root, skill_dir, required):
+    files = inventory(root, (skill_dir,))
+    missing = [name for name in required if skill_dir / name not in files]
     if missing:
         raise ValueError('bundle-source: missing canonical files: ' + ', '.join(missing))
     result = {}
@@ -56,15 +58,29 @@ def skill_files(root):
             continue
         if path.suffix not in {'.md', '.py', '.json'}:
             raise ValueError('bundle-source: unexpected canonical file: ' + path.as_posix())
-        result[path.relative_to(SKILL)] = data
+        result[path.relative_to(skill_dir)] = data
     return result
+
+
+def skill_files(root):
+    return _read_skill_tree(root, SKILL, REQUIRED)
+
+
+def studio_files(root):
+    if not (root / STUDIO_SKILL).is_dir():
+        return {}
+    return _read_skill_tree(root, STUDIO_SKILL, STUDIO_REQUIRED)
 
 
 def expected_files(root):
     expected = expected_manifests(root, product_version(root))
+    skill_trees = [(SKILL, skill_files(root))]
+    if (root / STUDIO_SKILL).is_dir():
+        skill_trees.append((STUDIO_SKILL, studio_files(root)))
     for host in HOSTS:
-        expected.update({Path("bundles") / host / SKILL / path: data
-                         for path, data in skill_files(root).items()})
+        for base, items in skill_trees:
+            expected.update({Path("bundles") / host / base / path: data
+                             for path, data in items.items()})
     return expected
 
 

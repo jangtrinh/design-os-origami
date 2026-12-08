@@ -4,7 +4,7 @@
 
 **Parametric packaging dielines, Kawasaki/Maekawa foldability verification, spot-color print PDFs/DXFs, and source-derived 3D fold previews.**
 
-Generate 15 parametric packaging products (17 physical blanks) plus 2 research crease patterns with zero third-party Python dependencies (`dependencies = []`, `python3 -I`) and a 13-check mechanical validation gate.
+Generate 15 parametric packaging products (17 physical blanks), 102 clean-room specimens (`specimen` CLI + [specimen gallery](docs/demo/gallery.html)), and 2 research crease patterns with zero third-party Python dependencies (`dependencies = []`, `python3 -P -B`) and a 13-check mechanical validation gate.
 
 <p align="center">
   <img src="docs/images/cover.png" alt="DESIGN:OS Origami CAD — 2:1 Axonometric Technical Architecture" width="840">
@@ -19,7 +19,14 @@ Generate 15 parametric packaging products (17 physical blanks) plus 2 research c
 </p>
 
 <p align="center">
-  <a href="#quickstart">Quickstart</a> · <a href="#what-it-makes">What it makes</a> · <a href="#two-runtime-architecture">Architecture</a> · <a href="#installation">Install</a> · <a href="#commands--diagnostics">Commands</a> · <a href="#quality-bar--limitations">Limits</a>
+  <strong>Live Interactive Pages (GitHub Pages):</strong>
+  <a href="https://jangtrinh.github.io/design-os-origami/">Landing Page &amp; 17-Blank Explorer</a> ·
+  <a href="https://jangtrinh.github.io/design-os-origami/demo/index.html">Dual-Mode 2D/3D Switcher</a> ·
+  <a href="https://jangtrinh.github.io/design-os-origami/demo/gallery.html">102-Specimen Interactive Gallery</a>
+</p>
+
+<p align="center">
+  <a href="#quickstart">Quickstart</a> · <a href="#what-it-makes">What it makes</a> · <a href="#102-specimen-clean-room-library">102 Specimens</a> · <a href="#ontology-v2-knowledge-base-agents--portable-skills">Knowledge &amp; Skills</a> · <a href="#two-runtime-architecture">Architecture</a> · <a href="#installation">Install</a> · <a href="#commands--diagnostics">Commands</a> · <a href="#quality-bar--limitations">Limits</a>
 </p>
 
 ---
@@ -30,11 +37,11 @@ Asking a general LLM to draw a packaging dieline produces disconnected SVG lines
 
 | Dimension | Generic AI / Manual Workflow | DESIGN:OS Origami CAD (`DESIGN:OS`) |
 | :--- | :--- | :--- |
-| **Product Coverage** | Single ad-hoc carton sketch | **15 products (17 blanks)**: tuck, hex-petal, diamond, zero-glue tray, gable, pillow, crash-lock, FEFCO 0201/0427, sleeve+tray, food-box, Euro shopping bag, rigid 2-piece box, origami envelope, 1-2-3 bottom |
+| **Product Coverage** | Single ad-hoc carton sketch | **15 products (17 blanks)** + **102 clean-room specimens** ([gallery](docs/demo/gallery.html)): tuck, hex-petal, diamond, zero-glue tray, gable, pillow, crash-lock, FEFCO 0201/0427, sleeve+tray, food-box, Euro shopping bag, rigid 2-piece box, origami envelope, 1-2-3 bottom |
 | **Caliper & Allowance** | Zero-thickness lines | Explicit `--thickness`, `--substrate`, and `--allowance-mode` (`heuristic_045t` default or `neutral_axis_arc` opt-in) |
 | **Printer Exchange** | RGB screen drawings rejected by RIPs | Five `/Separation` spots (`CutContour`, `CreaseLine`, `Perforation`, `Bleed`, `GlueArea`) PDF + R2000 `$INSUNITS=4` mm/y-up DXF |
 | **Dual-Mode 3D Viewer** | Fake mockups disconnected from the dieline | Source-derived rigid-panel kinematics (`rigid-tree` / `locked-seams-partial`) with CAD \| Studio material switcher & UV artwork |
-| **Runtime Footprint** | Heavy CAD binaries or cloud subscriptions | Runtime 1: 100% Python stdlib (`dependencies = []`, `python3 -I`); Runtime 2: opt-in Blender 5.2+ (`scripts/studio_bridge/render_carton.py`) |
+| **Runtime Footprint** | Heavy CAD binaries or cloud subscriptions | Runtime 1: 100% Python stdlib (`dependencies = []`, `python3 -P -B`); Runtime 2: opt-in Blender 5.2+ (`scripts/studio_bridge/render_carton.py`, `skills/es-origami-studio/SKILL.md`) |
 | **Privacy & Telemetry** | Opaque cloud telemetry or external APIs | **Zero telemetry** — 100% local execution ([`PRIVACY.md`](PRIVACY.md) audited) |
 
 ---
@@ -46,13 +53,18 @@ Asking a general LLM to draw a packaging dieline produces disconnected SVG lines
 ```bash
 git clone https://github.com/jangtrinh/design-os-origami.git
 cd design-os-origami
-PYTHONPATH=src:tests python3 -I -B -m unittest discover -s tests -v
+PYTHONPATH=.:src:tests python3 -P -B -m unittest discover -s tests -v
 
 # Generate SVG, R12 DXF, Dual-Mode CAD | Studio HTML viewer, and Studio .obj/.mtl
-PYTHONPATH=src python3 -I -m origami_cad.cli generate \
+PYTHONPATH=src python3 -P -B -m origami_cad.cli generate \
   --type tuck-123-bottom --width 80 --depth 60 --height 110 --thickness 0.5 \
   --allowance-mode neutral_axis_arc --substrate folding-boxboard-fbb --studio-obj \
   --output-dir ./output/tuck123
+
+# List or export any of the 102 clean-room specimens (see docs/demo/gallery.html)
+PYTHONPATH=src python3 -P -B -m origami_cad.cli specimen --list
+PYTHONPATH=src python3 -P -B -m origami_cad.cli specimen \
+  --slug euro-style-shopping-bag --profile printer --output-dir ./output/specimen-bag
 ```
 
 ### 2. Build & validate via the declarative skill pipeline
@@ -98,30 +110,69 @@ Every deliverable produced by `design-os-origami` is backed by a deterministic v
 
 ---
 
+## 102-Specimen Clean-Room Library
+
+Every specimen in the clean-room catalog is parametrically generated from exact crease-pattern geometry and exported with Dual-Mode 2D/3D previews, printer-exchange profiles, and Studio `.obj`/`.mtl` assets.
+
+| Family | Specimens | Series Split | Examples |
+| :--- | :---: | :--- | :--- |
+| **Shopping Bags** | `13` | `Series I` & `Series II` | `euro-style-shopping-bag`, `satchel-bag`, `pleated-shopping-bag` |
+| **Rigid Boxes** | `24` | `Series I` & `Series II` | `2-piece-rigid-box`, `rigid-flip-top-box`, `rigid-collapsible-box` |
+| **Folding Boxes** | `56` | `Series I` & `Series II` | `auto-lock-bottom-box`, `buckle-box`, `pin-wheel-take-out-box` |
+| **Gift Card Carriers** | `9` | `Series I` & `Series II` | `a-frame-gift-card-carrier`, `pop-up-gift-card-carrier`, `tri-fold-gift-card-carrier` |
+| **Total** | **`102`** | **`Series I: 50` / `Series II: 52`** | Interactive [local gallery](docs/demo/gallery.html) · [live GitHub Pages gallery](https://jangtrinh.github.io/design-os-origami/demo/gallery.html) |
+
+- **Interactive Gallery & Viewer**: Browse and filter all 102 specimens in the [local gallery](docs/demo/gallery.html) or the [live GitHub Pages gallery](https://jangtrinh.github.io/design-os-origami/demo/gallery.html) (powered by [specimen viewer](docs/demo/specimen.html) and [specimen index](docs/assets/specimens/index.json)).
+- **CLI Routing**: Run `PYTHONPATH=src python3 -P -B -m origami_cad.cli specimen --list` to enumerate all 102 slugs, or `--slug <slug>` with `--profile`, `--allowance-mode`, `--substrate`, and `--studio-obj`.
+- **MCP Routing**: `origami_describe` exposes `specimen_command`, `specimen_count: 102`, and `specimen_slugs` for deterministic AI host discovery.
+- **Verified CAD Gates**: `0/102` Möller triangle-triangle self-piercing at `fold_t=1.0`, `54/54` glued-tube seams closing to `0.000 mm`, `5/5` gable ridge clearance (`> 0.4 mm`), and `102/102` distinct exact topologies.
+
+---
+
+## Ontology v2 Knowledge Base, Agents & Portable Skills
+
+- **Synced Ontology v2 Knowledge Base (`10` documents + [`knowledge/index.json`](knowledge/index.json))**: `36` multi-publisher `<!-- ease:claim -->` anchors across `22` external publishers, verified by an independent R12 audit (`STOP_SUFFICIENT`):
+  - [`knowledge/caliper-allowance-and-substrate-anisotropy.md`](knowledge/caliper-allowance-and-substrate-anisotropy.md)
+  - [`knowledge/carton-closure-and-lock-families.md`](knowledge/carton-closure-and-lock-families.md)
+  - [`knowledge/crease-pattern-verification-limits.md`](knowledge/crease-pattern-verification-limits.md)
+  - [`knowledge/curved-crease-and-nonrigid-surfaces.md`](knowledge/curved-crease-and-nonrigid-surfaces.md)
+  - [`knowledge/kinematic-continuity-and-honesty-gates.md`](knowledge/kinematic-continuity-and-honesty-gates.md)
+  - [`knowledge/lang-white-tailed-deer-reference.md`](knowledge/lang-white-tailed-deer-reference.md)
+  - [`knowledge/prepress-spot-and-dxf-exchange.md`](knowledge/prepress-spot-and-dxf-exchange.md)
+  - [`knowledge/rigid-greyboard-and-wrap-architecture.md`](knowledge/rigid-greyboard-and-wrap-architecture.md)
+  - [`knowledge/runtime1-cad-to-runtime2-studio-bridge.md`](knowledge/runtime1-cad-to-runtime2-studio-bridge.md)
+  - [`knowledge/tree-theory-uniaxial-bases.md`](knowledge/tree-theory-uniaxial-bases.md)
+- **Portable Skills (`2` skills mirrored across all `4` host bundles `bundles/{claude-code,codex,gemini,grok-build}`)**:
+  - [`skills/es-origami-cad/SKILL.md`](skills/es-origami-cad/SKILL.md) — Runtime 1 pure-stdlib CAD core (`68/68` `src/origami_cad/*.py` modules `<= 200` lines).
+  - [`skills/es-origami-studio/SKILL.md`](skills/es-origami-studio/SKILL.md) — Runtime 2 Blender 5.2+ Cycles render bridge (`7/7` substrate recipes, `Thin Wall = False`).
+- **Role Agents & Workflows**: `2` role agents ([`.agents/agents/origami-cad-engineer.md`](.agents/agents/origami-cad-engineer.md), [`.agents/agents/origami-studio-director.md`](.agents/agents/origami-studio-director.md)) and `3` workflows ([`.agents/workflows/origami-dieline.md`](.agents/workflows/origami-dieline.md), [`.agents/workflows/origami-new-style.md`](.agents/workflows/origami-new-style.md), [`.agents/workflows/origami-studio-render.md`](.agents/workflows/origami-studio-render.md)).
+
+---
+
 ## Two-Runtime Architecture
 
 1. **Runtime 1 — Pure-Stdlib CAD & MCP Core (`src/origami_cad/`, `skills/es-origami-cad/`)**:
-   Runs in `python3 -I` with `dependencies = []` (`<= 200` lines/module). Computes parametric nets, topology checks, `heuristic_045t` / `neutral_axis_arc` allowances, spot-color PDF/DXF exports, Dual-Mode CAD \| Studio HTML viewers, and `+Y` up `.obj`/`.mtl` exports (`--studio-obj`).
+   Runs in pure Python stdlib (`dependencies = []`, `python3 -P -B`, `<= 200` lines/module). Computes parametric nets, topology checks, `heuristic_045t` / `neutral_axis_arc` allowances, spot-color PDF/DXF exports, Dual-Mode CAD \| Studio HTML viewers, and `+Y` up `.obj`/`.mtl` exports (`--studio-obj`) across 15 flagship products (17 physical blanks) and 102 clean-room specimens.
 2. **Runtime 2 — Optional Studio Render Bridge (`scripts/studio_bridge/`, `skills/es-origami-studio/`)**:
-   Kept outside `skills/es-origami-cad/` so portable host bundles remain pure stdlib. Renders `--studio-obj` outputs in Blender 5.2+ Cycles (`scripts/studio_bridge/render_carton.py`) with MaterialX / Principled BSDF (`KHR_materials_clearcoat`, `KHR_materials_sheen`) and sanitizes assets via `scripts/studio_bridge/sanitize_delivery_assets.py`. Never applies FDM 3D-print checks (`signed_volume`, `min_wall_mm`, 45-degree overhangs) to thin sheet packaging.
+   Mirrored into portable bundles alongside `skills/es-origami-cad/` while keeping `src/origami_cad/` strictly pure stdlib. Renders `--studio-obj` outputs in Blender 5.2+ Cycles (`scripts/studio_bridge/render_carton.py`) with MaterialX / Principled BSDF (`KHR_materials_clearcoat`, `KHR_materials_sheen`) and sanitizes assets via `scripts/studio_bridge/sanitize_delivery_assets.py`. Never applies FDM 3D-print checks (`signed_volume`, `min_wall_mm`, 45-degree overhangs) to thin sheet packaging.
 
 ---
 
 ## Installation
 
-Choose your AI coding agent. Every portable host bundle installs `skills/es-origami-cad/SKILL.md` and `/doctor`.
+Choose your AI coding agent. Portable host bundles install `skills/es-origami-cad/SKILL.md` and `skills/es-origami-studio/SKILL.md` (while `/doctor` lives in checkout `commands/doctor.md` / `prompts/doctor.md`).
 
 ### Claude Code
 
 ```text
 /plugin marketplace add jangtrinh/design-os-origami
-/plugin install design-os-origami@design-os-origami
+/plugin install design-os-origami@design-os-origami-local
 ```
 
 ### OpenAI Codex, Gemini CLI, Antigravity & Other Harnesses
 
-- **Codex**: copy `skills/es-origami-cad/*` to `~/.codex/skills/es-origami-cad/` and `prompts/doctor.md` to `~/.codex/prompts/es-origami-cad-doctor.md`.
-- **Gemini CLI / Antigravity / Cursor**: copy `skills/es-origami-cad/*` to `~/.gemini/skills/es-origami-cad/` (or `~/.agents/skills/es-origami-cad/`). Optionally copy `skills/es-origami-studio/SKILL.md` for Runtime 2 studio rendering.
+- **Codex**: copy `skills/es-origami-cad/*` to `~/.codex/skills/es-origami-cad/`, `skills/es-origami-studio/SKILL.md` to `~/.codex/skills/es-origami-studio/SKILL.md`, and `prompts/doctor.md` to `~/.codex/prompts/es-origami-cad-doctor.md`.
+- **Gemini CLI / Antigravity / Cursor**: copy `skills/es-origami-cad/*` to `~/.gemini/skills/es-origami-cad/` (or `~/.agents/skills/es-origami-cad/`) and optionally `skills/es-origami-studio/SKILL.md` for Runtime 2 studio rendering. Role agents live in `.agents/agents/origami-cad-engineer.md` and `.agents/agents/origami-studio-director.md`.
 
 ---
 
@@ -149,9 +200,12 @@ Browse [`docs/cookbook.md`](docs/cookbook.md) for copy-paste recipes, or run the
 
 ### It's working if...
 
-- `python3 scripts/self_check.py` exits `0`.
-- `PYTHONPATH=src:tests python3 -I -B -m unittest discover -s tests -v` passes with zero regressions.
+- `python3 -B scripts/self_check.py` exits `0`.
+- `PYTHONPATH=.:src:tests python3 -P -B -m unittest discover -s tests` passes (`366` tests OK, `ezdxf` optional skip=1).
 - `python3 -B scripts/skill_contract.py --check && python3 -B scripts/sync_host_bundles.py --check` exit `0`.
+- `python3 -B scripts/studio_bridge/sanitize_delivery_assets.py --verify docs/` exits `0` (`230` files).
+- `python3 -B scripts/build_public_snapshot.py --output-dir /tmp/origami-snapshot-check` exits `0` (`522` files, `0` leaks, `0` broken local references).
+- `0/102` Möller tri-tri self-piercing and `54/54` glued-tube closure verified across all 102 specimens.
 
 ### Honest limits & when not to use
 

@@ -20,9 +20,11 @@ python3 scripts/host_config.py --host claude-code --workspace "$HOME/OrigamiRuns
 ```
 
 Merge the printed `origami-cad` entry into the consuming project's `.mcp.json`.
-Restart, inspect `/mcp`, and invoke `/design-os-origami:es-origami-cad` (or select
-the installed skill in the host UI). Supply the original checkout as repo-root.
-The portable bundle intentionally contains no personal absolute paths.
+Restart, inspect `/mcp`, and invoke `/design-os-origami:es-origami-cad` (or
+`/design-os-origami:es-origami-studio` for optional Runtime 2 Blender studio renders,
+including any of the 102 clean-room specimens via `origami_cad.cli specimen`).
+Supply the original checkout as repo-root. The portable bundle intentionally contains
+no personal absolute paths.
 
 ## Smoke
 

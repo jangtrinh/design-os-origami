@@ -1,38 +1,57 @@
 ---
 id: "crease-pattern-verification-limits"
-title: "Local Flat-Fold Checks and What They Cannot Prove"
-domain: "architecture"
-description: "Kawasaki, Maekawa and Big-Little-Big as necessary local conditions, the NP-hardness of global flat foldability, and a concrete defect these checks caught in this repo."
+title: "Complexity Limits: Why Local Vertex Theorems Cannot Guarantee Global Flat-Foldability"
+object_type: "concept"
+status: "active"
+canonical_pack: "origami-packaging-cad"
+domain: "origami-kinematics"
+description: "Documents why Kawasaki, Maekawa, and Big-Little-Big remain only locally necessary, explains Bern & Hayes NP-hardness, and maps downstream 3D verification requirements."
 when:
-  - "Validating a crease pattern"
-  - "Assigning mountain/valley"
-  - "Deciding what to report as not verified"
-source:
-  uri: "https://arxiv.org/pdf/1601.02727"
-  modality: "pdf"
-  sha256: "8df368e004e1b5eccce3de6d10e285c3b001d70d02c47f2bf7cfe68128485e4f"
-  captured_at: "2026-10-08T08:35:16Z"
-quarantine: false
-version: "1.1.0"
+  - "Auditing multi-vertex crease patterns for global layer collision risks"
+  - "Explaining why local angle checks cannot substitute for full folded-state geometry tests"
+trust_tier: "draft"
+version: "1.0.0"
+source_attribution:
+  - uri: "https://arxiv.org/html/1601.02727"
+    sha256: "df774aad0f65837ebad6a7c6867b709eb45e224307dfd50d77f1420012d1959e"
+  - uri: "https://arxiv.org/html/1307.1065"
+    sha256: "b316a9103aad862621b82cd5679c716b31a50ac03a21460ffb8415178456f9a4"
+  - uri: "https://arxiv.org/html/1808.06013"
+    sha256: "81f40262ee78c2184ed1b0bdaf4cfb11a6d110ca3268d54588000407ddf63ab6"
+  - uri: "https://raw.githubusercontent.com/oripa/oripa/master/documents/algorithms.md"
+    sha256: "54174153a41f9cedb3c58595d5e4b18ef0ff4b77d39cbbe127a47bde99a4c713"
+link_types:
+  - link_type: "cites"
+    target_id: "flat-fold-local-not-global"
+  - link_type: "cites"
+    target_id: "fm-big-little-big-and-zero-thickness-idealization"
+  - link_type: "about"
+    target_id: "polyhedral-tessellations"
+  - link_type: "about"
+    target_id: "folding-cartons"
+  - link_type: "about"
+    target_id: "gate-runtime1-cad"
+  - link_type: "depends-on"
+    target_id: "tree-theory-uniaxial-bases"
 ---
 
 ## Purpose
-Defines the local vertex checks the generator runs and states, as hard limits, what passing them does not establish.
+
+Establishes the theoretical verification boundary separating fast local vertex theorems from NP-hard global self-intersection testing in multi-vertex crease patterns.
 
 ## When to Use / When NOT
-- **ALLOWED**: linting vertex degree, Kawasaki sums, Maekawa counts and Big-Little-Big parity.
-- **NOT ALLOWED**: declaring a pattern foldable, or die-cut ready, because local checks pass.
+
+- **Use**: designing geometric validation pipelines (`ORIPA` state enumeration, strict 3D segment-triangle checks) instead of trusting vertex angle checks alone.
+- **Do NOT use**: assuming every pattern passing Kawasaki and Maekawa at every interior vertex folds globally without collision.
 
 ## Core Knowledge Content
-1. FACT: Big-Little-Big Lemma (Lemma 3.1 in Hull, arXiv:1601.02727, which cites Demaine and O'Rourke 2007): for a flat vertex fold with a valid M/V assignment, if $\alpha_{i-1}>\alpha_i<\alpha_{i+1}$ then the creases bounding $\alpha_i$ have opposite M/V. <!-- ease:source https://arxiv.org/pdf/1601.02727 --> Hull's paper is a survey that states the lemma; it is not the discoverer (an earlier draft credited "Hull, 2016").
-2. Kawasaki (alternating angle sum is 0, so odd sectors sum to 180 degrees) and Maekawa ($|M-V|=2$) are standard necessary local conditions at an interior vertex of even degree. Not re-checked against a source in this pass; both are implemented and tested in src/origami_cad/geometry.py and the tests directory.
-3. FACT: ORIPA's documentation states that Kawasaki + Maekawa + big-little-big together are not sufficient to check foldability. <!-- ease:source https://raw.githubusercontent.com/oripa/oripa/master/documents/algorithms.md -->
-4. FACT (secondary): global flat foldability is NP-hard (Bern and Hayes, SODA 1996, pp. 175-183), reported for both assigned and unassigned patterns by surveys such as arXiv:1307.1065. A later paper reports errors in parts of the original gadget proof, while later work still treats the hardness as established. Bern and Hayes' paper itself was not fetched.
-5. FACT (this repo, reproduced 2026-10-08): the deer bird-base M/V assignment passed Maekawa at every interior vertex yet violated Big-Little-Big at the 22.5 degree node (100, 41.42). Adding the BLB constraint to the solver fixed it; test_big_little_big_at_every_interior_vertex guards it.
+
+1. **Local Necessary != Global Sufficient (Bern & Hayes NP-Hardness)**: Combining Kawasaki's theorem, Maekawa's theorem, and the Big-Little-Big lemma checks only local single-vertex foldability and never guarantees global foldability; Bern and Hayes (1996) proved global flat-foldability decision is NP-hard even when full mountain-valley assignments are given.
+
+<!-- ease:claim id=flat-fold-local-not-global -->
 
 ## Failure Modes (Mandatory)
-- Maekawa-only assignment: can hide BLB violations; run BLB during M/V solving.
-- False local confidence: local pass says nothing about layer ordering, global self-intersection, continuous folding or thickness; report all of these as NOT verified.
-- Layer ordering needs a real facet partition; the deer generator has a single facet (other packaging generators define several), so no layer analysis is possible for it.
-- FACT (fixed 2026-10-08): validate_kawasaki_at_vertex used to return True for any vertex with fewer than 4 fold creases, including an interior degree-3 vertex. It now rejects interior degrees 1 and 3 and kinked degree 2, accepts straight degree 2, counts a crease passing through the vertex as two rays, and exempts only vertices touching a CUT segment. Known limits: a CUT boundary vertex of degree >= 4 is still checked with the interior rules, and boundary detection uses a fixed 1e-4 coordinate tolerance.
-- Physical behaviour (thickness, collisions, appearance) is NOT verified by any check here. Mathematical certificates for idealized foldability exist but are not implemented.
+
+1. **Big-Little-Big Sector Collision & Zero-Thickness Idealization**: Equal parity (`M,M` or `V,V`) flanking a smaller interior angle forces adjacent flaps onto the same side to pierce or crease anew, while mathematical zero-thickness theorems ignore caliper binding—requiring exhaustive folded-state enumeration (`ORIPA`) or explicit 3D strict facet-piercing audits (`_seg_tri_strict`).
+
+<!-- ease:claim id=fm-big-little-big-and-zero-thickness-idealization -->

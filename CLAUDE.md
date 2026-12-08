@@ -18,6 +18,7 @@ PYTHONPATH=.:src:tests python3 -B -m unittest test_knowledge_index test_skill_sh
 
 ## Key Operational Rules
 - **Runtime 1 Isolation**: `src/origami_cad/` must stay 100% Python stdlib (`dependencies = []`), `<= 200` lines per module, zero `bpy`/`numpy`/`pydantic` imports.
-- **Runtime 2 Studio Bridge**: Keep Blender 5.2+ Cycles / MaterialX / glTF 2.0 scripts under `scripts/studio_bridge/` and skill instructions in `skills/es-origami-studio/SKILL.md` (outside `skills/es-origami-cad/`). Never apply FDM 3D-print checks to sheet packaging.
+- **Runtime 2 Studio Bridge**: Keep Blender 5.2+ Cycles / MaterialX / glTF 2.0 scripts under `scripts/studio_bridge/` and skill instructions in `skills/es-origami-studio/SKILL.md` (outside `skills/es-origami-cad/`, mirrored alongside it in host bundles). Never apply FDM 3D-print checks to sheet packaging.
+- **Role Agents**: Follow `.agents/agents/origami-cad-engineer.md` (Runtime 1 CAD/102-specimen exports) and `.agents/agents/origami-studio-director.md` (Runtime 2 Blender/sanitizer).
 - **Local Docs Server**: Use port range `4100–4999` only (e.g., `python3 -m http.server 4120 --directory docs`).
 - **Clean-Room & Honest Handover**: Zero proprietary catalog/book artwork or prose leaks; always report `PHYSICAL_FOLD_FIT: NOT VERIFIED.` and `RECIPIENT_IMPORT: NOT VERIFIED.` unless physically tested.

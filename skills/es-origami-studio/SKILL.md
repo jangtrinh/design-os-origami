@@ -14,7 +14,7 @@ pure Python standard library (`dependencies = []`).
 
 ## 1. Runtime Boundary Rules
 
-- **Runtime 1 (`src/origami_cad/`)**: Pure Python >= 3.10 stdlib (`python3 -I`). Exports
+- **Runtime 1 (`src/origami_cad/`)**: Pure Python >= 3.10 stdlib (`dependencies = []`, `PYTHONPATH=src python3 -P -B`). Exports
   caliper-extruded `.obj`, `.mtl`, and tamper-evident `studio_manifest.json`
   (`mesh_vertex_sha256`, substrate preset, allowance mode, fold progress).
 - **Runtime 2 (`scripts/studio_bridge/`)**: Optional Blender 5.2+ Cycles /
@@ -26,7 +26,7 @@ pure Python standard library (`dependencies = []`).
 ## 2. Export Studio Mesh from Runtime 1
 
 ```sh
-PYTHONPATH=src python3 -I -m origami_cad.cli generate \
+PYTHONPATH=src python3 -P -B -m origami_cad.cli generate \
   --type euro-shopping-bag --width 220 --depth 100 --height 280 --thickness 0.45 \
   --substrate fbb-250gsm-coated --studio-obj --output-dir /tmp/studio-bag
 ```

@@ -25,7 +25,9 @@ escaped as JSON. The directory must not exist before generation. Do not commit
 or publish it: it contains local absolute paths. `--trust` acknowledges the
 reviewed plugin installation; preserve normal runtime permissions/hooks.
 Restart (or reload the Plugins tab), inspect `/mcps`, and invoke
-`/design-os-origami:es-origami-cad` where qualified names are shown.
+`/design-os-origami:es-origami-cad` (or `/design-os-origami:es-origami-studio` for
+Runtime 2 studio lookdev across the 17 blanks and 102 clean-room specimens) where
+qualified names are shown. Checkout discovery uses `.grok-plugin/marketplace.json`.
 
 ## Smoke
 

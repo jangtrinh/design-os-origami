@@ -23,7 +23,7 @@ Responsive mobile probes (`375x812`) check zero horizontal overflow; do not clai
 | L11 | `375x812` mobile viewport has zero horizontal overflow (`scrollWidth <= innerWidth`) | Browser assertion |
 | L12 | Studio Material shading variance across stock presets preserves immutable `#fold-model` | Browser + hash assertion |
 
-Right: open the saved sheet and inspect L1–L3 and L10–L12, alongside measured L4–L9 output.
+Right: open the saved sheet and inspect L1–L3 and L10–L12, alongside measured L4–L12 output.
 Wrong: call a zero exit “looks good”, or treat a visible rectangle as nonblank 3D.
 
 | Symptom | Action | When NOT to use a shortcut |

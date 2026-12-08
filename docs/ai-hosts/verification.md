@@ -10,7 +10,9 @@ validation or successful installation is not a completed host smoke.
 3. Supply a deliberate invalid dimension (for example width −1) in a separate
    request. Confirm named rejection and no successful-looking partial run.
 4. Open the actual artifact and saved look sheet; capture the host result and
-   evidence. Inspect human look items L1–L3; record machine L4–L9 separately.
+   evidence. Inspect human look items L1–L3; record machine L4–L12 separately.
+   If testing Runtime 2 (`es-origami-studio`) or the 102-specimen catalog, verify
+   `sanitize_delivery_assets.py --verify` exits `0`.
 5. Record host version/OS, source revision/hashes, bundle digest, commands, exits,
    actual discovery/execution/display results and every NOT RUN/NOT VERIFIED leg.
 

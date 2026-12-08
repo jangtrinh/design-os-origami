@@ -1,41 +1,92 @@
 ---
 id: "caliper-allowance-and-substrate-anisotropy"
 title: "Caliper Score Allowances, Neutral-Axis Arc, and Substrate Anisotropy"
+object_type: "guide"
+status: "active"
+canonical_pack: "origami-packaging-cad"
 domain: "packaging-engineering"
-description: "Compares the legacy 0.45*t carton allowance heuristic against neutral-axis arc geometry, board caliper limits, bending stiffness scaling, and corrugated flute anisotropy."
+description: "Compares the 0.45*t carton heuristic against neutral-axis arc geometry pi*(R+K*t)/2, multi-layer FBB lightweighting, and corrugated flute anisotropy."
 when:
-  - "Computing crease bend allowances"
-  - "Selecting SBS/FBB versus E-flute caliper rules"
-  - "Checking flute or grain orientation before scoring"
-quarantine: false
+  - "Computing crease bend allowances across SBS/FBB and corrugated blanks"
+  - "Choosing between --allowance-mode heuristic_045t and neutral_axis_arc"
+  - "Aligning grain direction and flute orientation before die-line generation"
+trust_tier: "draft"
 version: "1.0.0"
+source_attribution:
+  - uri: "https://raw.githubusercontent.com/shaise/FreeCAD_SheetMetal/master/SheetMetalUnfolder.py"
+    sha256: "dc801b45ddd30c616ab887e96738ed4bccd1bccdfd651dc0256268e784722d81"
+  - uri: "https://raw.githubusercontent.com/shaise/FreeCAD_SheetMetal/master/README.md"
+    sha256: "aca1ce1e14bbd1c8766f733f8617de7be4d697226341c418feb2840cbcc36f6b"
+  - uri: "https://www.metsagroup.com/metsaboard/explore-paperboard/paperboard-as-packaging-material/folding-boxboard/"
+    sha256: "057834061ae8627ca8fa87b6a0c49f92c7229fcca2933889ca0e79708de7bf62"
+  - uri: "https://www.fefco.org/about-fefco/what-is-corrugated"
+    sha256: "32b6f7099215902a674d7ebb91a23e920515cf58c9278e4c718705084564239a"
+  - uri: "https://www.fibrebox.org/what-is-corrugated/"
+    sha256: "70c3c880d3abbb30b866826057dbc172005ca54dbfbb4c86ee7769b1545bab15"
+  - uri: "https://en.wikipedia.org/wiki/Bending_(metalworking)"
+    sha256: "c9c65985aeaac50df1930440d754275ccbfeb1f76efcf1f0c4faec7ed4ed417e"
+  - uri: "https://en.wikipedia.org/wiki/Paperboard"
+    sha256: "72c8adaec9c2d03a50908944925223d4c42f3a58c3a7a59d761eaa3ce9c7c873"
+link_types:
+  - link_type: "cites"
+    target_id: "bend-allowance-neutral-axis"
+  - link_type: "cites"
+    target_id: "k-factor-bend-allowance-variance"
+  - link_type: "cites"
+    target_id: "contradict-045t-vs-arc"
+  - link_type: "cites"
+    target_id: "paperboard-caliper-and-lightweighting"
+  - link_type: "cites"
+    target_id: "corrugated-flute-anisotropy"
+  - link_type: "cites"
+    target_id: "fm-unvisual-kfactor-and-springback"
+  - link_type: "about"
+    target_id: "folding-cartons"
+  - link_type: "about"
+    target_id: "corrugated-mailers"
+  - link_type: "about"
+    target_id: "sbs-fbb-cartonboard"
+  - link_type: "about"
+    target_id: "micro-flute-corrugate"
+  - link_type: "about"
+    target_id: "gate-runtime1-cad"
+  - link_type: "depends-on"
+    target_id: "kinematic-continuity-and-honesty-gates"
 ---
 
 ## Purpose
-Documents how folding boxboard and corrugated fiberboard compensate for substrate thickness during creasing, and compares the backwards-compatible `0.45*t` carton heuristic against standard neutral-axis bend-allowance geometry.
+
+Documents how folding boxboard and corrugated fiberboard compensate for sheet caliper during creasing, reconciling the backwards-compatible `0.45*t` carton heuristic with physical neutral-axis arc geometry `theta * (R + K * t)`.
 
 ## When to Use / When NOT
-- **ALLOWED**: sizing panel widths, dust-flap reliefs, and mailer rollovers across SBS/FBB (`0.3–0.81 mm`) or micro-flute corrugated (`1.2–1.8 mm`, e.g., E-flute) blanks.
-- **NOT ALLOWED**: applying single-ply folding carton allowances to two-ply wrapped rigid greyboard cores (see `rigid-greyboard-and-wrap-architecture`).
+
+- **Use**: sizing panel allowances, dust-flap reliefs, and mailer rollovers on SBS/FBB (`0.3-0.81 mm`) and micro-flute corrugated (`1.2-1.8 mm`, e.g., E-flute) blanks via `src/origami_cad/geometry.py`.
+- **Do NOT use**: applying single-ply folding allowances to two-ply V-grooved rigid greyboard cores; see [rigid-greyboard-and-wrap-architecture](rigid-greyboard-and-wrap-architecture.md).
 
 ## Core Knowledge Content
-1. **Neutral-Axis Bend Allowance**: Physical bend allowance measures arc length along the unstretched neutral plane between bend tangent points rather than outer surface arc length:
-   $$L_{\text{arc}}(\theta, R, K, t) = \theta_{\text{rad}} \cdot (R + K \cdot t)$$
-   For a $90^\circ$ ($\pi/2$ rad) fold with internal bend radius $R$ and K-factor $K$, this evaluates to $\frac{\pi}{2}(R + K \cdot t)$.
-2. **Legacy `0.45*t` Heuristic vs. Neutral-Axis Arc (`57.1%` Variance)**:
-   - `src/origami_cad/geometry.py` (`calculate_score_allowance(angle_deg=90.0, k_factor=0.45, allowance_mode="heuristic_045t", bend_radius_mm=0.0)` and `compute_crease_allowance(...)`) and `src/origami_cad/cli.py` (`--allowance-mode` `heuristic_045t` | `neutral_axis_arc`, plus `--substrate`) now implement both modes explicitly.
-   - At $t = 0.5\text{ mm}$, $K = 0.45$, and $R = 0$: `heuristic_045t` returns `0.2250 mm`, whereas `neutral_axis_arc` ($\pi(R + K \cdot t)/2$) returns `0.3534 mm` — a `+57.1%` difference (`(0.3534 - 0.2250) / 0.2250`).
-   - `heuristic_045t` remains the backwards-compatible default for baseline folding-carton generators, while customer CAD specs keyed to bend-radius neutral-axis arc geometry opt into `--allowance-mode neutral_axis_arc` with explicit `57.1%` variance disclosure on handover rather than silently altering existing defaults.
-3. **Single-Ply Folding Carton Caliper Cap**: Rotary and flatbed folding-carton converting typically limits standard single-ply folding boxboard (SBS/FBB) thickness to roughly `0.81 mm` (`32 pt`). Thicker structures transition to micro-flute corrugated or rigid board cores.
-4. **Substrate Anisotropy and Flute Orientation**: Paperboard machine/cross direction (MD/CD) and corrugated flute orientation directly govern compression resistance, crush strength, and hinge cracking. Load-bearing vertical panels require coordinating board grade, box style, flute direction, and internal supports.
-5. **Super-Linear Stiffness Scaling**: Sheet bending stiffness scales super-linearly with caliper (approximately $t^{1.6}$ in standard board mechanics), so small caliper errors compound rapidly into under- or over-stiff carton walls and closure torque mismatches.
+
+1. **Neutral-Axis Arc Bend Allowance**: Physical bend allowance computes the unstretched neutral-plane arc between bend tangent points as $L_{\text{arc}} = \theta_{\text{rad}} (R + K \cdot t)$, incorporating internal radius $R$, K-factor $K$, and board thickness $t$.
+
+<!-- ease:claim id=bend-allowance-neutral-axis -->
+
+2. **Dual `--allowance-mode` CLI & `+57.1%` Variance**: `src/origami_cad/geometry.py` (`OrigamiCreasePattern.calculate_score_allowance`) and `src/origami_cad/cli.py` expose both `heuristic_045t` (backwards-compatible default) and `neutral_axis_arc` (`--allowance-mode` option across the 68-module stdlib package). At `t=0.5 mm`, `K=0.45`, and `R=0`, `heuristic_045t` computes `0.2250 mm` whereas `neutral_axis_arc` computes `0.3534 mm` (`+57.1%`).
+
+<!-- ease:claim id=k-factor-bend-allowance-variance -->
+
+3. **Reconciled Formula Divergence**: Both formulas serve distinct regimes—empirically tuned 1D folding-carton score reliefs (`heuristic_045t`) versus curved neutral-line arc geometry (`neutral_axis_arc`). Retaining `heuristic_045t` as default while allowing explicit `neutral_axis_arc` opt-in prevents silent fit drift across customer CAD specs.
+
+<!-- ease:claim id=contradict-045t-vs-arc -->
+
+4. **Multi-Ply Boxboard and ISO Paperboard Thresholds**: Three-layer folding boxboard (`FBB`) uses outer chemical-pulp plies and a bleached chemi-thermomechanical pulp (`BCTMP`) core to preserve stiffness at reduced grammage, while ISO classifies paperboard above `250 g/m^2`.
+
+<!-- ease:claim id=paperboard-caliper-and-lightweighting -->
+
+5. **Corrugated Liner-Medium Anisotropy**: Corrugated board laminates liners onto fluted medium (`A`, `B`, `C`, and `~90 flutes/ft` micro `E`-flute profiles) with starch adhesive, making structural compression and hinge stiffness strongly directional along the flute axis.
+
+<!-- ease:claim id=corrugated-flute-anisotropy -->
 
 ## Failure Modes (Mandatory)
-1. **Uncompensated Zero-Thickness Net**: Setting `thickness_mm = 0` on E-flute or heavy carton mailers causes panel binding, bowed walls, and popped tuck flaps.
-2. **Cross-Flute Hinge Cracking**: Scoring perpendicular to paperboard grain or flute direction without appropriately widened creasing channels fractures coated outer liners.
-3. **Silent Heuristic Mismatch**: Mixing `0.45*t` blanks with neutral-axis arc customer CAD tolerances without explicit `57.1%` variance disclosure breaks fit tolerances at assembly.
 
-## References
-- Standard sheet-metal/paperboard neutral-axis bend allowance mechanics ($L = \theta (R + K t)$).
-- Folding carton and corrugated fiberboard converting practice (FEFCO / ECMA board caliper ranges and flute anisotropy).
-- `src/origami_cad/geometry.py` (`OrigamiCreasePattern.calculate_score_allowance`).
+1. **Invisible K-Factor & Springback Drift**: Flat 2D dieline checks cannot visually inspect K-factor or springback errors; mismatches remain silent until scoring/folding fractures liners or misses final fold angles on press.
+
+<!-- ease:claim id=fm-unvisual-kfactor-and-springback -->

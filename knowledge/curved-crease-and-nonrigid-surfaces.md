@@ -1,32 +1,63 @@
 ---
 id: "curved-crease-and-nonrigid-surfaces"
-title: "Curved Creases and Non-Rigid Surface Approximations"
+title: "Curved-Crease Developability, Torsal Rulings, and Non-Rigid Equilibrium Surfaces"
+object_type: "concept"
+status: "active"
+canonical_pack: "origami-packaging-cad"
 domain: "origami-kinematics"
-description: "Defines mathematical and physical limits when approximating curved-crease pillow boxes and pouches using piecewise-planar rigid-hinge meshes."
+description: "Distinguishes developable curved-crease ruled isometries from planar rigid-tree kinematics used in standard origami_cad carton exporters."
 when:
-  - "Building curved pillow box or pouch dielines"
-  - "Auditing rigid-hinge 3D preview accuracy on curved profiles"
-quarantine: false
+  - "Evaluating curved-crease sleeves, arches, or pillow-box arcs"
+  - "Separating piecewise-smooth curved isometries from rigid planar-facet CAD trees"
+trust_tier: "draft"
 version: "1.0.0"
+source_attribution:
+  - uri: "https://arxiv.org/html/2310.08520"
+    sha256: "6eb44059315cf5f10a7830dc1d0cdb0d6a15f467cb9185fa1312da3860eb9615"
+  - uri: "https://erikdemaine.org/curved/"
+    sha256: "117aee64b55a1070c99491e2acad6963e0d399f852d363ac158bfa94dd6ec0f1"
+  - uri: "https://origami.c.u-tokyo.ac.jp/~tachi/software/"
+    sha256: "56641c5c96da2f18e481a9ccc1ce53965e04b6bcb1a1264413e57413563c2638"
+  - uri: "https://raw.githubusercontent.com/shaise/FreeCAD_SheetMetal/master/SheetMetalUnfolder.py"
+    sha256: "dc801b45ddd30c616ab887e96738ed4bccd1bccdfd651dc0256268e784722d81"
+link_types:
+  - link_type: "cites"
+    target_id: "curved-crease-developable-ruling"
+  - link_type: "cites"
+    target_id: "curved-crease-isometry-and-metamaterials"
+  - link_type: "cites"
+    target_id: "fm-curved-planarity-breakage"
+  - link_type: "about"
+    target_id: "polyhedral-tessellations"
+  - link_type: "about"
+    target_id: "folding-cartons"
+  - link_type: "about"
+    target_id: "gate-runtime1-cad"
+  - link_type: "depends-on"
+    target_id: "kinematic-continuity-and-honesty-gates"
 ---
 
 ## Purpose
-Clarifies the mathematical boundary between rigid-foldable piecewise-planar facet meshes and curved-crease packaging forms such as pillow boxes and curved-gusset pouches.
+
+Explains the differential geometry of curved-crease origami—torsal straight rulings on developable smooth surfaces and isometric one-parameter deformation families—and clarifies why curved panels differ fundamentally from piecewise-flat rigid kinematics.
 
 ## When to Use / When NOT
-- **ALLOWED**: choosing between piecewise-planar rigid-hinge previewing and elastic shell disclaimers for curved packaging profiles.
-- **NOT ALLOWED**: using linear planar-hinge interpolation as proof of curved-panel stress, elastic springback, or snap-closure engagement.
+
+- **Use**: evaluating pillow-box arcs, curved-fold score sleeves, or continuous elastic equilibrium surfaces.
+- **Do NOT use**: feeding continuously curved facets into a purely rigid-facet kinematic solver that forbids panel bending or non-planar facet twist.
 
 ## Core Knowledge Content
-1. **Coupled Bending-Crease Equilibrium (Demaine et al.)**: Curved-crease folding couples crease geometry directly with continuous elastic sheet bending along developable ruled surfaces. The resulting 3D geometry is governed by minimum-energy bending equilibria whose mechanics differ fundamentally from rigid planar hinge rotations.
-2. **Piecewise-Planar Rigid-Origami Simulators (Tachi)**: Rigid-origami kinematics solvers operate strictly on piecewise-planar facet meshes (imported from DXF or OPX) where polygons rotate along straight crease segments without face bending, stretching, or Gaussian curvature change.
-3. **Chordal Approximation Scope**: Approximating a curved pillow arc as a chain of straight chords allows a piecewise-planar 3D preview to rotate along discrete hinges, but it represents a purely geometric discretization rather than the physical elastic shell equilibrium of paperboard.
+
+1. **Developable Torsal Ruling & Equilibrium**: Smooth developable paper panels bend without stretching along straight generators where the tangent plane stays constant along each torsal ruling segment; when folded along curved creases, the sheet settles into an energy-minimizing equilibrium geometry.
+
+<!-- ease:claim id=curved-crease-developable-ruling -->
+
+2. **Isometric Morphing Families & Engineering Scope**: Curved-crease Miura-ori tessellations admit explicit one-parameter isometric families applicable to foldcore sandwich panels and morphing mechanisms, though general equilibrium forms for arbitrary curved creases remain an active open research area.
+
+<!-- ease:claim id=curved-crease-isometry-and-metamaterials -->
 
 ## Failure Modes (Mandatory)
-1. **Chordal Approximation Illusion**: Discretizing curved pillow arcs as straight chords produces clean flat-hinge 3D previews while hiding real board springback, buckling, and crease-popping forces along curved gussets.
-2. **Over-Constrained Rigid Solvers**: Applying zero-bend rigid-mesh constraints directly to developable curved pouches forces artificial facet locking and false infeasibility errors.
 
-## References
-- Demaine, E. D., Demaine, M. L., Huffman, D. A., Koschitz, D., & Tachi, T. — curved-crease folding and developable surface equilibria.
-- Tachi, T. — *Rigid Origami Simulator* / simulation of rigid-foldable piecewise-planar crease patterns.
-- Cross-reference: `kinematic-continuity-and-honesty-gates`.
+1. **Planarity & Thickness Assumptions Break on Curved/Non-Solid Meshes**: Rigid origami tools enforce strict planar untwisted facets (`planarity of facets`), and volumetric sheet-metal unfolders reject zero-thickness non-solid shells—either freezing curved creases flat or aborting with thickness-volume errors unless ruled/segmented explicitly.
+
+<!-- ease:claim id=fm-curved-planarity-breakage -->

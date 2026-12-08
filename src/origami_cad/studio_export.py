@@ -138,8 +138,8 @@ def export_studio_obj(cp, out_obj_path, fold_t: float = 1.0, substrate: str = No
     """Export caliper-extruded closed facet shells (.obj + .mtl + studio_manifest.json) in glTF +Y up."""
     if isinstance(fold_t, bool) or not math.isfinite(fold_t) or not 0.0 <= fold_t <= 1.0:
         raise ValueError(f"fold_t must be finite within [0.0, 1.0], got {fold_t!r}")
-    if isinstance(cp.thickness_mm, bool) or not math.isfinite(cp.thickness_mm) or cp.thickness_mm < 0:
-        raise ValueError(f"thickness_mm must be finite and non-negative, got {cp.thickness_mm!r}")
+    if isinstance(cp.thickness_mm, bool) or not isinstance(cp.thickness_mm, (int, float)) or not math.isfinite(cp.thickness_mm) or float(cp.thickness_mm) <= 0.0:
+        raise ValueError("thickness_mm must be > 0 for studio OBJ extrusion")
     resolved_sub = cp.substrate if substrate is None else substrate
     resolved_mode = cp.allowance_mode if allowance_mode is None else allowance_mode
     if resolved_sub not in SUBSTRATE_MATERIALS:

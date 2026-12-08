@@ -105,7 +105,7 @@ def validate_closure(payloads):
                 target = posixpath.normpath("docs/" + path.lstrip("/"))
             elif name.endswith("/marketplace.json") and path:
                 target = posixpath.normpath(path)
-            elif name.endswith("/.claude-plugin/plugin.json") and path:
+            elif (name.endswith("/.claude-plugin/plugin.json") or name == ".codex-plugin/plugin.json") and path:
                 target = posixpath.normpath(str(PurePosixPath(name).parent.parent / path))
             elif path:
                 target = posixpath.normpath(str(PurePosixPath(name).parent / path))
@@ -113,8 +113,10 @@ def validate_closure(payloads):
                 target = name
             if target.endswith("/") or target == "docs" or target + "/index.html" in files:
                 target = target.rstrip("/") + "/index.html"
-            if target not in files and any(candidate.startswith(target.rstrip("/") + "/")
-                                            for candidate in files):
+            if target not in files and (
+                (target == "." and bool(files))
+                or any(candidate.startswith(target.rstrip("/") + "/") for candidate in files)
+            ):
                 checked += 1
                 continue
             if target not in files:

@@ -1,38 +1,63 @@
 ---
 id: "lang-white-tailed-deer-reference"
-title: "Lang White-tailed Deer (Opus 550): What the Published Reference Shows"
-domain: "architecture"
-description: "Facts and visual observations about Robert Lang's published White-tailed Deer crease pattern, kept separate from any design assumptions of ours."
+title: "White-Tailed Deer (Opus 550) as Uniaxial Research Reference vs Packaging CAD"
+object_type: "concept"
+status: "active"
+canonical_pack: "origami-packaging-cad"
+domain: "origami-kinematics"
+description: "Documents Lang's White-Tailed Deer Opus 550 origin, TreeMaker CFSQP optimization, manual MV assignment, and the deer-base 36-crease benchmark in origami_cad."
 when:
-  - "Comparing a deer design with a published reference"
-  - "Sanity-checking circle counts and symmetry"
-source:
-  uri: "https://langorigami.com/wp-content/uploads/2015/08/white_tailed_deer_cp.pdf"
-  modality: "pdf"
-  sha256: "150c9a8bdb369af0c8368b31f965f2903d8eb534c77dd98f40ae5516b3a713af"
-  captured_at: "2026-10-08T09:12:52Z"
-quarantine: false
+  - "Testing figurative uniaxial crease-pattern export via --type deer-base"
+  - "Contrasting pure square-sheet mathematical origami with die-cut caliper cartons"
+trust_tier: "draft"
 version: "1.0.0"
+source_attribution:
+  - uri: "https://langorigami.com/artwork/white-tailed-deer-opus-550/"
+    sha256: "defff5600ac765da80515e4aa0d7dd719f7efc9e7b1ac6e83ffd1b86222ad20d"
+  - uri: "https://langorigami.com/article/treemaker/"
+    sha256: "e5b517481b52011efe757c705b4e2664e5c8adb559c1e31092481e9e7539ea0c"
+  - uri: "https://arxiv.org/html/1808.06013"
+    sha256: "81f40262ee78c2184ed1b0bdaf4cfb11a6d110ca3268d54588000407ddf63ab6"
+  - uri: "https://arxiv.org/html/1307.1065"
+    sha256: "b316a9103aad862621b82cd5679c716b31a50ac03a21460ffb8415178456f9a4"
+link_types:
+  - link_type: "cites"
+    target_id: "lang-opus550-treemaker-reference"
+  - link_type: "cites"
+    target_id: "deer-base-zero-thickness-vs-packaging-cad"
+  - link_type: "cites"
+    target_id: "fm-unassigned-cp-and-complex-assembly"
+  - link_type: "about"
+    target_id: "polyhedral-tessellations"
+  - link_type: "about"
+    target_id: "gate-runtime1-cad"
+  - link_type: "depends-on"
+    target_id: "tree-theory-uniaxial-bases"
+  - link_type: "depends-on"
+    target_id: "crease-pattern-verification-limits"
 ---
 
 ## Purpose
-Records what Lang's published deer crease pattern verifiably shows, so our own deer plan can be compared against a real reference without borrowing unsupported conclusions.
+
+Documents how Robert J. Lang's White-Tailed Deer, Opus 550 (2008) motivated uniaxial tree theory and serves in `origami_cad` as the canonical pure-origami `deer-base` reference contrasted against multi-blank packaging CAD.
 
 ## When to Use / When NOT
-- **ALLOWED**: comparing scale, symmetry and approximate circle count of a deer design with this reference.
-- **NOT ALLOWED**: claiming which circle is which body part; neither fetched source labels them.
-- **NOT ALLOWED**: reproducing or embedding the pattern; it is Robert J. Lang's copyrighted artwork. Attribution and links here are reference practice, not a license, and this file does not place the artwork under the repository license.
+
+- **Use**: exercising uniaxial multi-flap geometry (`generate_deer_bird_base`) and demonstrating zero-thickness reference benchmarks alongside industrial dielines.
+- **Do NOT use**: applying decorative washi figurative crease-pattern conventions directly to coated cartonboard packaging tooling.
 
 ## Core Knowledge Content
-Evidence labels: FACT = in a fetched source; INFERENCE = our reading of the rendered image; NOT VERIFIED = not established.
 
-1. FACT: Lang's artwork page (https://langorigami.com/artwork/white-tailed-deer-opus-550/, fetched; sha256 f31e2afe3c96c972adbc94b7166ab3a8ce7007e313a748b6b9d9ed9ed7b08503) describes the model as one of his first TreeMaker designs, a subject that was one of the primary motivations for developing the underlying theory, folded from one uncut square of itajime washi paper. <!-- ease:source https://langorigami.com/artwork/white-tailed-deer-opus-550/ -->
-2. FACT: the crease-pattern file (the PDF named in this file's frontmatter) is a single-page drawing of a square with a shaded circle packing; in the rendered image no labels are visible. Hidden text was not ruled out. <!-- ease:source https://langorigami.com/wp-content/uploads/2015/08/white_tailed_deer_cp.pdf -->
-3. INFERENCE (visual, from a 110 dpi render): the layout is visually mirror-symmetric left to right (exact symmetry not verified). Shaded circular regions include two large interior circles at mid height, one medium interior circle near the top centre, three along the bottom edge (two quarter-disk corners and one half-disk), and many smaller clipped portions along the sides and top; the approximate visual count depends on how clipped portions are counted. An exact count is NOT VERIFIED; the image suggests more than eight regions.
-4. NOT VERIFIED: any correspondence between these circles and legs, body, head, antlers or tail; any claim about how many tips a realistic deer needs; and whether our own tree maps onto this layout.
+1. **Opus 550 Origin & Manual Crease Assignment**: Created from a single uncut square of itajime washi paper, White-Tailed Deer (Opus 550) directly motivated TreeMaker's underlying theory and numerical optimization, leaving final mountain/valley assignment to rule-guided designer exploration.
+
+<!-- ease:claim id=lang-opus550-treemaker-reference -->
+
+2. **Graph Connectivity vs `deer-base` Fixture (`36` Creases)**: Mathematical flat-folding graphs require 2-vertex and 4-edge boundary connectivity; inside `origami_cad`, `generate_deer_bird_base` provides a deterministic `36`-crease square-sheet uniaxial fixture cleanly separated from die-cut packaging blanks.
+
+<!-- ease:claim id=deer-base-zero-thickness-vs-packaging-cad -->
 
 ## Failure Modes (Mandatory)
-- Reading circle regions as anatomical tips: clipped boundary portions are not additional independent flaps by themselves.
-- Copying the pattern: it is copyrighted artwork; use only as a scale and symmetry reference.
-- Over-reading a visual count: the figure is approximate and was not machine-extracted.
-- Treating this file as validation of our seeds: it validates nothing about our ratios or topology.
+
+1. **Unsequenced Numerical Solutions & Unpressed New Creases**: Numerical `CFSQP` optimization yields dense crease graphs without sequential folding order, causing unpressed buckling or unintended extra creases outside ideal zero-thickness assumptions.
+
+<!-- ease:claim id=fm-unassigned-cp-and-complex-assembly -->

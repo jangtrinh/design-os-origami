@@ -779,7 +779,7 @@
         } else {
           svgScene.innerHTML = `
             <text x="960" y="990" text-anchor="middle" fill="${PALETTE.black}"
-              font-family="${FONT_STACK}" font-weight="800" font-size="84" letter-spacing="-0.04em">${num}/12 · ${label}</text>
+              font-family="${FONT_STACK}" font-weight="800" font-size="84" letter-spacing="-0.04em">#${num} · ${label}</text>
           `;
         }
         return;
@@ -836,7 +836,7 @@
                 <g transform="scale(1, ${(u25 * (1 - headerLift)).toFixed(4)})">
                   <rect x="-320" y="-26" width="640" height="52" fill="#0A0A0A" stroke="#D4D4D4" stroke-width="2.5" />
                   <text x="0" y="11" text-anchor="middle" fill="#EAEAEA"
-                    font-family="${FONT_STACK}" font-weight="800" font-size="28" letter-spacing="0.20em">12 BLANKS · 12 WITH 3D</text>
+                    font-family="${FONT_STACK}" font-weight="800" font-size="28" letter-spacing="0.20em">17 BLANKS · 102 SPECIMENS</text>
                 </g>
               ` : ''}
             </g>
@@ -860,7 +860,7 @@
               <text x="-530" y="128" text-anchor="start" fill="#0A0A0A"
                 font-family="${FONT_STACK}" font-weight="800" font-size="38" letter-spacing="-0.01em" word-spacing="0.12em">$ git clone https://github.com/jangtrinh/design-os-origami</text>
               <text x="-530" y="198" text-anchor="start" fill="#262626"
-                font-family="${FONT_STACK}" font-weight="800" font-size="38" letter-spacing="-0.01em" word-spacing="0.16em">$ pip install -e . &amp;&amp; origami-cad generate --type gable-box</text>
+                font-family="${FONT_STACK}" font-weight="800" font-size="38" letter-spacing="-0.01em" word-spacing="0.16em">$ PYTHONPATH=src python3 -P -B -m origami_cad.cli generate --type gable-box</text>
             </g>
           ` : ''}
 

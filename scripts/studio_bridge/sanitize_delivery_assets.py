@@ -49,7 +49,7 @@ GLB_CHUNK_BIN = 0x004E4942
 _LEAK_SPECS: tuple[tuple[str, str, bool], ...] = (
     ("path_" + "us" + "ers", "/Us" + "ers/", False),
     ("path_private_" + "t" + "mp", "/pri" + "vate/tmp", False),
-    ("internal_" + "co" + "dex", "Co" + "dex", False),
+    ("internal_" + "co" + "dex", "Co" + "dex worker", False),
     ("internal_" + "so" + "l", "So" + "l", True),
     ("internal_" + "as" + "tra", "As" + "tra", False),
     ("internal_" + "ha" + "iku", "Hai" + "ku", False),

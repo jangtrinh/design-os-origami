@@ -20,10 +20,12 @@ Merge the printed `[mcp_servers.origami-cad]` stanza into the chosen Codex confi
 scope, preserving unrelated entries. Alternatively register the same resolved
 interpreter/argv with `codex mcp add origami-cad -- ...`; copy real values from the
 renderer, not explanatory placeholders. Do not register both forms.
-Restart Codex, inspect `/mcp`, select `$es-origami-cad` and give the original
+Restart Codex, inspect `/mcp`, select `$es-origami-cad` (or `$es-origami-studio` for
+optional Runtime 2 Blender rendering and asset sanitization, including the 102
+clean-room specimens via `origami_cad.cli specimen`), and give the original
 checkout as repo-root. The root `plugin.json` uses the portable Agent Plugins
-schema and fixed `skills/` layout. Marketplace source paths are relative to the
-marketplace root, not `.agents/plugins/`.
+schema and fixed `skills/` layout (`es-origami-cad` and `es-origami-studio`).
+Marketplace source paths are relative to the marketplace root, not `.agents/plugins/`.
 
 ## Smoke
 

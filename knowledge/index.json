@@ -2,51 +2,147 @@
   {
     "id": "tree-theory-uniaxial-bases",
     "path": "tree-theory-uniaxial-bases.md",
-    "sha256": "9d76401ef4cd3ae00ec6f4b053e55be15fe0f412ddb16d0b474aedf36659690b"
+    "title": "Uniaxial Tree Theory, Circle-River Packing, and Vertex Degree Conditions",
+    "object_type": "concept",
+    "status": "active",
+    "canonical_pack": "origami-packaging-cad",
+    "claim_ids": [
+      "tree-maker-circle-river-packing",
+      "kawasaki-maekawa-vertex-laws",
+      "fm-uniaxial-folding-sequence-omission"
+    ],
+    "sha256": "e19ec61313697bb002961126ba9734926a7fa16a68257cd4e9316f58e01c702b"
   },
   {
     "id": "crease-pattern-verification-limits",
     "path": "crease-pattern-verification-limits.md",
-    "sha256": "983a3387819de4a7be688768393d5c3580fd804b7de3f9c134a28817332d3fa6"
+    "title": "Complexity Limits: Why Local Vertex Theorems Cannot Guarantee Global Flat-Foldability",
+    "object_type": "concept",
+    "status": "active",
+    "canonical_pack": "origami-packaging-cad",
+    "claim_ids": [
+      "flat-fold-local-not-global",
+      "fm-big-little-big-and-zero-thickness-idealization"
+    ],
+    "sha256": "2a0e0e32be81cb5f22ed1e293a62fda1279b0f19e72be731bb01eaf410000f4e"
   },
   {
     "id": "lang-white-tailed-deer-reference",
     "path": "lang-white-tailed-deer-reference.md",
-    "sha256": "8da409cf3ed8ad91f7018fafad68595282f6caf13f1744ad088a59701ac3f05a"
+    "title": "White-Tailed Deer (Opus 550) as Uniaxial Research Reference vs Packaging CAD",
+    "object_type": "concept",
+    "status": "active",
+    "canonical_pack": "origami-packaging-cad",
+    "claim_ids": [
+      "lang-opus550-treemaker-reference",
+      "deer-base-zero-thickness-vs-packaging-cad",
+      "fm-unassigned-cp-and-complex-assembly"
+    ],
+    "sha256": "373ef798825d5e52f6a46194426366c1e4ff8d0e0ea981c6ede1f908031a026e"
   },
   {
     "id": "caliper-allowance-and-substrate-anisotropy",
     "path": "caliper-allowance-and-substrate-anisotropy.md",
-    "sha256": "946f70b2ceadd07002926b6e004c2f68a5490013240c696469aa6c0d0da1165f"
+    "title": "Caliper Score Allowances, Neutral-Axis Arc, and Substrate Anisotropy",
+    "object_type": "guide",
+    "status": "active",
+    "canonical_pack": "origami-packaging-cad",
+    "claim_ids": [
+      "bend-allowance-neutral-axis",
+      "k-factor-bend-allowance-variance",
+      "contradict-045t-vs-arc",
+      "paperboard-caliper-and-lightweighting",
+      "corrugated-flute-anisotropy",
+      "fm-unvisual-kfactor-and-springback"
+    ],
+    "sha256": "9cd15145d8335240d86558ab2c2eeb4c206eddf1929a1d0c5ccf5072bc4de15c"
   },
   {
     "id": "carton-closure-and-lock-families",
     "path": "carton-closure-and-lock-families.md",
-    "sha256": "49fced591398c825160545b10c34c83e5a397f810f994c939c9089d1165c8562"
+    "title": "Packaging Structural Families: FEFCO Codes, Tuck Closures, and 102-Specimen Taxonomy",
+    "object_type": "comparison",
+    "status": "active",
+    "canonical_pack": "origami-packaging-cad",
+    "claim_ids": [
+      "fefco-international-code-standard",
+      "carton-machinery-and-closure-modes",
+      "catalog-102-specimens-inventory",
+      "fm-closure-compression-and-flute-mismatch"
+    ],
+    "sha256": "1c5052ae83459396d8d7fe697f694ae6cfa812e2f71a8accf6fcc2af6d4eeead"
   },
   {
     "id": "curved-crease-and-nonrigid-surfaces",
     "path": "curved-crease-and-nonrigid-surfaces.md",
-    "sha256": "cb4663820f38265cba204532b3d26962a0eae0b301fef5631ecdcb1bc05b72ad"
+    "title": "Curved-Crease Developability, Torsal Rulings, and Non-Rigid Equilibrium Surfaces",
+    "object_type": "concept",
+    "status": "active",
+    "canonical_pack": "origami-packaging-cad",
+    "claim_ids": [
+      "curved-crease-developable-ruling",
+      "curved-crease-isometry-and-metamaterials",
+      "fm-curved-planarity-breakage"
+    ],
+    "sha256": "48eeaa3519efcd347faa0a3096e0bac22cd7cc8de736d2776d630438adda0e36"
   },
   {
     "id": "kinematic-continuity-and-honesty-gates",
     "path": "kinematic-continuity-and-honesty-gates.md",
-    "sha256": "9aed07a6ee4dd960f325030724ed57f8f2afb1f8d09e2115382d233024c78c82"
+    "title": "Rigid Kinematic Continuity, 3D Non-Piercing Gates, and Partial-Seam Honesty",
+    "object_type": "guide",
+    "status": "active",
+    "canonical_pack": "origami-packaging-cad",
+    "claim_ids": [
+      "rigid-foldability-continuous-motion",
+      "specimen-zero-piercing-and-gap-gate",
+      "honest-locked-seams-and-dual-mode-viewer",
+      "fm-freeform-unfolded-and-piercing-risks"
+    ],
+    "sha256": "33c3c43cc8355df1227c45898dfe64c87e7bc1567b7e879c1f85cb52e20e084d"
   },
   {
     "id": "prepress-spot-and-dxf-exchange",
     "path": "prepress-spot-and-dxf-exchange.md",
-    "sha256": "4041efb9ace6a39baf7e85fef31c6974363e54caa84c786bf538a67dbcc48546"
+    "title": "Prepress Named Spot Separations, ISO PDF/X Exchange, and DXF R2000 $INSUNITS",
+    "object_type": "guide",
+    "status": "active",
+    "canonical_pack": "origami-packaging-cad",
+    "claim_ids": [
+      "spot-separation-prepress",
+      "pdfx-blind-exchange-boxes",
+      "dxf-insunits-millimeter-contract",
+      "fm-spot-name-collision-and-version-loss"
+    ],
+    "sha256": "d47f1dc924194d9494c1d11cd57de6be42cc92eeb85631c2c5505c3d8f225561"
   },
   {
     "id": "rigid-greyboard-and-wrap-architecture",
     "path": "rigid-greyboard-and-wrap-architecture.md",
-    "sha256": "8f2fe0b7c02687e9bd48bffc8e20dadceed0a039605770af5f8ecf3865e03822"
+    "title": "Two-Ply Rigid Greyboard Core, Overwrap Turn-In, and Single-Blank Disclosure",
+    "object_type": "concept",
+    "status": "active",
+    "canonical_pack": "origami-packaging-cad",
+    "claim_ids": [
+      "rigid-greyboard-two-ply",
+      "single-blank-core-honesty-boundary",
+      "fm-single-ply-score-on-rigid-core"
+    ],
+    "sha256": "0e5e848e9a1536927253f650b6f267266caf43416cb663fa6f79acb0d2e34582"
   },
   {
     "id": "runtime1-cad-to-runtime2-studio-bridge",
     "path": "runtime1-cad-to-runtime2-studio-bridge.md",
-    "sha256": "f056dab80cf9ee68e7430e34908ed8283f3e1ad259bca4505c300fe66caf304d"
+    "title": "ADR: Pure-Stdlib Runtime 1 CAD Core and Isolated Runtime 2 Studio Bridge",
+    "object_type": "decision-record",
+    "status": "active",
+    "canonical_pack": "origami-packaging-cad",
+    "claim_ids": [
+      "runtime1-stdlib-isolation",
+      "studio-obj-gltf-coordinate-scale-contract",
+      "openpbr-principled-substrate-mapping",
+      "fm-runtime-bleed-and-thinwall-mismatch"
+    ],
+    "sha256": "e05e365f1a3854bcad7ddd04a1f293138886f60e13dd820e0f288eeba1e50ebd"
   }
 ]

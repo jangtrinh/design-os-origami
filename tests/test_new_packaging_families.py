@@ -50,7 +50,7 @@ class NewPackagingFamiliesGates(unittest.TestCase):
             with self.subTest(module=rel):
                 self.assertLessEqual(len(lines), 200, f"{rel} has {len(lines)} lines (>200)")
                 self.assertNotIn("/Us" + "ers/", text)
-                self.assertNotIn("tetris", text.casefold())
+                self.assertNotIn(("tet" + "ris"), text.casefold())
                 self.assertNotIn("pydantic", text.casefold())
 
     def test_topology_preview_and_exports_across_all_five_blanks(self):

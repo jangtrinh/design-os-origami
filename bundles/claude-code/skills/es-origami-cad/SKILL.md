@@ -14,9 +14,7 @@ and guidance, not the engine. Python ≥3.10; Runtime 1 uses stdlib only (`depen
 
 ## 1. Concept
 
-Read [concepts.md](concepts.md) and choose one request from the 15 carton products
-(17 physical blanks) or 2 research patterns. [contract.md](contract.md) owns choices,
-parameters, defaults and outputs; read [rules.md](rules.md) before editing inputs.
+Read [concepts.md](concepts.md) and choose from the 15 flagship carton products (17 physical blanks), 102 clean-room specimens (`specimen` CLI + `docs/demo/gallery.html`), or 2 research patterns. [contract.md](contract.md) owns choices, parameters, defaults and outputs; read [rules.md](rules.md) before editing inputs.
 
 | Need | Choose | Limit |
 | --- | --- | --- |
@@ -46,8 +44,10 @@ python3 skills/es-origami-cad/build.py --repo-root . \
 ```
 
 [build.py](build.py) delegates to the product, records hashes, and refuses existing outputs.
-For `--allowance-mode` (`heuristic_045t` / `neutral_axis_arc`), `--substrate`, or `--studio-obj`
-(optional Runtime 2 Blender bridge), invoke `python3 -I -m origami_cad.cli generate`.
+For `--allowance-mode` (`heuristic_045t` / `neutral_axis_arc`), `--substrate`, or `--studio-obj`,
+invoke `PYTHONPATH=src python3 -P -B -m origami_cad.cli generate` (or `specimen --slug <slug>`
+for the 102-specimen catalog). Route Runtime 2 Blender Cycles / MaterialX / glTF 2.0
+renders to [es-origami-studio](../es-origami-studio/SKILL.md).
 
 ## 3. Check
 

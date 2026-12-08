@@ -10,7 +10,7 @@ Keep it (API): build/validate resolve `--repo-root`; source and contract hashes 
 Rejected when: `contract` finds stale, changed or mismatched contract bytes.
 
 ## 2. Use a bounded declarative input
-Statement: supply applicable finite positive dimensions/caliper, known keys and profiles across the 15 registered products (17 blanks) or 2 research patterns.
+Statement: supply applicable finite positive dimensions/caliper, known keys and profiles across the 15 registered products (17 blanks), 102 catalog specimens, or 2 research patterns.
 Keep it (API): build reads the normalized JSON schema; maximum 200 lines and 64 KiB.
 Rejected when: `input` finds an invalid/ignored parameter, schema or incompatible output request.
 

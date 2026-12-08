@@ -15,6 +15,7 @@ REQUIRED_JSON = (
     ".agents/plugins/marketplace.json",
     ".factory-plugin/plugin.json",
     ".factory-plugin/marketplace.json",
+    ".grok-plugin/marketplace.json",
 )
 
 REQUIRED_FILES = (
@@ -29,6 +30,17 @@ REQUIRED_FILES = (
     "docs/cookbook.md",
     "commands/doctor.md",
     "prompts/doctor.md",
+    "skills/es-origami-cad/SKILL.md",
+    "skills/es-origami-studio/SKILL.md",
+    "scripts/studio_bridge/render_carton.py",
+    "scripts/studio_bridge/sanitize_delivery_assets.py",
+    ".agents/agents/origami-cad-engineer.md",
+    ".agents/agents/origami-studio-director.md",
+)
+
+PYTHON_SCRIPTS = (
+    "scripts/studio_bridge/render_carton.py",
+    "scripts/studio_bridge/sanitize_delivery_assets.py",
 )
 
 
@@ -51,16 +63,25 @@ def main() -> int:
         if not p.is_file() or p.stat().st_size == 0:
             issues.append(f"missing or empty required file: {rel}")
 
-    skills = list((ROOT / "skills").glob("*/SKILL.md")) if (ROOT / "skills").is_dir() else []
-    if not skills:
-        issues.append("missing skills/<slug>/SKILL.md")
+    for rel in PYTHON_SCRIPTS:
+        p = ROOT / rel
+        if p.is_file():
+            try:
+                compile(p.read_text(encoding="utf-8"), rel, "exec")
+            except SyntaxError as exc:
+                issues.append(f"syntax error in {rel}: {exc}")
+
+    for slug in ("es-origami-cad", "es-origami-studio"):
+        skill = ROOT / "skills" / slug / "SKILL.md"
+        if not skill.is_file() or skill.stat().st_size == 0:
+            issues.append(f"missing skills/{slug}/SKILL.md")
 
     if issues:
         for item in issues:
             print(f"FAIL: {item}", file=sys.stderr)
         return 1
 
-    print("ok: design-os-origami self-check passed (es-origami-cad)")
+    print("ok: design-os-origami self-check passed (es-origami-cad, es-origami-studio)")
     return 0
 
 

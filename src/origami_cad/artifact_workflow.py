@@ -1,5 +1,4 @@
 """Strict declarative request -> complete, source-bound, atomically published run."""
-import argparse
 import json
 import math
 import os
@@ -7,55 +6,18 @@ from pathlib import Path
 import shutil
 import tempfile
 
+from origami_cad.artifact_checks import strict_json
 from origami_cad.cli import create_parser, generate_blanks
 from origami_cad.cli_contract import SKILL, contract_current, digest, model_parameters, source_hash
 from origami_cad.dieline_export import export_svg, export_dxf
-from origami_cad.viewer_html import generate_viewer_html
-from origami_cad.printer_profile_export import export_printer_pdf, export_printer_dxf, resolve_spots
+from origami_cad.geometry import ALLOWANCE_MODES
 from origami_cad.preview_model import build_preview_model
+from origami_cad.printer_profile_export import export_printer_pdf, export_printer_dxf, resolve_spots
+from origami_cad.specimen_catalog import SPECIMEN_MAP, build_specimen
+from origami_cad.studio_export import SUBSTRATE_MATERIALS, export_studio_obj
+from origami_cad.viewer_html import generate_viewer_html
 
 MAX_INPUT = 65536
-
-
-def strict_json(data):
-    # Bound nesting before the platform JSON parser: Python releases have
-    # different recursion limits, independently of the transport byte limit.
-    text = data.decode('utf-8') if isinstance(data, bytes) else data
-    depth, quoted, escaped = 0, False, False
-    for char in text:
-        if quoted:
-            if escaped:
-                escaped = False
-            elif char == '\\':
-                escaped = True
-            elif char == '"':
-                quoted = False
-        elif char == '"':
-            quoted = True
-        elif char in '[{':
-            depth += 1
-            if depth > 64:
-                raise ValueError('JSON nesting exceeds64 levels')
-        elif char in ']}':
-            depth -= 1
-    def pairs(values):
-        out = {}
-        for key, value in values:
-            if key in out:
-                raise ValueError('Duplicate JSON key')
-            out[key] = value
-        return out
-    def invalid(value):
-        raise ValueError('Non-finite JSON number')
-    def finite_float(value):
-        number = float(value)
-        if not math.isfinite(number):
-            raise ValueError('Non-finite JSON number')
-        return number
-    try:
-        return json.loads(text, object_pairs_hook=pairs, parse_constant=invalid, parse_float=finite_float)
-    except RecursionError as error:
-        raise ValueError('JSON parser nesting limit exceeded') from error
 
 
 def read_spec(path):
@@ -77,10 +39,16 @@ def number(value, label, zero=False):
 
 
 def normalize_spec(spec):
-    keys(spec, ['schema_version', 'type', 'parameters', 'profiles', 'printer', 'preview_requirement'], 'request keys')
+    allowed_keys = [
+        'schema_version', 'type', 'parameters', 'profiles', 'printer',
+        'preview_requirement', 'allowance_mode', 'substrate', 'studio_obj',
+    ]
+    keys(spec, allowed_keys, 'request keys')
     if spec.get('schema_version') != 1 or isinstance(spec.get('schema_version'), bool):
         raise ValueError('schema_version must be 1')
     models = model_parameters()
+    for specimen_slug in SPECIMEN_MAP:
+        models.setdefault(specimen_slug, {})
     slug = spec.get('type')
     if not isinstance(slug, str) or slug not in models:
         raise ValueError('Unsupported model type')
@@ -95,6 +63,17 @@ def normalize_spec(spec):
     preview = spec.get('preview_requirement', 'allow-unavailable')
     if preview not in ['available', 'allow-unavailable'] or (preview == 'available' and 'presentation' not in profiles):
         raise ValueError('Invalid preview_requirement/profile combination')
+    allowance_mode = spec.get('allowance_mode', 'heuristic_045t')
+    if not isinstance(allowance_mode, str) or allowance_mode not in ALLOWANCE_MODES:
+        raise ValueError('Unsupported allowance_mode')
+    substrate = spec.get('substrate', None)
+    if substrate is not None and (not isinstance(substrate, str) or substrate not in SUBSTRATE_MATERIALS):
+        raise ValueError('Unsupported substrate')
+    studio_obj = spec.get('studio_obj', False)
+    if not isinstance(studio_obj, bool):
+        raise ValueError('studio_obj must be a boolean')
+    if slug in ['miura-ori', 'deer-base'] and studio_obj:
+        raise ValueError('Studio 3D OBJ export requires an available 3D fold model')
     printer = spec.get('printer', {})
     keys(printer, ['bleed_mm', 'spots'], 'printer keys')
     if printer and 'printer' not in profiles:
@@ -107,16 +86,34 @@ def normalize_spec(spec):
     out = dict(schema_version=1, type=slug, parameters=parameters,
                profiles=[p for p in ['presentation', 'printer'] if p in profiles],
                preview_requirement=preview, printer=resolved)
+    if allowance_mode != 'heuristic_045t':
+        out['allowance_mode'] = allowance_mode
+    if substrate is not None:
+        out['substrate'] = substrate
+    if studio_obj:
+        out['studio_obj'] = True
     if len(json.dumps(out, allow_nan=False).encode()) > MAX_INPUT:
         raise ValueError('Input exceeds 64 KiB')
     return out
 
 
 def blanks_for_spec(spec):
-    args = create_parser().parse_args(['generate', '--type', spec['type']])
-    for key, value in spec['parameters'].items():
-        setattr(args, key, value)
-    return generate_blanks(args)
+    allowance_mode = spec.get('allowance_mode', 'heuristic_045t')
+    substrate = spec.get('substrate', None)
+    if spec['type'] in model_parameters():
+        args = create_parser().parse_args(['generate', '--type', spec['type']])
+        for key, value in spec['parameters'].items():
+            setattr(args, key, value)
+        args.allowance_mode = allowance_mode
+        args.substrate = substrate
+        return generate_blanks(args)
+    if spec['type'] in SPECIMEN_MAP:
+        cp = build_specimen(spec['type'])
+        cp.allowance_mode = allowance_mode
+        if substrate is not None:
+            cp.substrate = substrate
+        return (cp,)
+    raise ValueError('Unsupported model type')
 
 
 def expected_names(spec, blanks):
@@ -126,6 +123,8 @@ def expected_names(spec, blanks):
             out += [cp.name + '.svg', cp.name + '.dxf', cp.name + '_viewer.html']
         if 'printer' in spec['profiles']:
             out += [cp.name + '_printer.pdf', cp.name + '_printer.dxf']
+        if spec.get('studio_obj'):
+            out += [cp.name + '_studio.obj', cp.name + '_studio.mtl', cp.name + '_studio_manifest.json']
     return out
 
 
@@ -162,6 +161,11 @@ def build(repo, spec, output, cancel=None):
                 config = spec['printer']
                 export_printer_pdf(cp, stage / (cp.name + '_printer.pdf'), config['bleed_mm'], config['spots'])
                 export_printer_dxf(cp, stage / (cp.name + '_printer.dxf'), config['bleed_mm'], config['spots'])
+            if spec.get('studio_obj'):
+                export_studio_obj(cp, stage / (cp.name + '_studio.obj'), fold_t=1.0,
+                                  substrate=spec.get('substrate'),
+                                  allowance_mode=spec.get('allowance_mode', 'heuristic_045t'),
+                                  manifest_path=stage / (cp.name + '_studio_manifest.json'))
         receipt = dict(schema_version=1, spec=spec, source_hash=source_hash(repo),
                        contract_hash=digest((repo / SKILL / 'contract.md').read_bytes()),
                        files={name: digest((stage / name).read_bytes()) for name in expected_names(spec, blanks)},
@@ -173,7 +177,6 @@ def build(repo, spec, output, cancel=None):
         if not contract_current(repo):
             raise ValueError('contract: runtime source changed during build; restart and regenerate contract')
         # Exclusive no-clobber claim; the complete receipt is published last.
-        # Readers reject a run without that commit marker during file publication.
         output.mkdir()
         try:
             for name in expected_names(spec, blanks):

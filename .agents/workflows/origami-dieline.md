@@ -11,9 +11,9 @@
        --spec skills/es-origami-cad/examples/tuck-box-printer.json \
        --output-dir /tmp/origami-run-01
      ```
-   - Or direct CLI when specifying `--allowance-mode`, `--substrate`, or `--studio-obj`:
+   - Or direct CLI when specifying `--allowance-mode`, `--substrate`, `--studio-obj`, or exporting one of the 102 clean-room specimens (`specimen --slug <slug>`):
      ```bash
-     PYTHONPATH=src python3 -I -m origami_cad.cli generate \
+     PYTHONPATH=src python3 -P -B -m origami_cad.cli generate \
        --type fefco-0427 --width 200 --depth 150 --height 60 --thickness 1.5 \
        --allowance-mode neutral_axis_arc --substrate kraft-unbleached \
        --studio-obj --output-dir /tmp/origami-run-02

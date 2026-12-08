@@ -20,9 +20,11 @@ python3 scripts/host_config.py --host gemini --workspace "$HOME/OrigamiRuns" \
 ```
 
 Merge only the printed server into your chosen `.gemini/settings.json` scope.
-Restart; confirm extension context, canonical skill and MCP tools are discovered.
-Invoke `es-origami-cad` and supply the original checkout as repo-root. `GEMINI.md`
-links the bundled canonical instructions; it has no second engineering workflow.
+Restart; confirm extension context, canonical skills (`es-origami-cad` and
+`es-origami-studio`), and MCP tools are discovered. Invoke `es-origami-cad`
+(or `es-origami-studio` for Runtime 2 studio rendering across 17 flagship blanks
+and 102 clean-room specimens) and supply the original checkout as repo-root.
+`GEMINI.md` links both bundled canonical skills; it has no second engineering workflow.
 
 If an older standalone global skill exists, back it up first. Generate a new
 mirror at a separate path, compare it, then activate it using your host's skill

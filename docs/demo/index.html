@@ -5,8 +5,9 @@
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1120px;margin:auto;padding:24px 20px}
 body.embed main{max-width:none;padding:18px 20px}
-body.embed .back,body.embed h1,body.embed .intro-copy{display:none}
+body.embed .top-links,body.embed .back,body.embed h1,body.embed .intro-copy{display:none}
 h1{font-size:24px;line-height:1.3;margin:12px 0 8px}p{max-width:60ch;color:var(--secondary);font-size:14px}
+.top-links{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 .back{display:inline-flex;min-height:44px;align-items:center;color:var(--ink)}.chips{display:flex;flex-wrap:wrap;margin:16px -4px 0}
 body.embed .chips{margin-top:0}
 .chips a{display:flex;min-height:44px;align-items:center;margin:4px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;color:var(--ink);text-decoration:none;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -20,7 +21,7 @@ iframe{display:block;width:100%;height:620px;border:0}iframe[hidden]{display:non
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 </head>
-<body><main><a class="back" href="../index.html">Back to DESIGN:OS Origami</a>
+<body><main><div class="top-links"><a class="back" href="../index.html">Back to DESIGN:OS Origami</a><a class="back" href="gallery.html">102-Specimen Gallery</a></div>
 <h1>Choose a blank.</h1><p class="intro-copy">17 blanks · 17 with 3D. Each drawing and preview uses its actual source geometry.</p>
 <nav class="chips" aria-label="Choose a blank"><a href="tuck-box.html" data-model="tuck-box">Tuck box</a><a href="hex-petal.html" data-model="hex-petal">Hexagonal petal box</a><a href="diamond-box.html" data-model="diamond-box">Diamond faceted box</a><a href="zero-glue-tray.html" data-model="zero-glue-tray">Zero-glue tray</a><a href="gable-box.html" data-model="gable-box">Gable handle box</a><a href="pillow-box.html" data-model="pillow-box">Pillow box</a><a href="crash-lock-box.html" data-model="crash-lock-box">Crash-lock box</a><a href="fefco-0201.html" data-model="fefco-0201">FEFCO 0201 RSC</a><a href="fefco-0427.html" data-model="fefco-0427">FEFCO 0427 mailer</a><a href="sleeve-tray-sleeve.html" data-model="sleeve-tray-sleeve">Sleeve + tray · sleeve</a><a href="sleeve-tray-tray.html" data-model="sleeve-tray-tray">Sleeve + tray · tray</a><a href="food-box.html" data-model="food-box">Hinged food box</a><a href="euro-shopping-bag.html" data-model="euro-shopping-bag">Euro shopping bag</a><a href="rigid-2piece-box-base.html" data-model="rigid-2piece-box-base">Rigid 2-piece box · base</a><a href="rigid-2piece-box-lid.html" data-model="rigid-2piece-box-lid">Rigid 2-piece box · lid</a><a href="origami-envelope.html" data-model="origami-envelope">Origami card envelope</a><a href="tuck-123-bottom.html" data-model="tuck-123-bottom">1-2-3 snap-lock carton</a></nav>
 <p id="selection-status" role="status" aria-live="polite">Select a blank to inspect.</p>
