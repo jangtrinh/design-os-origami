@@ -429,6 +429,24 @@ pre code {
   justify-content: end;
 }
 
+.ph-launch {
+  grid-column: 1 / -1;
+}
+
+.ph-launch a {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+}
+
+.ph-launch img {
+  display: block;
+  width: 250px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 250 / 54;
+}
+
 .badges img {
   display: block;
   height: 28px;
@@ -1545,6 +1563,10 @@ footer {
 
   .badges {
     order: 3;
+  }
+
+  .ph-launch {
+    order: 4;
   }
 
   .section {
