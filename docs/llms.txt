@@ -15,6 +15,8 @@ This index uses the planned canonical URL; publication and remote availability a
 ## Guides & Workflows
 
 - [Overview](https://jangtrinh.github.io/design-os-origami/): Static marketing site and quickstart.
+- [Vercel Web App & 17-Blank Workbench](https://design-os-origami-web.vercel.app/): Standalone React 19 + TypeScript 7 + local Three.js 0.187 PBR web studio across 17 flagship blanks and 102 specimens (119 models), with browser-local 5-spot PDF, R2000 DXF, and Studio OBJ+MTL export, zero external CDNs, and zero telemetry (physical fold/fit and recipient RIP import remain unverified).
+- [Interactive CAD Studio (Tuck Box)](https://design-os-origami-web.vercel.app/blank/tuck-box): Direct 2D/3D CAD Studio entry point for `tuck-box` and all 119 models.
 - [Source guide](https://github.com/jangtrinh/design-os-origami#readme): Repository README and checkout commands.
 - [Printer profile](https://jangtrinh.github.io/design-os-origami/printer-profile.md): Named spots, scale, bleed and recipient limits.
 - [Fold preview](https://jangtrinh.github.io/design-os-origami/fold-preview.md): Source extraction, continuity and motion limits.

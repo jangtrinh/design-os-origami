@@ -15,10 +15,14 @@ Generate 15 parametric packaging products (17 physical blanks), 102 clean-room s
   <img src="https://img.shields.io/badge/Claude_Code_%C2%B7_Codex_%C2%B7_Gemini_%C2%B7_Antigravity-skill-202020?style=flat-square&labelColor=202020&color=444444" alt="Compatible agents">
   <a href="commands/doctor.md"><img src="https://img.shields.io/badge/diagnostics-%2Fdoctor-202020?style=flat-square&labelColor=202020&color=444444" alt="Doctor command"></a>
   <a href="https://jangtrinh.github.io/design-os-origami/"><img src="https://img.shields.io/badge/live_docs-GitHub_Pages-202020?style=flat-square&labelColor=202020&color=444444" alt="Live GitHub Pages"></a>
+  <a href="https://design-os-origami-web.vercel.app/blank/tuck-box"><img src="https://img.shields.io/badge/live_studio-Vercel_App-202020?style=flat-square&labelColor=202020&color=444444" alt="Live Vercel Studio"></a>
   <a href="https://buymeacoffee.com/jangtrinh"><img src="https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee"></a>
 </p>
 
 <p align="center">
+  <strong>Vercel Web Studio (TS7 + Three.js 0.187):</strong>
+  <a href="https://design-os-origami-web.vercel.app/blank/tuck-box">Interactive CAD Studio (Tuck Box)</a> ·
+  <a href="https://design-os-origami-web.vercel.app/">Live Web App &amp; 17-Blank Workbench</a><br>
   <strong>Live Interactive Pages (GitHub Pages):</strong>
   <a href="https://jangtrinh.github.io/design-os-origami/">Landing Page &amp; 17-Blank Explorer</a> ·
   <a href="https://jangtrinh.github.io/design-os-origami/demo/index.html">Dual-Mode 2D/3D Switcher</a> ·
@@ -163,6 +167,10 @@ Every specimen in the clean-room catalog is parametrically generated from exact 
 2. **Runtime 2 — Optional Studio Render Bridge (`scripts/studio_bridge/`, `skills/es-origami-studio/`)**:
    Mirrored into portable bundles alongside `skills/es-origami-cad/` while keeping `src/origami_cad/` strictly pure stdlib. Renders `--studio-obj` outputs in Blender 5.2+ Cycles (`scripts/studio_bridge/render_carton.py`) with MaterialX / Principled BSDF (`KHR_materials_clearcoat`, `KHR_materials_sheen`) and sanitizes assets via `scripts/studio_bridge/sanitize_delivery_assets.py`. Never applies FDM 3D-print checks (`signed_volume`, `min_wall_mm`, 45-degree overhangs) to thin sheet packaging.
 
+### Interactive Web Studio (Vercel — TypeScript 7 + Three.js 0.187)
+
+Launch the standalone browser CAD & 3D folding workbench at [design-os-origami-web.vercel.app](https://design-os-origami-web.vercel.app/) or jump directly into the [Interactive CAD Studio (Tuck Box)](https://design-os-origami-web.vercel.app/blank/tuck-box). Built with React 19, TypeScript 7, and a local Three.js 0.187 PBR studio across all 119 models (15 flagship products / 17 blanks + 102 clean-room specimens), it supports browser-local 5-Spot PDF, R2000 DXF, and Studio OBJ+MTL export with zero external CDNs and zero telemetry (`PHYSICAL_FOLD_FIT: NOT VERIFIED.` and `RECIPIENT_IMPORT: NOT VERIFIED.` still apply).
+
 ---
 
 ## Installation
@@ -237,7 +245,7 @@ Browse [`docs/cookbook.md`](docs/cookbook.md) for copy-paste recipes, or run the
 | **GitHub Pages Engine** | [jangtrinh.github.io/design-os-github-page](https://jangtrinh.github.io/design-os-github-page/) | [`jangtrinh/design-os-github-page`](https://github.com/jangtrinh/design-os-github-page) | `pages` |
 | **Apple Design OS** | [jangtrinh.github.io/design-os-apple](https://jangtrinh.github.io/design-os-apple/) | [`jangtrinh/design-os-apple`](https://github.com/jangtrinh/design-os-apple) | `swiftui` |
 | **Agent Teacher** | [jangtrinh.github.io/design-os-pedagogy](https://jangtrinh.github.io/design-os-pedagogy/) | [`jangtrinh/design-os-pedagogy`](https://github.com/jangtrinh/design-os-pedagogy) | `pedagogy` |
-| **Origami CAD** | [jangtrinh.github.io/design-os-origami](https://jangtrinh.github.io/design-os-origami/) | [`jangtrinh/design-os-origami`](https://github.com/jangtrinh/design-os-origami) | `packaging` |
+| **Origami CAD** | [jangtrinh.github.io/design-os-origami](https://jangtrinh.github.io/design-os-origami/) · [design-os-origami-web.vercel.app](https://design-os-origami-web.vercel.app/) | [`jangtrinh/design-os-origami`](https://github.com/jangtrinh/design-os-origami) | `packaging` |
 | **Voice UX Architecture** | [jangtrinh.github.io/design-os-voice-ux](https://jangtrinh.github.io/design-os-voice-ux/) | [`jangtrinh/design-os-voice-ux`](https://github.com/jangtrinh/design-os-voice-ux) | `voice-ai` |
 | **Code2Flow** | [jangtrinh.github.io/design-os-code2flow](https://jangtrinh.github.io/design-os-code2flow/) | [`jangtrinh/design-os-code2flow`](https://github.com/jangtrinh/design-os-code2flow) | `ast / audit` |
 | **Generative UI** | [jangtrinh.github.io/design-os-generative-ui](https://jangtrinh.github.io/design-os-generative-ui/) | [`jangtrinh/design-os-generative-ui`](https://github.com/jangtrinh/design-os-generative-ui) | `runtime` |
