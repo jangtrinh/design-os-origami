@@ -429,22 +429,49 @@ pre code {
   justify-content: end;
 }
 
-.ph-launch {
+.launch-support {
   grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-4);
 }
 
-.ph-launch a {
-  display: inline-block;
+.launch-label {
+  margin: 0;
+  font-family: var(--stack-mono);
+  font-size: var(--t-13);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-text-3);
+}
+
+.launch-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.launch-row a {
+  display: inline-flex;
   max-width: 100%;
   line-height: 0;
+  border-radius: 10px;
 }
 
-.ph-launch img {
+.launch-row a:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+.launch-row img {
   display: block;
-  width: 250px;
+  width: auto;
   max-width: 100%;
-  height: auto;
-  aspect-ratio: 250 / 54;
+  height: 54px;
 }
 
 .badges img {
@@ -1561,11 +1588,11 @@ footer {
     font-size: var(--t-13);
   }
 
-  .badges {
+  .launch-support {
     order: 3;
   }
 
-  .ph-launch {
+  .badges {
     order: 4;
   }
 
