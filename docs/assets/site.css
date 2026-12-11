@@ -329,6 +329,17 @@ pre code {
   display: block;
 }
 
+#proposition span.h1-name {
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 0.35em;
+  font-size: clamp(18px, 0.28em, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
 /* Concentric Card Primitive (16px outer -> 1px border + 3px pad -> 12px inner) */
 .ds-card {
   display: flex;
@@ -1646,4 +1657,104 @@ footer {
   .ds-code {
     padding: var(--s-3) var(--s-4);
   }
+}
+
+/* Vietnamese guide (docs/vi/) */
+.guide-hero {
+  padding-block: var(--s-8) var(--s-4);
+}
+
+.guide-title {
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin-bottom: var(--s-4);
+  max-width: 28ch;
+}
+
+.guide-lede {
+  font-size: var(--t-18);
+  line-height: 1.55;
+  color: var(--c-text-2);
+  max-width: 68ch;
+}
+
+.guide-hero .facts {
+  margin-top: var(--s-6);
+}
+
+.guide-figure {
+  margin: var(--s-6) 0 0;
+}
+
+.guide-figure img {
+  width: 100%;
+  height: min(320px, 40dvh);
+  object-fit: cover;
+  object-position: 55% 60%;
+  border-radius: var(--r-4);
+  background: var(--c-paper);
+}
+
+.guide-figure figcaption {
+  margin-top: var(--s-2);
+  font-size: var(--t-13);
+  color: var(--c-text-3);
+}
+
+.toc {
+  margin-top: var(--s-8);
+  padding: var(--s-4) var(--s-6);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-5);
+  background: var(--c-surface);
+}
+
+.toc h2 {
+  font-size: var(--t-16);
+  margin-bottom: var(--s-3);
+}
+
+.toc ol {
+  margin: 0;
+  padding-left: var(--s-6);
+  display: grid;
+  gap: var(--s-2);
+}
+
+.toc a {
+  color: var(--c-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide h2 {
+  margin-bottom: var(--s-3);
+}
+
+.guide h3 {
+  margin-top: var(--s-6);
+  margin-bottom: var(--s-2);
+}
+
+.guide p + p,
+.guide ul + p,
+.guide p + ul,
+.guide ol + p,
+.guide table + p,
+.guide p + .table-scroll {
+  margin-top: var(--s-3);
+}
+
+.guide ul,
+.guide ol.steps {
+  margin: var(--s-3) 0 0;
+  padding-left: var(--s-6);
+  display: grid;
+  gap: var(--s-2);
+  max-width: 72ch;
+}
+
+.guide li {
+  color: var(--c-text-2);
 }
