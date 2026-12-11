@@ -15,6 +15,7 @@ This index uses the planned canonical URL; publication and remote availability a
 ## Guides & Workflows
 
 - [Overview](https://jangtrinh.github.io/design-os-origami/): Static marketing site and quickstart.
+- [Tiếng Việt](https://jangtrinh.github.io/design-os-origami/vi/): DESIGN:OS Origami là gì, cách cài, FAQ và giới hạn chưa kiểm chứng.
 - [Source guide](https://github.com/jangtrinh/design-os-origami#readme): Repository README and checkout commands.
 - [Printer profile](https://jangtrinh.github.io/design-os-origami/printer-profile.md): Named spots, scale, bleed and recipient limits.
 - [Fold preview](https://jangtrinh.github.io/design-os-origami/fold-preview.md): Source extraction, continuity and motion limits.
