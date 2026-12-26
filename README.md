@@ -216,7 +216,7 @@ Browse [`docs/cookbook.md`](docs/cookbook.md) for copy-paste recipes, or run the
 ### It's working if...
 
 - `python3 -B scripts/self_check.py` exits `0`.
-- `PYTHONPATH=.:src:tests python3 -P -B -m unittest discover -s tests` passes (`366` tests OK, `ezdxf` optional skip=1).
+- `PYTHONPATH=.:src:tests python3 -P -B -m unittest discover -s tests` passes (`382` tests OK; 1 skips without `ezdxf`, 5 more without the optional look browser cache).
 - `python3 -B scripts/skill_contract.py --check && python3 -B scripts/sync_host_bundles.py --check` exit `0`.
 - `python3 -B scripts/studio_bridge/sanitize_delivery_assets.py --verify docs/` exits `0` (`235` files).
 - `python3 -B scripts/build_public_snapshot.py --output-dir /tmp/origami-snapshot-check` exits `0` (`527` files, `0` leaks, `0` broken local references).
@@ -226,6 +226,8 @@ Browse [`docs/cookbook.md`](docs/cookbook.md) for copy-paste recipes, or run the
 
 - `PHYSICAL_FOLD_FIT: NOT VERIFIED.` and `RECIPIENT_IMPORT: NOT VERIFIED.` — sampled 3D continuity (`0.5 mm` seam tolerance) and studio renders never substitute for physical board sample cutting or recipient RIP/CAD import verification.
 - `--allowance-mode` defaults to `heuristic_045t` (`0.45 * t` at 90 deg) for backwards compatibility; `neutral_axis_arc` (`rad * (R + K * t)`, `+57.1%` at `t = 0.5 mm, R = 0`) is opt-in and must be disclosed on handover.
+- `hex-petal`, `diamond-box`, `zero-glue-tray`, `rigid-2piece-box` and 37 of the 102 specimens have no bend-allowance term. `--allowance-mode` does not change their lines, and the CLI says so on stderr.
+- The CLI exits `2` and writes nothing when a size is impossible or the net cannot be cut. That check covers line topology, not whether a board of that caliper folds well.
 - Curved thermoformed plastic blisters or solid injection-molded parts belong in `design-os-3d-blender`, not thin-sheet folding CAD.
 
 ---
