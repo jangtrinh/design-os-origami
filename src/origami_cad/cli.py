@@ -131,6 +131,8 @@ def main():
         report = _publish(blanks, args, Path(args.output_dir))
     except ValueError as error:
         parser.error(str(error))
+    except ArithmeticError:
+        parser.error("these sizes are too large or too small to draw")
     except OSError as error:
         parser.error(f"cannot write to {args.output_dir}: {error.strerror or error}")
     if args.command == "generate":

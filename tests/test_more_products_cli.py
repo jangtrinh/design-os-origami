@@ -90,6 +90,9 @@ class TestCLIRefusesWhatCannotBeCut(unittest.TestCase):
                     self.assert_refused('generate', '--type', model, f'--{flag}={value}', '--profile', profile,
                                         says=f'{flag} must be .*{value.lstrip("-")}')
 
+        for model, size in (('tuck-box', '1e160'), ('rigid-2piece-box', '1e308')):
+            self.assert_refused('generate', '--type', model, '--width', size, says='too large or too small to draw')
+
     def test_board_thicker_than_the_box_is_refused_as_a_unit_mistake(self):
         self.assert_refused('generate', '--type', 'tuck-box', '--thickness', '500', says='thickness .*500.*depth .*50')
 
