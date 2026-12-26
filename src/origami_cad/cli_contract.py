@@ -41,6 +41,13 @@ def model_parameters():
     return out
 
 
+def unused_size_flags(args):
+    """Size flags the caller changed that this model never reads, and the ones it does read."""
+    used, defaults = model_parameters()[args.type], create_parser().parse_args(['generate'])
+    names = ('width', 'depth', 'height', 'radius', 'thickness')
+    return [n for n in names if n not in used and getattr(args, n) != getattr(defaults, n)], sorted(used)
+
+
 def contract_data(repo):
     parser = create_parser()
     generate = next(a for a in parser._actions if a.dest == 'command').choices['generate']

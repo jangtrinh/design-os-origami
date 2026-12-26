@@ -94,6 +94,13 @@ def _drawn_blanks(args):
     )
 
 
+def _warn_unused_sizes(args):
+    from origami_cad.cli_contract import unused_size_flags  # imports this parser
+    unused, used = unused_size_flags(args)
+    for name in unused:
+        print(f"warning: --{name} has no effect on {args.type}; it uses {', '.join(used) or 'no size flags'}", file=sys.stderr)
+
+
 def _note_unmoved_net(args, blanks):
     """A net without a bend-allowance term is the same in every mode; say so instead of implying a change."""
     if args.allowance_mode == ALLOWANCE_MODES[0]:
@@ -124,6 +131,8 @@ def main():
         parser.error(str(error))
     except OSError as error:
         parser.error(f"cannot write to {args.output_dir}: {error.strerror or error}")
+    if args.command == "generate":
+        _warn_unused_sizes(args)
     _note_unmoved_net(args, blanks)
     print("\n".join(report))
 

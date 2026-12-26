@@ -149,6 +149,15 @@ class TestCLINamesAndWarnings(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertRegex(err, r'warning: replaced .*TuckBox_80x50x120\.svg')
 
+    def test_size_flag_the_model_does_not_use_is_reported(self):
+        for model, flag, used in (('hex-petal', 'width', 'height, radius, thickness'), ('diamond-box', 'depth', 'height, thickness, width'),
+                                  ('tuck-box', 'radius', 'depth, height, thickness, width'), ('miura-ori', 'width', 'no size flags')):
+            with self.subTest(model=model, flag=flag), tempfile.TemporaryDirectory() as out:
+                code, _, err = run_cli('generate', '--type', model, f'--{flag}', '99', '--output-dir', out)
+                self.assertEqual(code, 0)
+                self.assertRegex(err, f'warning: --{flag} has no effect on {model}.*{used}')
+                self.assertEqual(run_cli('generate', '--type', model, '--output-dir', out)[2], '')
+
 
 if __name__ == '__main__':
     unittest.main()
