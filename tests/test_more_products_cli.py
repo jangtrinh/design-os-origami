@@ -62,6 +62,46 @@ class TestMoreProductsCLI(unittest.TestCase):
         self.assertEqual(len(product_blanks('rigid-2piece-box')), 2)
 
 
+class TestSizesThatLookLikeAUnitMistake(unittest.TestCase):
+    """These nets can be drawn, so they are exported; the caller is told what looks wrong."""
+
+    def warnings(self, *argv):
+        with tempfile.TemporaryDirectory() as out:
+            code, _, err = run_cli('generate', *argv, '--output-dir', out)
+            self.assertEqual(code, 0, err)
+            self.assertTrue(any(Path(out).iterdir()))
+        return err
+
+    def test_caliper_outside_the_documented_boards(self):
+        for caliper in ('20', '3', '0.02'):
+            for model in ('tuck-box', 'rigid-2piece-box'):
+                with self.subTest(caliper=caliper, model=model):
+                    self.assertRegex(self.warnings('--type', model, '--thickness', caliper),
+                                     rf'warning: thickness {caliper} mm is outside the 0\.3 to 1\.8 mm .*20 pt')
+        for caliper in ('0.3', '0.5', '1', '1.5', '1.8', '0'):
+            with self.subTest(caliper=caliper):
+                self.assertEqual(self.warnings('--type', 'tuck-box', '--thickness', caliper), '')
+
+    def test_box_typed_in_centimetres_or_inches(self):
+        for sizes in (('8', '5', '12'), ('3.15', '1.97', '4.72'), ('32', '12', '41')):
+            with self.subTest(sizes=sizes):
+                argv = [x for pair in zip(('--width', '--depth', '--height'), sizes) for x in pair]
+                self.assertRegex(self.warnings('--type', 'rigid-2piece-box', *argv),
+                                 rf'warning: the largest size is {sizes[2]} mm; .* cm .* 10 ')
+        self.assertEqual(self.warnings('--type', 'zero-glue-tray', '--height', '12'), '', 'a low tray is not a mistake')
+
+    def test_ranges_are_the_ones_the_knowledge_file_gives(self):
+        from origami_cad.packaging_constraints import BOARD_CALIPERS_MM
+        guide = Path(__file__).resolve().parents[1] / 'knowledge/caliper-allowance-and-substrate-anisotropy.md'
+        for low, high in BOARD_CALIPERS_MM.values():
+            self.assertIn(f'`{low}-{high} mm`', guide.read_text())
+
+    def test_no_default_of_this_library_is_questioned(self):
+        from origami_cad.cli_contract import model_parameters
+        from origami_cad.packaging_constraints import size_warnings
+        self.assertEqual({slug: size_warnings(sizes) for slug, sizes in model_parameters().items() if size_warnings(sizes)}, {})
+
+
 class TestCLIRefusesWhatCannotBeCut(unittest.TestCase):
     """A die-cut file that cannot be made must not exist, and the exit code must say so."""
 

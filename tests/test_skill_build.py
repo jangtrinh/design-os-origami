@@ -1,12 +1,16 @@
 """Declarative input and no-partial-success workflow boundaries."""
+import json
 import math
 from pathlib import Path
+import subprocess
+import sys
 import threading
 from unittest.mock import patch
 
 from origami_cad.artifact_workflow import build, normalize_spec, read_spec
 from origami_cad.artifact_validation import validate
-from skill_fixture import SkillFixture, TUCK
+from origami_cad.cli_contract import SKILL
+from skill_fixture import ROOT, SkillFixture, TUCK
 
 
 class SkillBuild(SkillFixture):
@@ -44,6 +48,16 @@ class SkillBuild(SkillFixture):
             path.write_text(data)
             with self.subTest(data=data[:30]), self.assertRaises(ValueError):
                 read_spec(path)
+
+    def test_build_command_warns_about_a_unit_mistake_on_stderr(self):
+        for thickness, says in ((0.5, r'\A\Z'), (20, r'\Abuild: warning: thickness 20 mm is outside')):
+            with self.subTest(thickness=thickness):
+                spec, run = self.base / f'{thickness}.json', self.base / f'run-{thickness}'
+                spec.write_text(json.dumps(TUCK | {'parameters': {'thickness': thickness}}))
+                done = subprocess.run([sys.executable, '-B', str(ROOT / SKILL / 'build.py'), '--repo-root', str(self.repo),
+                                       '--spec', str(spec), '--output-dir', str(run)], capture_output=True, text=True)
+                self.assertEqual((done.returncode, done.stdout), (0, f'{run}\n'), done.stderr)
+                self.assertRegex(done.stderr, says)
 
     def test_repeated_run_and_existing_empty_directory_rejected(self):
         self.build_tuck()

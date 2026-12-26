@@ -8,6 +8,7 @@ import re
 from origami_cad.artifact_workflow import build, strict_json, MAX_INPUT
 from origami_cad.artifact_validation import validate, safe_file
 from origami_cad.cli_contract import SKILL, contract_data, digest, contract_current
+from origami_cad.packaging_constraints import size_warnings
 
 RUN_SCHEMA = {'type': 'string', 'pattern': '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$'}
 
@@ -78,7 +79,8 @@ class ToolService:
         path = self.run_path(args['run_id'])
         if name == 'origami_build':
             receipt = build(self.repo, args['spec'], path, cancel)
-            return {'output_dir': str(path), 'receipt': receipt, 'artifacts': self.artifacts(path, receipt)}
+            return {'output_dir': str(path), 'receipt': receipt, 'artifacts': self.artifacts(path, receipt),
+                    'warnings': size_warnings(receipt['spec']['parameters'])}
         # Every read/change requires a valid declared receipt first.
         receipt = strict_json(safe_file(path, 'artifact.json').read_bytes())
         if name == 'origami_validate':

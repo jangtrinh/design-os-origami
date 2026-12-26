@@ -12,6 +12,7 @@ from origami_cad.dieline_export import export_dxf, export_svg, move_set
 from origami_cad.figurative import generate_deer_bird_base
 from origami_cad.geometry_allowance import ALLOWANCE_MODES, requested_allowance_mode
 from origami_cad.packaging import generate_miura_ori_sleeve
+from origami_cad.packaging_constraints import size_warnings
 from origami_cad.product_registry import product_blanks
 from origami_cad.specimen_catalog import SPECIMEN_MAP, all_specimens, build_specimen
 from origami_cad.viewer_html import generate_viewer_html
@@ -93,11 +94,13 @@ def _drawn_blanks(args):
     )
 
 
-def _warn_unused_sizes(args):
-    from origami_cad.cli_contract import unused_size_flags  # imports this parser
+def _warn_about_sizes(args):
+    from origami_cad.cli_contract import drawn_sizes, unused_size_flags  # imports this parser
     unused, used = unused_size_flags(args)
     for name in unused:
         print(f"warning: --{name} has no effect on {args.type}; it uses {', '.join(used) or 'no size flags'}", file=sys.stderr)
+    for text in size_warnings(drawn_sizes(args)):
+        print(f"warning: {text}", file=sys.stderr)
 
 
 def _note_unmoved_net(args, blanks):
@@ -136,7 +139,7 @@ def main():
     except OSError as error:
         parser.error(f"cannot write to {args.output_dir}: {error.strerror or error}")
     if args.command == "generate":
-        _warn_unused_sizes(args)
+        _warn_about_sizes(args)
     _note_unmoved_net(args, blanks)
     print("\n".join(report))
 
