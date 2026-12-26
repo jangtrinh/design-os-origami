@@ -66,7 +66,7 @@ Report these exact fields (without a browser use `LOOK: NOT RUN — browser runt
 
 ```text
 OUTPUT: <absolute run directory and artifact paths>
-BUILD: <command, exit, source and contract hashes>
+BUILD: <command, exit, any warning, source and contract hashes>
 VALIDATE: <exit and actual diagnostics or ok>
 LOOK: <exit, sheet path, L1–L12 observations>
 PHYSICAL_FOLD_FIT: NOT VERIFIED.

@@ -13,13 +13,16 @@ def main():
     sys.path.insert(0, str(args.repo_root.resolve() / 'src'))
     try:
         from origami_cad.artifact_workflow import read_spec, build
-        build(args.repo_root, read_spec(args.spec), args.output_dir)
+        from origami_cad.packaging_constraints import size_warnings
+        receipt = build(args.repo_root, read_spec(args.spec), args.output_dir)
     except (OSError, ImportError) as error:
         print('build: could not run: ' + str(error), file=sys.stderr)
         return 2
     except (ValueError, TypeError, OverflowError) as error:
         print('build: ' + str(error), file=sys.stderr)
         return 1
+    for text in size_warnings(receipt['spec']['parameters']):
+        print('build: warning: ' + text, file=sys.stderr)
     print(args.output_dir.absolute())
     return 0
 

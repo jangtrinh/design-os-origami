@@ -1,4 +1,4 @@
-<!-- sha256: 8be34673cd4526eb681cf2f984d37256f8e1e557883109abe933b223eadad5af -->
+<!-- sha256: 4f01e3085ed061d5d4ccaffdc5bbf2af13e0aef1e57f626ba712d5b5b71cf272 -->
 # Generated executable contract
 
 Do not edit. Run `python3 scripts/skill_contract.py`.
@@ -282,7 +282,7 @@ Do not edit. Run `python3 scripts/skill_contract.py`.
     "printer"
   ],
   "schema_version": 1,
-  "source_hash": "0fff8f4d3dc2462daf45c7d333955c30e21b031948a56e2f630c83432baba9fa",
+  "source_hash": "d23271e1c6a00db5c62b7316406f9282a89ae8ab681d7d73f5d2a695396e69d5",
   "specimen_command": "specimen",
   "specimen_count": 102,
   "specimen_slugs": [

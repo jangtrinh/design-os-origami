@@ -48,6 +48,12 @@ def unused_size_flags(args):
     return [n for n in names if n not in used and getattr(args, n) != getattr(defaults, n)], sorted(used)
 
 
+def drawn_sizes(args):
+    """Every size the model reads, with its default where the caller gave none."""
+    return {name: default if getattr(args, name) is None else getattr(args, name)
+            for name, default in model_parameters()[args.type].items()}
+
+
 def contract_data(repo):
     parser = create_parser()
     generate = next(a for a in parser._actions if a.dest == 'command').choices['generate']

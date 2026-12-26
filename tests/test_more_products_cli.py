@@ -62,6 +62,48 @@ class TestMoreProductsCLI(unittest.TestCase):
         self.assertEqual(len(product_blanks('rigid-2piece-box')), 2)
 
 
+class TestSizesThatLookLikeAUnitMistake(unittest.TestCase):
+    """These nets can be drawn, so they are exported; the caller is told what looks wrong."""
+
+    def warnings(self, *argv):
+        with tempfile.TemporaryDirectory() as out:
+            code, _, err = run_cli('generate', *argv, '--output-dir', out)
+            self.assertEqual(code, 0, err)
+            self.assertTrue(any(Path(out).iterdir()))
+        return err
+
+    def test_caliper_outside_the_documented_boards(self):
+        for caliper in ('20', '3', '0.02'):
+            for model in ('tuck-box', 'rigid-2piece-box'):
+                with self.subTest(caliper=caliper, model=model):
+                    self.assertRegex(self.warnings('--type', model, '--thickness', caliper),
+                                     rf'warning: thickness {caliper} mm is outside the 0\.3 to 1\.8 mm .*20 pt')
+        for caliper in ('0.3', '0.5', '1', '1.5', '1.8', '0'):
+            with self.subTest(caliper=caliper):
+                self.assertEqual(self.warnings('--type', 'tuck-box', '--thickness', caliper), '')
+
+    def test_box_typed_in_centimetres_or_inches(self):
+        for sizes in (('8', '5', '12'), ('3.15', '1.97', '4.72'), ('32', '12', '41')):
+            with self.subTest(sizes=sizes):
+                argv = [x for pair in zip(('--width', '--depth', '--height'), sizes) for x in pair]
+                self.assertRegex(self.warnings('--type', 'rigid-2piece-box', *argv),
+                                 rf'warning: the box is {sizes[2]} mm at its largest; .* cm .* 10 ')
+        self.assertEqual(self.warnings('--type', 'zero-glue-tray', '--height', '12'), '', 'a low tray is not a mistake')
+        self.assertEqual(self.warnings('--type', 'hex-petal', '--radius', '40', '--height', '40'), '', 'it is 80 mm across')
+        self.assertRegex(self.warnings('--type', 'hex-petal', '--radius', '4', '--height', '5.5'), 'the box is 8 mm at its largest')
+
+    def test_ranges_are_the_ones_the_knowledge_file_gives(self):
+        from origami_cad.packaging_constraints import BOARD_CALIPERS_MM
+        guide = Path(__file__).resolve().parents[1] / 'knowledge/caliper-allowance-and-substrate-anisotropy.md'
+        for low, high in BOARD_CALIPERS_MM.values():
+            self.assertIn(f'`{low}-{high} mm`', guide.read_text())
+
+    def test_no_default_of_this_library_is_questioned(self):
+        from origami_cad.cli_contract import model_parameters
+        from origami_cad.packaging_constraints import size_warnings
+        self.assertEqual({slug: size_warnings(sizes) for slug, sizes in model_parameters().items() if size_warnings(sizes)}, {})
+
+
 class TestCLIRefusesWhatCannotBeCut(unittest.TestCase):
     """A die-cut file that cannot be made must not exist, and the exit code must say so."""
 
@@ -92,6 +134,17 @@ class TestCLIRefusesWhatCannotBeCut(unittest.TestCase):
 
         for model, size in (('tuck-box', '1e160'), ('rigid-2piece-box', '1e308')):
             self.assert_refused('generate', '--type', model, '--width', size, says='too large or too small to draw')
+
+    def test_blank_wider_than_a_pdf_page_can_be_is_refused(self):
+        # PDF stops at 14,400 pt, 5,080 mm, on each side.
+        big = ('generate', '--type', 'fefco-0201', '--depth', '1100', '--height', '900', '--thickness', '1.5')
+        self.assert_refused('generate', '--type', 'fefco-0201', '--width', '1000', '--depth', '1000', '--height', '4200',
+                            '--profile', 'printer', says=r'PDF page .*4\d{3} x 5\d{3} mm.*presentation files .*not for die-cutting')
+        self.assert_refused(*big, '--width', '1500', '--profile', 'printer', says=r'PDF page .*5\d{3} x .*5080 mm')
+        code, out, _ = run_cli(*big, '--width', '1300', '--profile', 'printer', '--output-dir', self.out)
+        self.assertEqual((code, len(self.written())), (0, 2), out)
+        code, _, _ = run_cli(*big, '--width', '1500', '--output-dir', self.out / 'screen')
+        self.assertEqual(code, 0, 'the presentation profile has no page')
 
     def test_board_thicker_than_the_box_is_refused_as_a_unit_mistake(self):
         self.assert_refused('generate', '--type', 'tuck-box', '--thickness', '500', says='thickness .*500.*depth .*50')
