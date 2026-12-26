@@ -1,6 +1,6 @@
 """Handled roof and gusset carton geometry."""
 import math
-from origami_cad.packaging_constraints import validate_glue_flap
+from origami_cad.packaging_constraints import size_label, validate_glue_flap
 from origami_cad.geometry import OrigamiCreasePattern, Point2D, CreaseType
 
 
@@ -17,10 +17,10 @@ def generate_gable_handle_box(
     Features 4 body panels, 2 inward triangular folding side gussets, pitched front/back roof panels,
     integrated ergonomic carry handles with die-cut finger slots, and interlocking bottom flaps.
     """
-    cp = OrigamiCreasePattern(name=f"GableHandleBox_{int(width)}x{int(depth)}x{int(height)}", thickness_mm=thickness)
+    cp = OrigamiCreasePattern(name=f"GableHandleBox_{size_label(width)}x{size_label(depth)}x{size_label(height)}", thickness_mm=thickness)
 
     # Thickness score allowance
-    c_allow = cp.calculate_score_allowance(90.0)
+    c_allow = cp.compute_crease_allowance(90.0)
     w = width + c_allow
     d = depth + c_allow
     h = height

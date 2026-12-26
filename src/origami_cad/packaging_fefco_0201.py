@@ -7,7 +7,7 @@ dimensions L x B x H). Fibre Box Association "Box Styles Basics" (2014): all fla
 the same length and the outer flaps are one-half the container's width so they meet at
 the centre. The code describes the style; dimensions, slot and joint sizes are parametric.
 """
-from origami_cad.packaging_constraints import validate_glue_flap
+from origami_cad.packaging_constraints import size_label, validate_glue_flap
 from origami_cad.geometry import CreaseType, OrigamiCreasePattern, Point2D
 from origami_cad.packaging_fefco_helpers import assemble_blank, rect, validate_box_inputs
 
@@ -31,9 +31,9 @@ def generate_fefco_0201(
     validate_box_inputs(width, depth, height, thickness)
     if width < depth:
         raise ValueError("FEFCO 0201 takes width as L, the longer side at the opening: width >= depth")
-    cp = OrigamiCreasePattern(name=f"FEFCO0201_{int(width)}x{int(depth)}x{int(height)}",
+    cp = OrigamiCreasePattern(name=f"FEFCO0201_{size_label(width)}x{size_label(depth)}x{size_label(height)}",
                               thickness_mm=thickness)
-    allowance = cp.calculate_score_allowance(90.0)
+    allowance = cp.compute_crease_allowance(90.0)
     length, breadth, h = width + allowance, depth + allowance, float(height)
     slot = 2.0 * thickness + 1.0 if slot_width is None else float(slot_width)
     if not 0 < slot < min(length, breadth):

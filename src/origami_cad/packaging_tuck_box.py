@@ -2,7 +2,7 @@
 
 import math
 from origami_cad.geometry import CreaseType, OrigamiCreasePattern, Point2D
-from origami_cad.packaging_constraints import validate_glue_flap
+from origami_cad.packaging_constraints import size_label, validate_glue_flap
 
 
 def generate_tuck_box(
@@ -17,8 +17,8 @@ def generate_tuck_box(
     Generates a standard ECMA A20.20 style Straight/Reverse Tuck Folding Carton
     with thickness score allowances and tapered dust flaps.
     """
-    cp = OrigamiCreasePattern(name=f"TuckBox_{int(width)}x{int(depth)}x{int(height)}", thickness_mm=thickness)
-    c_allow = cp.calculate_score_allowance(90.0)
+    cp = OrigamiCreasePattern(name=f"TuckBox_{size_label(width)}x{size_label(depth)}x{size_label(height)}", thickness_mm=thickness)
+    c_allow = cp.compute_crease_allowance(90.0)
     w = width + c_allow
     d = depth + c_allow
     validate_glue_flap(glue_flap_width, w)

@@ -1,6 +1,7 @@
 """Hexagonal petal geometry with outward wall normals."""
 import math
 from origami_cad.geometry import OrigamiCreasePattern, Point2D, CreaseType
+from origami_cad.packaging_constraints import size_label
 
 
 def generate_hexagonal_petal_box(
@@ -13,7 +14,7 @@ def generate_hexagonal_petal_box(
     Features a central regular hexagon base, 6 folding wall panels, and 6 interlocking
     origami petal tabs that spiral close at the top without glue.
     """
-    cp = OrigamiCreasePattern(name=f"OrigamiHexPetal_R{int(radius)}_H{int(height)}", thickness_mm=thickness)
+    cp = OrigamiCreasePattern(name=f"OrigamiHexPetal_R{size_label(radius)}_H{size_label(height)}", thickness_mm=thickness)
     side = radius  # regular hexagon side length equals radius
 
     # Center at (150, 150)

@@ -2,6 +2,7 @@
 import math
 from typing import Optional, Sequence
 from origami_cad.geometry import CreaseType, OrigamiCreasePattern
+from origami_cad.geometry_allowance import panel_allowance
 from origami_cad.specimen_carriers import CARD_STYLES, _split_y, _tri_metrics, make_card_carrier
 from origami_cad.specimen_primitives import (
     _add_glue_flap, _clean_poly, _ext, _frames, _num, _resolve_cutout, _step_poly, _tf, _tr,
@@ -95,14 +96,14 @@ def make_prism_strip(
     n, raw_ws, alpha = len(widths), [_num("width", w, pos=True) for w in widths], 0.0
     tri_raw = _tri_metrics(raw_ws) if (n == 3 and corner_angle is None and abs(tp) <= 1e-9) else None
     if tri_raw:
-        ta = tri_raw[0]; ws = [raw_ws[i] + (min(0.5 * (ta[i - 1] + ta[i]), 180.0) / 180.0) * (0.9 * cal) for i in range(3)]
+        ta = tri_raw[0]; ws = [raw_ws[i] + panel_allowance(cal, min(0.5 * (ta[i - 1] + ta[i]), 180.0)) for i in range(3)]
         tri_res = _tri_metrics(ws); turns = tri_res[0] if tri_res else [120.0] * 3
     else:
         turn = 360.0 / n if corner_angle is None else _num("corner_angle", corner_angle, pos=True)
         if n >= 3 and abs(tp) > 1e-9 and abs(tp / h) < math.tan(math.pi / n) - 1e-4:
             st = (tp / h) / math.tan(math.pi / n); alpha = math.degrees(math.asin(max(-0.95, min(0.95, st))))
             if corner_angle is None: turn = math.degrees(math.acos(max(-1.0, min(1.0, (1.0 - st * st) * math.cos(2.0 * math.pi / n) + st * st))))
-        ws, turns = [w + (min(turn, 180.0) / 180.0) * (0.9 * cal) for w in raw_ws], [turn] * n
+        ws, turns = [w + panel_allowance(cal, min(turn, 180.0)) for w in raw_ws], [turn] * n
     if min(ws) - 2.0 * tp <= 2.0: raise ValueError("taper leaves insufficient panel top width")
     tri_bot, tri_top = (_tri_metrics(ws) if n == 3 else None), (_tri_metrics([max(2.0, w - 2.0 * tp) for w in ws]) if n == 3 else None)
     frs, slot, bevx = _frames(ws, h, tp), min(2.0 * cal + 1.0, min(ws) * 0.14) + 2.0 * min(wi, min(ws) * 0.15), max(0.0, -tp / h) + 0.05

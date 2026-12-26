@@ -1,7 +1,7 @@
 """Clean-room parametric Euro shopping bag (gusseted retail tote) dieline generator."""
 import math
 from origami_cad.geometry import CreaseType, OrigamiCreasePattern, Point2D
-from origami_cad.packaging_constraints import validate_glue_flap
+from origami_cad.packaging_constraints import size_label, validate_glue_flap
 from origami_cad.packaging_fefco_helpers import assemble_blank, rect, validate_box_inputs
 
 
@@ -32,10 +32,10 @@ def generate_euro_shopping_bag(
         raise ValueError("turn_top must be smaller than height")
 
     cp = OrigamiCreasePattern(
-        f"EuroShoppingBag_{int(width)}x{int(depth)}x{int(height)}",
+        f"EuroShoppingBag_{size_label(width)}x{size_label(depth)}x{size_label(height)}",
         thickness,
     )
-    allowance = cp.calculate_score_allowance(90.0)
+    allowance = cp.compute_crease_allowance(90.0)
     w = float(width) + allowance
     d = float(depth) + allowance
     h = float(height)

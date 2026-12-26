@@ -1,6 +1,7 @@
 """Clean-room two-piece rigid set-up box (V-grooved greyboard base and telescoping lid)."""
 import math
 from origami_cad.geometry import CreaseType, OrigamiCreasePattern, Point2D
+from origami_cad.packaging_constraints import size_label
 from origami_cad.packaging_fefco_helpers import assemble_blank, rect, validate_box_inputs
 
 
@@ -118,7 +119,7 @@ def generate_rigid_2piece_box(
     lid_inner_w = float(width) + 2.0 * float(thickness) + clr
     lid_inner_d = float(depth) + 2.0 * float(thickness) + clr
 
-    stem = f"{int(width)}x{int(depth)}x{int(height)}"
+    stem = f"{size_label(width)}x{size_label(depth)}x{size_label(height)}"
     base_cp = _build_vgroove_tray(
         f"RigidBoxBase_{stem}",
         float(width),

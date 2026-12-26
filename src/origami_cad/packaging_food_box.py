@@ -1,5 +1,6 @@
 """Four-wall glued food tray with a hinged lid, inside side flaps and a front tuck."""
 from origami_cad.geometry import OrigamiCreasePattern, Point2D, CreaseType
+from origami_cad.packaging_constraints import size_label
 from origami_cad.packaging_rectangular_blank import (
     add_cut_chain, build_four_wall_tray, tray_dimensions, validate_box_arguments)
 
@@ -17,7 +18,7 @@ def generate_food_box(
     end walls; the front tuck flap folds inside the front wall. Inside dimensions in mm.
     """
     validate_box_arguments(width, depth, height, thickness, fit_clearance)
-    cp = OrigamiCreasePattern(name=f"FoodBoxHingedLid_{int(width)}x{int(depth)}x{int(height)}",
+    cp = OrigamiCreasePattern(name=f"FoodBoxHingedLid_{size_label(width)}x{size_label(depth)}x{size_label(height)}",
                               thickness_mm=thickness)
     dims = tray_dimensions(cp, width, depth, height)
     w, d, h = dims["floor_w"], dims["floor_d"], dims["height"]

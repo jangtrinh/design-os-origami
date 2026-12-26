@@ -126,6 +126,21 @@ def inside(p, loops, cuts):
     return result
 
 
+_MEANING = {
+    "cut_closed": "the cut outline is not closed", "fold_on_cut": "a score line lies on a cut line",
+    "fold_outside": "a score line leaves the board", "cut_overlap": "cut lines overlap",
+    "fold_overlap": "score lines overlap", "fold_free": "a score line ends in the open board",
+}
+
+
+def require_cuttable(cp):
+    """Refuse a net whose lines cannot be made into one die-cut blank."""
+    found = [_MEANING[kind] for kind, where in violations(cp).items() if where]
+    if found:
+        raise ValueError(f"topology: {cp.name} cannot be cut at these sizes: {'; '.join(found)}. "
+                         "Change the size that is out of proportion")
+
+
 def violations(cp):
     cuts = [c for c in cp.creases if c.crease_type == CreaseType.CUT]
     folds = [c for c in cp.creases if c.crease_type in FOLDS]

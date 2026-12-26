@@ -2,6 +2,7 @@
 
 import math
 from origami_cad.geometry import OrigamiCreasePattern, Point2D, CreaseType
+from origami_cad.packaging_constraints import size_label, validate_sizes
 
 
 def generate_deer_bird_base(size: float = 200.0, thickness: float = 0.1) -> OrigamiCreasePattern:
@@ -11,7 +12,8 @@ def generate_deer_bird_base(size: float = 200.0, thickness: float = 0.1) -> Orig
     hooves are step-folds, not part of this flat pattern). Every interior vertex
     satisfies Kawasaki/Maekawa (verified in tests).
     """
-    cp = OrigamiCreasePattern(name=f"DeerBirdBase_{int(size)}", thickness_mm=thickness)
+    validate_sizes({"width": size, "thickness": thickness})
+    cp = OrigamiCreasePattern(name=f"DeerBirdBase_{size_label(size)}", thickness_mm=thickness)
     s, m = size, size / 2.0
     a = m * math.tan(math.radians(22.5))
     P = Point2D

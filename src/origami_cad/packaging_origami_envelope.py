@@ -1,6 +1,7 @@
 """Clean-room zero-glue interlocking origami folded envelope / card carrier."""
 import math
 from origami_cad.geometry import CreaseType, OrigamiCreasePattern, Point2D
+from origami_cad.packaging_constraints import size_label
 from origami_cad.packaging_fefco_helpers import assemble_blank, rect
 
 
@@ -33,10 +34,10 @@ def generate_origami_envelope(
     validate_inputs(width, height, thickness)
 
     cp = OrigamiCreasePattern(
-        f"OrigamiEnvelope_{int(width)}x{int(height)}",
+        f"OrigamiEnvelope_{size_label(width)}x{size_label(height)}",
         thickness,
     )
-    allow = cp.calculate_score_allowance(180.0)
+    allow = cp.compute_crease_allowance(180.0)
     w = float(width) + allow
     h = float(height) + allow
 

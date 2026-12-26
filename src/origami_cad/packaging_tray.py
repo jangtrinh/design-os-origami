@@ -1,5 +1,6 @@
 """Rollover tray geometry."""
 from origami_cad.geometry import OrigamiCreasePattern, Point2D, CreaseType
+from origami_cad.packaging_constraints import size_label
 
 
 def generate_zero_glue_tray(
@@ -13,7 +14,7 @@ def generate_zero_glue_tray(
     Double-folded rollover walls with 45-degree corner gussets that lock securely
     without any adhesive, ideal for sustainable luxury packaging.
     """
-    cp = OrigamiCreasePattern(name=f"ZeroGlueTray_{int(width)}x{int(depth)}x{int(wall_height)}", thickness_mm=thickness)
+    cp = OrigamiCreasePattern(name=f"ZeroGlueTray_{size_label(width)}x{size_label(depth)}x{size_label(wall_height)}", thickness_mm=thickness)
     h = wall_height
 
     # Center base panel: width x depth

@@ -8,6 +8,7 @@ from typing import List, Tuple, Optional
 from origami_cad.geometry_allowance import (
     ALLOWANCE_MODES,
     calculate_score_allowance as _calc_score_allowance,
+    current_allowance_mode,
     is_on_cut_boundary as _cut_boundary,
     point_strictly_inside_segment as _inside_segment,
     validate_kawasaki_at_vertex as _kawasaki_at_vertex,
@@ -73,8 +74,9 @@ class OrigamiCreasePattern:
 
     def __init__(self, name: str, thickness_mm: float = 0.5, *,
                  substrate: str = "folding-boxboard-fbb",
-                 allowance_mode: str = "heuristic_045t",
+                 allowance_mode: Optional[str] = None,
                  grain_direction: str = "cross-crease"):
+        allowance_mode = current_allowance_mode() if allowance_mode is None else allowance_mode
         if allowance_mode not in ALLOWANCE_MODES:
             raise ValueError(f"Unknown allowance_mode: {allowance_mode!r}")
         self.name, self.thickness_mm = name, thickness_mm

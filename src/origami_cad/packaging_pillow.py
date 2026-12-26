@@ -1,6 +1,6 @@
 """Curved-end tube geometry with hinges clipped to the sampled cuts."""
 import math
-from origami_cad.packaging_constraints import validate_glue_flap
+from origami_cad.packaging_constraints import size_label, validate_glue_flap
 from origami_cad.fold_graph import EPS as GEOMETRY_EPS
 from origami_cad.geometry import OrigamiCreasePattern, Point2D, CreaseType
 
@@ -16,8 +16,8 @@ def generate_pillow_box(
     Generates a Pillow Box dieline: one-piece tube with a glue flap whose top and bottom
     edges are curved (arc-approximated) so the ends bow inward and lock without adhesive.
     """
-    cp = OrigamiCreasePattern(name=f"PillowBox_{int(width)}x{int(depth)}x{int(height)}", thickness_mm=thickness)
-    c_allow = cp.calculate_score_allowance(90.0)
+    cp = OrigamiCreasePattern(name=f"PillowBox_{size_label(width)}x{size_label(depth)}x{size_label(height)}", thickness_mm=thickness)
+    c_allow = cp.compute_crease_allowance(90.0)
     w, d, h = width + c_allow, depth + c_allow, height
     validate_glue_flap(glue_flap_width, d)
 

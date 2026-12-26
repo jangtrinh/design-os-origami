@@ -13,6 +13,7 @@ dimensions L x B x H; no adhesive is used. Dimensions and clearances are paramet
 """
 from origami_cad.fold_graph import EPS as GEOMETRY_EPS
 from origami_cad.geometry import CreaseType, OrigamiCreasePattern, Point2D
+from origami_cad.packaging_constraints import size_label
 from origami_cad.packaging_fefco_helpers import assemble_blank, mirror_y, rect, validate_box_inputs
 
 
@@ -36,9 +37,9 @@ def generate_fefco_0427(
     validate_box_inputs(width, depth, height, thickness)
     if not roll_clearance > 0 or not lock_tab_depth > 0:
         raise ValueError("roll clearance and lock tab depth must be positive")
-    cp = OrigamiCreasePattern(name=f"FEFCO0427_{int(width)}x{int(depth)}x{int(height)}",
+    cp = OrigamiCreasePattern(name=f"FEFCO0427_{size_label(width)}x{size_label(depth)}x{size_label(height)}",
                               thickness_mm=thickness)
-    allowance = cp.calculate_score_allowance(90.0)
+    allowance = cp.compute_crease_allowance(90.0)
     length, breadth, h = width + allowance, depth + allowance, float(height)
     strip = 2.0 * thickness + roll_clearance
     if h <= strip:
