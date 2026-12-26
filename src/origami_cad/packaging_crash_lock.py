@@ -1,5 +1,5 @@
 """Scored bottom tube geometry with explicitly named flap slits."""
-from origami_cad.packaging_constraints import validate_glue_flap
+from origami_cad.packaging_constraints import size_label, validate_glue_flap
 from origami_cad.geometry import OrigamiCreasePattern, Point2D, CreaseType
 
 
@@ -15,7 +15,7 @@ def generate_crash_lock_box(
     carry diagonal 45° creases that snap into a self-locking base when the tube is erected;
     the top is a plain tuck closure.
     """
-    cp = OrigamiCreasePattern(name=f"CrashLockBox_{int(width)}x{int(depth)}x{int(height)}", thickness_mm=thickness)
+    cp = OrigamiCreasePattern(name=f"CrashLockBox_{size_label(width)}x{size_label(depth)}x{size_label(height)}", thickness_mm=thickness)
     c_allow = cp.compute_crease_allowance(90.0)
     w, d, h = width + c_allow, depth + c_allow, height
     validate_glue_flap(glue_flap_width, w)

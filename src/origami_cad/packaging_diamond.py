@@ -1,6 +1,7 @@
 """Faceted strip geometry preserving the specified mountain/valley network."""
 import math
 from origami_cad.geometry import OrigamiCreasePattern, Point2D, CreaseType
+from origami_cad.packaging_constraints import size_label
 
 
 def generate_diamond_faceted_box(
@@ -14,7 +15,7 @@ def generate_diamond_faceted_box(
     Employs diagonal diamond facet triangulation with alternating mountain/valley
     creases, top/bottom pyramid closure flaps, and a side seam glue tab.
     """
-    cp = OrigamiCreasePattern(name=f"OrigamiDiamond_{int(width)}x{int(height)}", thickness_mm=thickness)
+    cp = OrigamiCreasePattern(name=f"OrigamiDiamond_{size_label(width)}x{size_label(height)}", thickness_mm=thickness)
     h_half = height / 2.0
     panel_w = width
     turn_angle = 360.0 / facets

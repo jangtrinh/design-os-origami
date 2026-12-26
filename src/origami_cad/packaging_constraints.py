@@ -23,6 +23,11 @@ def validate_sizes(values):
                          f'{sizes[smallest]:g} mm); all lengths are in mm, so 500 micron board is 0.5')
 
 
+def size_label(value):
+    """Size as written in a file name: 80.0 -> '80', 80.4 -> '80.4', so two sizes never share a file."""
+    return str(int(value)) if value == int(value) else repr(float(value))
+
+
 def validate_glue_flap(flap_width, receiving_span, name='glue_flap_width'):
     """Reject a requested seam flap that cannot fit its closing receiving panel."""
     for label, value in ((name, flap_width), ('receiving panel span', receiving_span)):

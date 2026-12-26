@@ -115,5 +115,40 @@ class TestCLIRefusesWhatCannotBeCut(unittest.TestCase):
                 self.assertEqual(len(self.written()) - before, files)
 
 
+class TestCLINamesAndWarnings(unittest.TestCase):
+    """Two different boxes keep two files, and a flag that does nothing is never silent."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.out = Path(temp.name)
+
+    def test_sizes_that_differ_by_a_fraction_keep_separate_files(self):
+        for width in ('80', '80.0', '80.4', '80.9'):
+            code, _, err = run_cli('generate', '--type', 'tuck-box', '--width', width, '--output-dir', self.out)
+            self.assertEqual((code, err), (0, ''))
+        self.assertEqual({p.name for p in self.out.glob('*.svg')},
+                         {'TuckBox_80x50x120.svg', 'TuckBox_80.4x50x120.svg', 'TuckBox_80.9x50x120.svg'})
+
+    def test_every_generator_keeps_the_fraction_in_its_name(self):
+        from origami_cad.figurative import generate_deer_bird_base
+        from origami_cad.product_registry import PRODUCTS, product_blanks
+        whole, part = dict(width=200, depth=150, height=60, radius=40), dict(width=200.25, depth=150.5, height=60.75, radius=40.5)
+        for slug, _, _ in PRODUCTS:
+            with self.subTest(slug=slug):
+                for a, b in zip(product_blanks(slug, **whole), product_blanks(slug, **part)):
+                    self.assertNotIn('.', a.name)
+                    self.assertIn('60.75' if slug != 'origami-envelope' else '200.25', b.name)
+        self.assertEqual(generate_deer_bird_base(200.5).name, 'DeerBirdBase_200.5')
+
+    def test_replacing_a_different_file_is_reported(self):
+        run = ('generate', '--type', 'tuck-box', '--output-dir', self.out)
+        self.assertEqual(run_cli(*run)[2], '')
+        self.assertEqual(run_cli(*run)[2], '', 'an identical rerun is not a loss')
+        code, _, err = run_cli(*run, '--thickness', '1.5')
+        self.assertEqual(code, 0)
+        self.assertRegex(err, r'warning: replaced .*TuckBox_80x50x120\.svg')
+
+
 if __name__ == '__main__':
     unittest.main()

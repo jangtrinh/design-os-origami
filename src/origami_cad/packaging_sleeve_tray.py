@@ -1,5 +1,5 @@
 """Two-piece sleeve and four-wall glued tray; one blank per crease pattern."""
-from origami_cad.packaging_constraints import validate_glue_flap
+from origami_cad.packaging_constraints import size_label, validate_glue_flap
 from origami_cad.geometry import OrigamiCreasePattern, Point2D, CreaseType
 from origami_cad.packaging_rectangular_blank import (
     add_cut_chain, build_four_wall_tray, tray_dimensions, validate_box_arguments)
@@ -19,7 +19,7 @@ def generate_sleeve_tray(
     section is the tray's outside cross section plus fit_clearance on every side.
     """
     validate_box_arguments(width, depth, height, thickness, fit_clearance)
-    stem = f"{int(width)}x{int(depth)}x{int(height)}"
+    stem = f"{size_label(width)}x{size_label(depth)}x{size_label(height)}"
     return (generate_sleeve_blank(width, depth, height, thickness, fit_clearance, glue_flap_width, stem),
             generate_tray_blank(width, depth, height, thickness, stem))
 

@@ -133,8 +133,14 @@ def _publish(blanks, args, out_dir):
     out_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".origami-cad-", dir=out_dir) as stage:
         report = [line for cp in blanks for line in _export_blank(cp, args, Path(stage), out_dir)]
+        replaced = []
         for path in sorted(Path(stage).iterdir()):
-            os.replace(path, out_dir / path.name)
+            target = out_dir / path.name
+            if target.is_file() and target.read_bytes() != path.read_bytes():
+                replaced.append(str(target))
+            os.replace(path, target)
+    if replaced:
+        print(f"warning: replaced {len(replaced)} file(s) that held a different result: {', '.join(replaced)}", file=sys.stderr)
     return report
 
 

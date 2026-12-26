@@ -1,6 +1,6 @@
 """Clean-room parametric 4-panel tuck-top carton with 1-2-3 snap-lock bottom."""
 from origami_cad.geometry import CreaseType, OrigamiCreasePattern, Point2D
-from origami_cad.packaging_constraints import validate_glue_flap
+from origami_cad.packaging_constraints import size_label, validate_glue_flap
 from origami_cad.packaging_fefco_helpers import assemble_blank, rect, validate_box_inputs
 
 
@@ -19,7 +19,7 @@ def generate_tuck_123_bottom(
     """
     validate_box_inputs(width, depth, height, thickness)
     cp = OrigamiCreasePattern(
-        f"Tuck123Bottom_{int(width)}x{int(depth)}x{int(height)}",
+        f"Tuck123Bottom_{size_label(width)}x{size_label(depth)}x{size_label(height)}",
         thickness,
     )
     allow = cp.compute_crease_allowance(90.0)
