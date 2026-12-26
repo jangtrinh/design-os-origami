@@ -139,7 +139,7 @@ class TestCLIRefusesWhatCannotBeCut(unittest.TestCase):
         # PDF stops at 14,400 pt, 5,080 mm, on each side.
         big = ('generate', '--type', 'fefco-0201', '--depth', '1100', '--height', '900', '--thickness', '1.5')
         self.assert_refused('generate', '--type', 'fefco-0201', '--width', '1000', '--depth', '1000', '--height', '4200',
-                            '--profile', 'printer', says=r'PDF page .*4\d{3} x 5\d{3} mm')
+                            '--profile', 'printer', says=r'PDF page .*4\d{3} x 5\d{3} mm.*presentation files .*not for die-cutting')
         self.assert_refused(*big, '--width', '1500', '--profile', 'printer', says=r'PDF page .*5\d{3} x .*5080 mm')
         code, out, _ = run_cli(*big, '--width', '1300', '--profile', 'printer', '--output-dir', self.out)
         self.assertEqual((code, len(self.written())), (0, 2), out)

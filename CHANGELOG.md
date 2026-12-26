@@ -15,7 +15,7 @@ All notable changes to `design-os-origami` are documented in this file.
   - Keep a die that is already cut or approved. Use `--allowance-mode heuristic_045t` to reproduce it.
   - For a new die, choose the mode, export again and cut a sample. The same command now gives different score lines.
 - Sizes that no board can have, and nets with crossing or overlapping cuts, make the CLI exit `2` with an error that names the problem. No file is written.
-- A printer PDF that would need a page over `5080 mm` (`14,400 pt`) on a side is refused.
+- A printer export whose PDF would need a page over `5080 mm` (`14,400 pt`) on a side is refused, and its printer DXF is not written either.
 - File names keep the fraction of a size, so `80.4 mm` and `80.9 mm` boxes no longer overwrite each other. Whole sizes keep their old names.
 - Each piece of a two-piece box keeps its own `*_studio_manifest.json`.
 - The 3D preview opens from the same face on Python older than 3.12 as on newer versions. The die-cut files were already the same.

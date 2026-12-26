@@ -58,7 +58,7 @@ def export_printer_pdf(cp, output_path, bleed_mm=3.0, spot_names=None):
         raise ValueError('PDF page arithmetic overflow')
     if max(width, height) > MAX_PAGE_MM:
         raise ValueError(f'this blank needs a PDF page of {math.ceil(width)} x {math.ceil(height)} mm and PDF stops at '
-                         f'{MAX_PAGE_MM} mm per side; reduce the sizes, or use the presentation profile')
+                         f'{MAX_PAGE_MM} mm per side; reduce the sizes. The presentation files have no page limit but are for viewing, not for die-cutting')
     # Coordinates in points preserve a unit PDF CTM and an exact1pt stroke.
     content = ['1 w']
     for i, kind in enumerate(DEFAULT_SPOTS):
