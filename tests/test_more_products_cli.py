@@ -87,8 +87,10 @@ class TestSizesThatLookLikeAUnitMistake(unittest.TestCase):
             with self.subTest(sizes=sizes):
                 argv = [x for pair in zip(('--width', '--depth', '--height'), sizes) for x in pair]
                 self.assertRegex(self.warnings('--type', 'rigid-2piece-box', *argv),
-                                 rf'warning: the largest size is {sizes[2]} mm; .* cm .* 10 ')
+                                 rf'warning: the box is {sizes[2]} mm at its largest; .* cm .* 10 ')
         self.assertEqual(self.warnings('--type', 'zero-glue-tray', '--height', '12'), '', 'a low tray is not a mistake')
+        self.assertEqual(self.warnings('--type', 'hex-petal', '--radius', '40', '--height', '40'), '', 'it is 80 mm across')
+        self.assertRegex(self.warnings('--type', 'hex-petal', '--radius', '4', '--height', '5.5'), 'the box is 8 mm at its largest')
 
     def test_ranges_are_the_ones_the_knowledge_file_gives(self):
         from origami_cad.packaging_constraints import BOARD_CALIPERS_MM
@@ -136,6 +138,8 @@ class TestCLIRefusesWhatCannotBeCut(unittest.TestCase):
     def test_blank_wider_than_a_pdf_page_can_be_is_refused(self):
         # PDF stops at 14,400 pt, 5,080 mm, on each side.
         big = ('generate', '--type', 'fefco-0201', '--depth', '1100', '--height', '900', '--thickness', '1.5')
+        self.assert_refused('generate', '--type', 'fefco-0201', '--width', '1000', '--depth', '1000', '--height', '4200',
+                            '--profile', 'printer', says=r'PDF page .*4\d{3} x 5\d{3} mm')
         self.assert_refused(*big, '--width', '1500', '--profile', 'printer', says=r'PDF page .*5\d{3} x .*5080 mm')
         code, out, _ = run_cli(*big, '--width', '1300', '--profile', 'printer', '--output-dir', self.out)
         self.assertEqual((code, len(self.written())), (0, 2), out)

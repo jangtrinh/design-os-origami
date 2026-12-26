@@ -216,7 +216,7 @@ Browse [`docs/cookbook.md`](docs/cookbook.md) for copy-paste recipes, or run the
 ### It's working if...
 
 - `python3 -B scripts/self_check.py` exits `0`.
-- `PYTHONPATH=.:src:tests python3 -P -B -m unittest discover -s tests` passes (`394` tests OK; 1 skips without `ezdxf`, 5 more without the optional look browser cache).
+- `PYTHONPATH=.:src:tests python3 -P -B -m unittest discover -s tests` passes (`395` tests OK; 1 skips without `ezdxf`, 5 more without the optional look browser cache).
 - `python3 -B scripts/skill_contract.py --check && python3 -B scripts/sync_host_bundles.py --check` exit `0`.
 - `python3 -B scripts/studio_bridge/sanitize_delivery_assets.py --verify docs/` exits `0` (`235` files).
 - `python3 -B scripts/build_public_snapshot.py --output-dir /tmp/origami-snapshot-check` exits `0` (`527` files, `0` leaks, `0` broken local references).
@@ -227,8 +227,8 @@ Browse [`docs/cookbook.md`](docs/cookbook.md) for copy-paste recipes, or run the
 - `PHYSICAL_FOLD_FIT: NOT VERIFIED.` and `RECIPIENT_IMPORT: NOT VERIFIED.` — sampled 3D continuity (`0.5 mm` seam tolerance) and studio renders never substitute for physical board sample cutting or recipient RIP/CAD import verification.
 - `--allowance-mode` defaults to `heuristic_045t` (`0.45 * t` at 90 deg) for backwards compatibility; `neutral_axis_arc` (`rad * (R + K * t)`, `+57.1%` at `t = 0.5 mm, R = 0`) is opt-in and must be disclosed on handover.
 - `hex-petal`, `diamond-box`, `zero-glue-tray`, `rigid-2piece-box` and 37 of the 102 specimens have no bend-allowance term. `--allowance-mode` does not change their lines, and the CLI says so on stderr.
-- The CLI exits `2` and writes nothing when a size is impossible, the net cannot be cut, or the printer PDF would need a page over `5080 mm` (`14,400 pt`) on a side. That check covers line topology, not whether a board of that caliper folds well.
-- A caliper outside `0.3` to `1.8 mm`, or a box with every size under `50 mm`, prints a unit warning on stderr and still exports. The caliper range comes from [`knowledge/caliper-allowance-and-substrate-anisotropy.md`](knowledge/caliper-allowance-and-substrate-anisotropy.md); the `50 mm` hint has no source.
+- The CLI exits `2` and writes no file when a size is impossible, the net cannot be cut, or the printer PDF would need a page over `5080 mm` (`14,400 pt`) on a side. That check covers line topology, not whether a board of that caliper folds well.
+- A caliper above `0` but outside `0.3` to `1.8 mm`, or a box under `50 mm` at its largest, still exports if it can be cut, with a unit warning on stderr. A caliper of `0` means no allowance and gives no warning. The caliper range comes from [`knowledge/caliper-allowance-and-substrate-anisotropy.md`](knowledge/caliper-allowance-and-substrate-anisotropy.md); the `50 mm` hint has no source.
 - Curved thermoformed plastic blisters or solid injection-molded parts belong in `design-os-3d-blender`, not thin-sheet folding CAD.
 
 ---

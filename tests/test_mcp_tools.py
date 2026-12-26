@@ -26,6 +26,8 @@ class McpTools(SkillFixture):
     def test_build_reports_sizes_that_look_like_a_unit_mistake(self):
         clean = self.service.call('origami_build', {'run_id': 'clean', 'spec': TUCK})
         self.assertEqual(clean['warnings'], [])
+        low = {'schema_version': 1, 'type': 'zero-glue-tray', 'parameters': {'height': 12}}
+        self.assertEqual(self.service.call('origami_build', {'run_id': 'low', 'spec': low})['warnings'], [])
         thick = self.service.call('origami_build', {'run_id': 'thick', 'spec': TUCK | {'parameters': {'thickness': 20}}})
         self.assertRegex(' '.join(thick['warnings']), 'thickness 20 mm is outside')
 

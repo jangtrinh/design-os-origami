@@ -5,7 +5,7 @@ from pathlib import Path
 from origami_cad.printer_paths import with_bleed
 
 PT_PER_MM = 72/25.4
-MAX_PAGE_PT = 14400  # ISO 32000-1, Annex C: maximum page side in default user space
+MAX_PAGE_MM = 5080  # 14,400 pt; ISO 32000-1, Annex C: maximum page side in default user space
 DEFAULT_SPOTS = {'cut': 'CutContour', 'crease': 'CreaseLine', 'perforation': 'Perforation',
                  'bleed': 'Bleed', 'glue': 'GlueArea'}
 RESERVED_COLORANTS = {'none', 'all', 'cyan', 'magenta', 'yellow', 'black'}
@@ -56,9 +56,9 @@ def export_printer_pdf(cp, output_path, bleed_mm=3.0, spot_names=None):
     x_shift, y_shift = (margin-min_x)*PT_PER_MM, (margin+legend+max_y)*PT_PER_MM
     if not all(math.isfinite(v) for v in (width*PT_PER_MM,height*PT_PER_MM,x_shift,y_shift)):
         raise ValueError('PDF page arithmetic overflow')
-    if max(width, height)*PT_PER_MM > MAX_PAGE_PT:
+    if max(width, height) > MAX_PAGE_MM:
         raise ValueError(f'this blank needs a PDF page of {math.ceil(width)} x {math.ceil(height)} mm and PDF stops at '
-                         f'{MAX_PAGE_PT/PT_PER_MM:.0f} mm per side; reduce the sizes, or use the presentation profile')
+                         f'{MAX_PAGE_MM} mm per side; reduce the sizes, or use the presentation profile')
     # Coordinates in points preserve a unit PDF CTM and an exact1pt stroke.
     content = ['1 w']
     for i, kind in enumerate(DEFAULT_SPOTS):

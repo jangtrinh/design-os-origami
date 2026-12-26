@@ -2,6 +2,7 @@
 import math
 
 # The boards knowledge/caliper-allowance-and-substrate-anisotropy.md covers. A scope, not a limit: warn, never refuse.
+# Between the two is neither too thick nor a likely unit mistake, so only the outer ends count.
 BOARD_CALIPERS_MM = {'cartonboard': (0.3, 0.81), 'micro-flute corrugated': (1.2, 1.8)}
 # No source gives a smallest box. This is a hint below every net in the library, whose smallest is 78 mm long.
 SMALL_BOX_MM = 50.0
@@ -35,9 +36,10 @@ def size_warnings(values):
     if caliper and not low <= caliper <= high:
         found.append(f'thickness {caliper:g} mm is outside the {low:g} to {high:g} mm board this tool documents; '
                      'check the unit (0.5 mm = 500 micron = about 20 pt) and cut a sample first')
-    largest = max((value for name, value in values.items() if name != 'thickness'), default=SMALL_BOX_MM)
+    largest = max((value * 2 if name == 'radius' else value for name, value in values.items() if name != 'thickness'),
+                  default=SMALL_BOX_MM)
     if largest < SMALL_BOX_MM:
-        found.append(f'the largest size is {largest:g} mm; sizes are in mm, so a box measured in cm needs numbers '
+        found.append(f'the box is {largest:g} mm at its largest; sizes are in mm, so a box measured in cm needs numbers '
                      '10 times larger, in inches 25.4 times')
     return found
 

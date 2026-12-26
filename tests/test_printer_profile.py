@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 from test_production_dieline_topology import MODELS
-from origami_cad.geometry import Point2D, CreaseType
+from origami_cad.geometry import OrigamiCreasePattern, Point2D, CreaseType
 from origami_cad.printer_profile_export import export_printer_pdf, export_printer_dxf, DEFAULT_SPOTS
 from origami_cad.printer_paths import printer_paths, bleed_outline, signed_area
 
@@ -73,6 +73,22 @@ class PrinterProfile(unittest.TestCase):
         self.assertEqual(len(text_y),5)
         self.assertLess(max(text_y),die_bottom)
         self.assertIn(b'h\nS',stream)
+
+    def test_page_of_exactly_the_pdf_limit_is_allowed(self):
+        # 5,080 mm is 14,400 pt; the page adds 5 mm on each side of the blank.
+        def blank(width):
+            cp = OrigamiCreasePattern(name='Sheet')
+            corners = [Point2D(0, 0), Point2D(width, 0), Point2D(width, 50), Point2D(0, 50)]
+            for a, b in zip(corners, corners[1:] + corners[:1]):
+                cp.add_crease(a, b, CreaseType.CUT)
+            return cp
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / 'sheet.pdf'
+            self.assertIn(b'/MediaBox [0 0 14400.00000000 ', export_printer_pdf(blank(5070), page, bleed_mm=0))
+            page.unlink()
+            with self.assertRaisesRegex(ValueError, '5081 x'):
+                export_printer_pdf(blank(5070.1), page, bleed_mm=0)
+            self.assertFalse(page.exists())
 
     def test_bleed_edges_are_parallel_outward_offsets(self):
         paths = printer_paths(self.cp)
