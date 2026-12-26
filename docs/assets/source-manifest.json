@@ -46,7 +46,7 @@
   "src/origami_cad/preview_witnesses.py": "8d948e99589a9f2ae5177c7fa6e2295cfaa3c38aa8944bb6362f5f3f46f3d44b",
   "src/origami_cad/printer_bleed.py": "83941acd95589270afd9fed3c6212c43721e9b62cbf2dd2a01ddd73c7a047fa6",
   "src/origami_cad/printer_paths.py": "834528db0cb32a63f0464bbfd9fae492308d67e5742105886df18ee685080baa",
-  "src/origami_cad/printer_profile_export.py": "04ba2301ff8c7a0cd7144404e313b3a66e67cceb87686f5acb88c9f360306ecf",
+  "src/origami_cad/printer_profile_export.py": "b76737ad5c0ef3b83613df0acfdcca57405ec424b4d49dcaf580121c749abf3a",
   "src/origami_cad/printer_r2000.py": "0c9b78e202bdd59524d8f2dbfd2ceb2208fac0d69f5ad7fddf1eb2cd93bd6994",
   "src/origami_cad/product_registry.py": "174684bc0f9a65ad6840c4245c1434708b3cc809c63c71a988d759b22b77a1ae",
   "src/origami_cad/specimen_bags.py": "e2b534064e45e6e467d46038abfa517b20a11d55ee972e1770a2e0692e4feec4",

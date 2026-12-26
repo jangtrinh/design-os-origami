@@ -93,6 +93,15 @@ class TestCLIRefusesWhatCannotBeCut(unittest.TestCase):
         for model, size in (('tuck-box', '1e160'), ('rigid-2piece-box', '1e308')):
             self.assert_refused('generate', '--type', model, '--width', size, says='too large or too small to draw')
 
+    def test_blank_wider_than_a_pdf_page_can_be_is_refused(self):
+        # PDF stops at 14,400 pt, 5,080 mm, on each side.
+        big = ('generate', '--type', 'fefco-0201', '--depth', '1100', '--height', '900', '--thickness', '1.5')
+        self.assert_refused(*big, '--width', '1500', '--profile', 'printer', says=r'PDF page .*5\d{3} x .*5080 mm')
+        code, out, _ = run_cli(*big, '--width', '1300', '--profile', 'printer', '--output-dir', self.out)
+        self.assertEqual((code, len(self.written())), (0, 2), out)
+        code, _, _ = run_cli(*big, '--width', '1500', '--output-dir', self.out / 'screen')
+        self.assertEqual(code, 0, 'the presentation profile has no page')
+
     def test_board_thicker_than_the_box_is_refused_as_a_unit_mistake(self):
         self.assert_refused('generate', '--type', 'tuck-box', '--thickness', '500', says='thickness .*500.*depth .*50')
 
