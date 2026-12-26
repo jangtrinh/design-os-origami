@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 
@@ -16,6 +17,8 @@ from origami_cad.packaging_constraints import validate_sizes
 from origami_cad.product_registry import product_blanks
 from origami_cad.specimen_catalog import SPECIMEN_MAP, all_specimens, build_specimen
 from origami_cad.viewer_html import generate_viewer_html
+
+LATEST_MANIFEST = "studio_manifest.json"  # always the last blank written; every blank also keeps its own
 
 
 def _add_export_options(subparser):
@@ -145,7 +148,7 @@ def _publish(blanks, args, out_dir):
         replaced = []
         for path in sorted(Path(stage).iterdir()):
             target = out_dir / path.name
-            if target.is_file() and target.read_bytes() != path.read_bytes():
+            if path.name != LATEST_MANIFEST and target.is_file() and target.read_bytes() != path.read_bytes():
                 replaced.append(str(target))
             os.replace(path, target)
     if replaced:
@@ -184,7 +187,9 @@ def _export_blank(cp, args, stage, out_dir):
             cp, str(stage / obj), fold_t=1.0,
             substrate=getattr(args, "substrate", None),
             allowance_mode=getattr(args, "allowance_mode", None),
+            manifest_path=stage / f"{cp.name}_studio_manifest.json",
         )
+        shutil.copyfile(stage / f"{cp.name}_studio_manifest.json", stage / LATEST_MANIFEST)
         report.append(f"    - Studio 3D OBJ:   {out_dir / obj}")
     return report
 

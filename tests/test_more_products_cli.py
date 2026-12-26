@@ -1,6 +1,7 @@
 """Every new product exports the actual source blanks through both CLI profiles."""
 import contextlib
 import io
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -8,6 +9,8 @@ import sys
 import tempfile
 import unittest
 from unittest import mock
+
+from origami_cad.studio_export import compute_obj_vertex_sha256
 
 
 def run_cli(*argv):
@@ -157,6 +160,19 @@ class TestCLINamesAndWarnings(unittest.TestCase):
                 self.assertEqual(code, 0)
                 self.assertRegex(err, f'warning: --{flag} has no effect on {model}.*{used}')
                 self.assertEqual(run_cli('generate', '--type', model, '--output-dir', out)[2], '')
+
+    def test_two_piece_studio_export_keeps_a_manifest_for_each_piece(self):
+        for model in ('rigid-2piece-box', 'sleeve-tray'):
+            with self.subTest(model=model), tempfile.TemporaryDirectory() as out:
+                code, _, err = run_cli('generate', '--type', model, '--thickness', '1.5', '--studio-obj', '--output-dir', out)
+                self.assertEqual((code, err), (0, ''))
+                objects = sorted(Path(out).glob('*_studio.obj'))
+                self.assertEqual(len(objects), 2)
+                for obj in objects:
+                    manifest = json.loads(obj.with_name(obj.stem + '_manifest.json').read_text())
+                    self.assertEqual(manifest['obj_file'], obj.name)
+                    self.assertEqual(manifest['mesh_vertex_sha256'], compute_obj_vertex_sha256(obj.read_text()))
+                self.assertTrue((Path(out) / 'studio_manifest.json').is_file())
 
 
 if __name__ == '__main__':
