@@ -37,7 +37,8 @@ class TestPublicProducts(unittest.TestCase):
         self.assertTrue((root/'README.md').read_text().startswith('# '+heading+'\n'))
         site=(root/'docs/index.html').read_text()
         h1=re.search(r'<h1 id="proposition">(.*?)</h1>',site,re.S).group(1)
-        self.assertEqual(re.sub(r'<[^>]+>','',h1),heading)
+        visible=re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',h1)).strip()
+        self.assertEqual(visible, f'DESIGN:OS Origami: {heading}')
         expected={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((root/'src/origami_cad').glob('*.py'))}
         self.assertEqual(json.loads((root/'docs/assets/source-manifest.json').read_text()),expected)
 

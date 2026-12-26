@@ -3,28 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DESIGN:OS Origami — Parametric packaging dielines and fold previews</title>
-  <meta name="description" content="DESIGN:OS Origami generates 15 parametric packaging products (17 blanks), 102 clean-room specimens (Series I &amp; II), five-spot printer PDF/DXF exchange files, Dual-Mode CAD/Studio 3D previews, and an optional Blender 5.2+ 7-substrate Studio bridge from pure Python stdlib.">
+  <title>DESIGN:OS Origami: dielines and 3D previews</title>
+  <meta name="description" content="DESIGN:OS Origami is free and source-available (PolyForm Shield). It makes 17 packaging blanks, 102 specimens, five-spot printer files, and 3D fold previews.">
   <meta name="theme-color" content="#09090b">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://jangtrinh.github.io/design-os-origami/">
+  <link rel="alternate" hreflang="en" href="https://jangtrinh.github.io/design-os-origami/">
+  <link rel="alternate" hreflang="vi" href="https://jangtrinh.github.io/design-os-origami/vi/">
+  <link rel="alternate" hreflang="x-default" href="https://jangtrinh.github.io/design-os-origami/">
   <link rel="alternate" type="text/plain" href="https://jangtrinh.github.io/design-os-origami/llms.txt" title="LLM documentation">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="vi_VN">
   <meta property="og:site_name" content="DESIGN:OS Origami">
-  <meta property="og:title" content="DESIGN:OS Origami — 17 blanks. 17 with 3D.">
-  <meta property="og:description" content="DESIGN:OS Origami generates 15 parametric packaging products (17 blanks), 102 clean-room specimens (Series I &amp; II), five-spot printer PDF/DXF exchange files, Dual-Mode CAD/Studio 3D previews, and an optional Blender 5.2+ 7-substrate Studio bridge from pure Python stdlib.">
+  <meta property="og:title" content="DESIGN:OS Origami: 17 blanks. 17 with 3D.">
+  <meta property="og:description" content="DESIGN:OS Origami is free and source-available (PolyForm Shield). It makes 17 packaging blanks, 102 specimens, five-spot printer files, and 3D fold previews.">
   <meta property="og:url" content="https://jangtrinh.github.io/design-os-origami/">
   <meta property="og:image" content="https://jangtrinh.github.io/design-os-origami/images/cover.png">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="900">
   <meta property="og:image:alt" content="Unified Dieline and Lit 3D Carton technical showcase for DESIGN:OS Origami">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="DESIGN:OS Origami — 17 blanks. 17 with 3D.">
-  <meta name="twitter:description" content="DESIGN:OS Origami generates 15 parametric packaging products (17 blanks), 102 clean-room specimens (Series I &amp; II), five-spot printer PDF/DXF exchange files, Dual-Mode CAD/Studio 3D previews, and an optional Blender 5.2+ 7-substrate Studio bridge from pure Python stdlib.">
+  <meta name="twitter:title" content="DESIGN:OS Origami: 17 blanks. 17 with 3D.">
+  <meta name="twitter:description" content="DESIGN:OS Origami is free and source-available (PolyForm Shield). It makes 17 packaging blanks, 102 specimens, five-spot printer files, and 3D fold previews.">
   <meta name="twitter:image" content="https://jangtrinh.github.io/design-os-origami/images/cover.png">
   <meta name="twitter:image:alt" content="Unified Dieline and Lit 3D Carton technical showcase for DESIGN:OS Origami">
   <script type="application/ld+json">
@@ -40,6 +45,8 @@
       "programmingLanguage": "Python",
       "runtimePlatform": "Python >=3.10",
       "license": "https://polyformproject.org/licenses/shield/1.0.0",
+      "dateModified": "2026-12-11",
+      "isAccessibleForFree": true,
       "author": {
         "@type": "Person",
         "name": "jangtrinh",
@@ -47,8 +54,37 @@
       }
     },
     {
+      "@type": "WebPage",
+      "@id": "https://jangtrinh.github.io/design-os-origami/#webpage",
+      "url": "https://jangtrinh.github.io/design-os-origami/",
+      "name": "DESIGN:OS Origami: dielines and 3D previews",
+      "inLanguage": "en",
+      "dateModified": "2026-12-11",
+      "isAccessibleForFree": true,
+      "description": "DESIGN:OS Origami is free and source-available (PolyForm Shield). It makes 17 packaging blanks, 102 specimens, five-spot printer files, and 3D fold previews."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DESIGN:OS Origami",
+          "item": "https://jangtrinh.github.io/design-os-origami/"
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is DESIGN:OS Origami free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. DESIGN:OS Origami is free to use and modify, including commercial projects. Nothing on this page is for sale. Original repository work is source-available (PolyForm Shield 1.0.0); you may not resell it or ship a competing product. Third-party works keep their own licences."
+          }
+        },
         {
           "@type": "Question",
           "name": "What does DESIGN:OS Origami generate?",
@@ -122,6 +158,7 @@
       <a class="nav-pill" href="#printer">Printer</a>
       <a class="nav-pill" href="#showreel">Showreel</a>
       <a class="nav-pill" href="#quickstart">Quickstart</a>
+      <a class="nav-pill" href="vi/">Tiếng Việt</a>
       <a class="nav-pill" href="https://design-os-origami-web.vercel.app/blank/tuck-box">
         <span>Web Studio</span>
         <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
@@ -152,11 +189,11 @@
           <span class="eyebrow-tick" aria-hidden="true"></span>
           <span>0,0 · K=0.33 · 0.45t · PARAMETRIC CAD</span>
         </p>
-        <h1 id="proposition"><span>17 blanks.</span> <span>17 with 3D.</span></h1>
+        <h1 id="proposition"><span class="h1-name">DESIGN:OS Origami:</span> <span>17 blanks.</span> <span>17 with 3D.</span></h1>
       </div>
 
       <div class="hero-bar">
-        <p class="hero-lede">15 products (17 blanks) and 102 specimens with 5-spot PDFs, 3D fold previews, and Blender 5.2+ Studio export.</p>
+        <p class="hero-lede">DESIGN:OS Origami is free. It generates 15 products (17 blanks) and 102 specimens, with five-spot PDFs, 3D fold previews, and an optional Blender 5.2+ Studio export.</p>
         <p class="badges">
           <img src="https://img.shields.io/badge/licence-PolyForm_Shield_1.0.0-202020?style=for-the-badge&amp;labelColor=09090b" alt="Licence: PolyForm Shield 1.0.0" height="28" onerror="this.onerror=null;this.hidden=true">
           <img src="https://img.shields.io/badge/stdlib-pure_Python_%E2%89%A53.10-202020?style=for-the-badge&amp;labelColor=09090b" alt="Pure Python 3.10+ stdlib" height="28" onerror="this.onerror=null;this.hidden=true">
@@ -222,9 +259,9 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">Single planar truth</p>
-          <h2 id="blank-title">The blank is the common source.</h2>
+          <h2 id="blank-title">What is DESIGN:OS Origami?</h2>
         </div>
-        <p>A dieline, a printer exchange sheet and a 3D folding view need to describe the exact same planar geometry. Start with one closed contour and trace its paths through every output.</p>
+        <p>DESIGN:OS Origami keeps one blank as the common source. A dieline, a printer exchange sheet and a 3D folding view describe the exact same planar geometry. Start with one closed contour and trace its paths through every output.</p>
       </div>
       <div class="register">
         <div class="register-row">
@@ -251,7 +288,7 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">4 packaging families</p>
-          <h2 id="models-title">4 families + origami math.<br>15 products. 17 blanks.</h2>
+          <h2 id="models-title">What does DESIGN:OS Origami generate?</h2>
         </div>
         <p>Inspect one curated dieline plate from each packaging family, filter all 17 live CAD generators in the hairline index below, and separate working generators from research patterns.</p>
       </div>
@@ -629,7 +666,7 @@
         </figure>
         <div class="printer-copy">
           <p class="eyebrow">Prepress exchange</p>
-          <h2 id="printer-title">A handoff with named paths.</h2>
+          <h2 id="printer-title">How does the printer handoff work?</h2>
           <p>Export a printer profile with five named spots, 1 pt PDF strokes, a legend and 3 mm default bleed.</p>
           <dl class="spots">
             <div><dt>CutContour</dt><dd>Cut contour</dd></div>
@@ -659,7 +696,7 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">Interactive workbench</p>
-          <h2 id="preview-title">From flat paths<br>to moving panels.</h2>
+          <h2 id="preview-title">How does the 3D fold preview work?</h2>
         </div>
         <p>Inspect source-derived rigid-panel motion across all 17 blanks. Toggle between 2D RIP RGB or contrast backing, switch CAD vs Studio Material presets (FBB, Kraft, Spot-UV, Greyboard), or upload artwork UV.</p>
       </div>
@@ -687,7 +724,7 @@
         </figure>
         <div class="showreel-copy">
           <p class="eyebrow">Motion showreel</p>
-          <h2 id="showreel-title">15-Second Motion Showreel.<br>Deterministic 120 BPM playback.</h2>
+          <h2 id="showreel-title">What does the 15-second showreel show?</h2>
           <p>Built from the repo’s own dieline renders and fold keyframes at 120 BPM and 60fps 3x tmix. Play the motion loop inline, open the deterministic <code>window.seek(t)</code> Interactive Film HTML player, or download the 1080p60 MP4 master.</p>
           <nav class="actions" aria-label="Showreel links">
             <button id="showreel-toggle" type="button" class="btn btn-accent" aria-pressed="false">
@@ -712,7 +749,7 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">Honest trade-offs</p>
-          <h2 id="comparison-title">Choose the workflow<br>for the job.</h2>
+          <h2 id="comparison-title">How does DESIGN:OS Origami fit the job?</h2>
         </div>
         <p>A parameter-driven blank makes regeneration explicit. Drawing, recipient qualification and physical sampling still keep their own roles.</p>
       </div>
@@ -759,10 +796,17 @@
       <div class="faq-layout">
         <div class="faq-intro">
           <p class="eyebrow">Frequently asked</p>
-          <h2 id="faq-title">Before you<br>cut or fold.</h2>
-          <p>Exact file formats, continuity gates, allowance math, and polyform licensing.</p>
+          <h2 id="faq-title">Is DESIGN:OS Origami free?</h2>
+          <p>Yes. The answers below also cover file formats, continuity gates, allowance math, and the PolyForm Shield licence.</p>
         </div>
         <div class="faq-list">
+          <details id="faq-free" open>
+            <summary>
+              <span>Is DESIGN:OS Origami free?</span>
+              <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+            </summary>
+            <p>Yes. DESIGN:OS Origami is free to use and modify, including commercial projects. Nothing on this page is for sale. Original repository work is source-available (PolyForm Shield 1.0.0); you may not resell it or ship a competing product. Third-party works keep their own licences.</p>
+          </details>
           <details id="faq-1">
             <summary>
               <span>What does DESIGN:OS Origami generate?</span>
@@ -813,7 +857,7 @@
     <section class="section quickstart" id="quickstart" aria-labelledby="quickstart-title">
       <div class="quickstart-head">
         <p class="eyebrow">Pure-stdlib runtime</p>
-        <h2 id="quickstart-title">Generate your first blank.</h2>
+        <h2 id="quickstart-title">How do you generate the first blank?</h2>
         <p>From the repository checkout, with Python ≥3.10 and zero third-party packages (<code>dependencies = []</code>, <code>python3 -P -B</code>). Run unit tests, generate presentation and five-spot printer exports, inspect any of the 102 specimens, or run the 13-check skill pipeline.</p>
       </div>
       <div class="quickstart-grid">
@@ -858,7 +902,7 @@ output/TuckBox_80x50x120_viewer.html</code></pre>
     <section class="section" id="limits" aria-labelledby="limits-title">
       <div class="limits">
         <p class="eyebrow">Verification boundary</p>
-        <h2 id="limits-title">What is NOT verified</h2>
+        <h2 id="limits-title">What is not verified?</h2>
         <ul>
           <li>Recipient RIP/CAD import and prepress acceptance are not verified (<code>recipient import unverified</code>).</li>
           <li>Physical fold/fit, material springback, grain, tooling and manufacturing tolerances are not verified (<code>physical fold/fit unverified</code>).</li>
@@ -914,7 +958,7 @@ output/TuckBox_80x50x120_viewer.html</code></pre>
     <!-- BAND 10B: 13-ENGINE DESIGN:OS DIRECTORY -->
     <section class="section ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
       <p class="eyebrow">DESIGN:OS ecosystem</p>
-      <h2 id="ecosystem-title">13 source-available engines in DESIGN:OS</h2>
+      <h2 id="ecosystem-title">Where does DESIGN:OS Origami sit in DESIGN:OS?</h2>
       <p><code>design-os-origami</code> is one of the 13 source-available engines built on the shared DESIGN:OS standard.</p>
       <div class="link-list">
         <a class="ds-icon-row eco-lead" href="https://jangtrinh.github.io/design-os/">
@@ -1002,6 +1046,9 @@ output/TuckBox_80x50x120_viewer.html</code></pre>
   <footer class="wrap">
     <span>Built by <a href="https://www.jang.work/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=design-os-origami">Jang Trịnh</a> · DESIGN:OS Origami CAD</span>
     <nav class="footer-nav" aria-label="Footer">
+      <a href="vi/">
+        <span>Tiếng Việt</span>
+      </a>
       <a href="https://github.com/jangtrinh/design-os-origami">
         <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
         <span>GitHub</span>
