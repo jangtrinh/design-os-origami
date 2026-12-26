@@ -216,7 +216,7 @@ Browse [`docs/cookbook.md`](docs/cookbook.md) for copy-paste recipes, or run the
 ### It's working if...
 
 - `python3 -B scripts/self_check.py` exits `0`.
-- `PYTHONPATH=.:src:tests python3 -P -B -m unittest discover -s tests` passes (`382` tests OK; 1 skips without `ezdxf`, 5 more without the optional look browser cache).
+- `PYTHONPATH=.:src:tests python3 -P -B -m unittest discover -s tests` passes (`386` tests OK; 1 skips without `ezdxf`, 5 more without the optional look browser cache).
 - `python3 -B scripts/skill_contract.py --check && python3 -B scripts/sync_host_bundles.py --check` exit `0`.
 - `python3 -B scripts/studio_bridge/sanitize_delivery_assets.py --verify docs/` exits `0` (`235` files).
 - `python3 -B scripts/build_public_snapshot.py --output-dir /tmp/origami-snapshot-check` exits `0` (`527` files, `0` leaks, `0` broken local references).

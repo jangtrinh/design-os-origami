@@ -2,18 +2,16 @@
 
 import argparse
 import json
-import os
 from pathlib import Path
 import shutil
 import sys
 import tempfile
 
 from origami_cad.artifact_topology import require_cuttable
-from origami_cad.dieline_export import export_dxf, export_svg
+from origami_cad.dieline_export import export_dxf, export_svg, move_set
 from origami_cad.figurative import generate_deer_bird_base
 from origami_cad.geometry_allowance import ALLOWANCE_MODES, requested_allowance_mode
 from origami_cad.packaging import generate_miura_ori_sleeve
-from origami_cad.packaging_constraints import validate_sizes
 from origami_cad.product_registry import product_blanks
 from origami_cad.specimen_catalog import SPECIMEN_MAP, all_specimens, build_specimen
 from origami_cad.viewer_html import generate_viewer_html
@@ -85,9 +83,7 @@ def _drawn_blanks(args):
     if getattr(args, "command", "generate") == "specimen":
         return (build_specimen(args.slug),)
     if args.type == "deer-base":
-        size = args.width if args.width is not None else 200.0
-        validate_sizes({"width": size})
-        return (generate_deer_bird_base(size=size),)
+        return (generate_deer_bird_base(size=args.width if args.width is not None else 200.0),)
     if args.type == "miura-ori":
         return (generate_miura_ori_sleeve(),)
     width = 50.0 if args.type == "diamond-box" and args.width is None else args.width
@@ -108,10 +104,13 @@ def _note_unmoved_net(args, blanks):
     """A net without a bend-allowance term is the same in every mode; say so instead of implying a change."""
     if args.allowance_mode == ALLOWANCE_MODES[0]:
         return
-    default = generate_blanks(argparse.Namespace(**{**vars(args), "allowance_mode": ALLOWANCE_MODES[0]}))
+    try:
+        default = generate_blanks(argparse.Namespace(**{**vars(args), "allowance_mode": ALLOWANCE_MODES[0]}))
+    except ValueError:  # legal only in the requested mode, so the mode did change it
+        return
     if [cp.creases for cp in blanks] == [cp.creases for cp in default]:
         print(f"note: --allowance-mode {args.allowance_mode} does not change this net; "
-              f"{blanks[0].name} has no bend-allowance term at this caliper", file=sys.stderr)
+              f"{', '.join(cp.name for cp in blanks)} has no bend-allowance term at this caliper", file=sys.stderr)
 
 
 def main():
@@ -145,12 +144,7 @@ def _publish(blanks, args, out_dir):
     out_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".origami-cad-", dir=out_dir) as stage:
         report = [line for cp in blanks for line in _export_blank(cp, args, Path(stage), out_dir)]
-        replaced = []
-        for path in sorted(Path(stage).iterdir()):
-            target = out_dir / path.name
-            if path.name != LATEST_MANIFEST and target.is_file() and target.read_bytes() != path.read_bytes():
-                replaced.append(str(target))
-            os.replace(path, target)
+        replaced = [str(path) for path in move_set(Path(stage), out_dir) if path.name != LATEST_MANIFEST]
     if replaced:
         print(f"warning: replaced {len(replaced)} file(s) that held a different result: {', '.join(replaced)}", file=sys.stderr)
     return report

@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from unittest import mock
 
+from origami_cad.product_registry import product_blanks
 from origami_cad.studio_export import compute_obj_vertex_sha256
 
 
@@ -109,6 +110,28 @@ class TestCLIRefusesWhatCannotBeCut(unittest.TestCase):
         self.assertIn(str(self.out), err)
         self.assertEqual(self.out.read_text(), 'not a directory')
 
+    def test_blocked_target_leaves_the_previous_set_untouched(self):
+        run = ('generate', '--type', 'tuck-box', '--output-dir', self.out)
+        run_cli(*run)
+        svg, dxf = self.out / 'TuckBox_80x50x120.svg', self.out / 'TuckBox_80x50x120.dxf'
+        svg.unlink()
+        svg.mkdir()
+        before = dxf.read_bytes()
+        code, _, err = run_cli(*run, '--thickness', '1.5')
+        self.assertEqual(code, 2)
+        self.assertIn(str(svg), err)
+        self.assertEqual(dxf.read_bytes(), before, 'a new DXF must not sit beside an old drawing')
+
+    def test_link_in_the_output_directory_is_replaced_not_followed(self):
+        self.out.mkdir()
+        kept = self.out.parent / 'kept.svg'
+        kept.write_text('approved')
+        (self.out / 'TuckBox_80x50x120.svg').symlink_to(kept)
+        code, _, err = run_cli('generate', '--type', 'tuck-box', '--output-dir', self.out)
+        self.assertEqual(code, 0)
+        self.assertRegex(err, r'warning: replaced 1 .*TuckBox_80x50x120\.svg')
+        self.assertEqual(kept.read_text(), 'approved')
+
     def test_zero_caliper_and_open_research_patterns_still_export(self):
         for argv, files in ((('--type', 'tuck-box', '--thickness', '0'), 3), (('--type', 'miura-ori'), 3), (('--type', 'deer-base'), 3)):
             with self.subTest(argv=argv):
@@ -134,14 +157,16 @@ class TestCLINamesAndWarnings(unittest.TestCase):
                          {'TuckBox_80x50x120.svg', 'TuckBox_80.4x50x120.svg', 'TuckBox_80.9x50x120.svg'})
 
     def test_every_generator_keeps_the_fraction_in_its_name(self):
+        from origami_cad.cli_contract import model_parameters
         from origami_cad.figurative import generate_deer_bird_base
-        from origami_cad.product_registry import PRODUCTS, product_blanks
+        from origami_cad.product_registry import PRODUCTS
         whole, part = dict(width=200, depth=150, height=60, radius=40), dict(width=200.25, depth=150.5, height=60.75, radius=40.5)
         for slug, _, _ in PRODUCTS:
             with self.subTest(slug=slug):
+                used = [str(part[size]) for size in model_parameters()[slug] if size != 'thickness']
                 for a, b in zip(product_blanks(slug, **whole), product_blanks(slug, **part)):
                     self.assertNotIn('.', a.name)
-                    self.assertIn('60.75' if slug != 'origami-envelope' else '200.25', b.name)
+                    self.assertEqual([size for size in used if size not in b.name], [])
         self.assertEqual(generate_deer_bird_base(200.5).name, 'DeerBirdBase_200.5')
 
     def test_replacing_a_different_file_is_reported(self):
@@ -172,7 +197,8 @@ class TestCLINamesAndWarnings(unittest.TestCase):
                     manifest = json.loads(obj.with_name(obj.stem + '_manifest.json').read_text())
                     self.assertEqual(manifest['obj_file'], obj.name)
                     self.assertEqual(manifest['mesh_vertex_sha256'], compute_obj_vertex_sha256(obj.read_text()))
-                self.assertTrue((Path(out) / 'studio_manifest.json').is_file())
+                latest = json.loads((Path(out) / 'studio_manifest.json').read_text())
+                self.assertEqual(latest['blank_name'], product_blanks(model)[-1].name)
 
 
 if __name__ == '__main__':

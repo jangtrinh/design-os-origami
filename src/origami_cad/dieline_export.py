@@ -1,5 +1,7 @@
 """Experimental packaging dieline SVG and DXF interchange exporters."""
 
+import errno
+import os
 from pathlib import Path
 from typing import Dict
 from origami_cad.geometry import OrigamiCreasePattern, CreaseType
@@ -161,3 +163,19 @@ def export_dxf(cp: OrigamiCreasePattern, output_path: str) -> str:
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     Path(output_path).write_text(content, encoding="utf-8")
     return content
+
+
+def move_set(stage, out_dir):
+    """Move finished files into out_dir together; returns the targets whose previous content differed.
+
+    Every target is examined before the first move, so a blocked one cannot leave old and new files mixed.
+    """
+    moves, replaced = [(path, out_dir / path.name) for path in sorted(stage.iterdir())], []
+    for path, target in moves:
+        if target.is_dir():
+            raise OSError(errno.EISDIR, f"{target} is a directory")
+        if target.is_symlink() or (target.is_file() and target.read_bytes() != path.read_bytes()):
+            replaced.append(target)
+    for path, target in moves:
+        os.replace(path, target)
+    return replaced
