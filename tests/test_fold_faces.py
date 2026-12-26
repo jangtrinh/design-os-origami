@@ -3,12 +3,14 @@ import copy
 import inspect
 import json
 import unittest
+from unittest import mock
 
-from origami_cad import packaging
+from origami_cad import fold_faces, fold_graph, packaging
 from origami_cad.geometry import CreaseType, Point2D
 from origami_cad.fold_faces import build_fold_model, _extract_fold_model
 from dieline_topology import cut_loops, on_segment
 from origami_cad.printer_paths import signed_area
+from origami_cad.specimen_catalog import build_specimen
 from test_production_dieline_topology import MODELS, VARIANTS, rectangle
 
 
@@ -124,6 +126,25 @@ class FoldFaces(unittest.TestCase):
         axes = {frozenset(map(tuple, h['axis'])) for h in model['hinges']}
         for fold in model['non_tree_folds']:
             self.assertNotIn(frozenset(map(tuple, fold['axis'])), axes)
+
+    def test_root_and_tree_do_not_depend_on_how_python_rounds_a_sum(self):
+        # Python 3.12 made sum() of floats more exact. Panels of equal area then tied differently on 3.10 and 3.11.
+        def running_total(values, start=0):
+            for value in values:
+                start = start + value
+            return start
+
+        def tree(cp):
+            model = _extract_fold_model(cp)
+            return model['root'], [(h['parent'], h['child']) for h in model['hinges']]
+        nets = [packaging.generate_diamond_faceted_box(), packaging.generate_tuck_123_bottom(),
+                *map(build_specimen, ('triangle-bag', 'polygonal-box', 'v-closure-box'))]
+        for cp in nets:
+            with self.subTest(net=cp.name):
+                expected = tree(cp)
+                with mock.patch.object(fold_graph, 'sum', running_total, create=True), \
+                        mock.patch.object(fold_faces, 'sum', running_total, create=True):
+                    self.assertEqual(tree(cp), expected)
 
 
 if __name__ == '__main__':

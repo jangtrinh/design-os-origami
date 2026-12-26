@@ -13,7 +13,7 @@
   "src/origami_cad/fold_continuity.py": "14070179e5c58c56770c03fea4ce02b51a3fef4c5c54afce628099bcb14ee3be",
   "src/origami_cad/fold_coordinated.py": "9dd3d81d9229897a8397438f49f014ebd427f6c617f3b0c3bd5af9c97460259b",
   "src/origami_cad/fold_faces.py": "b3c58dc374cffbd558a6bed114f9cd877dc789e4603e50aa1dd78ddde9771eeb",
-  "src/origami_cad/fold_graph.py": "91659c59dc1b346e6448f4d90686f653b189b2ea12a7d22e76ecdfa2d908201e",
+  "src/origami_cad/fold_graph.py": "4c44bcc00a060dfbce3529a655824e91016a7454969508829b84fe7ec2ba951d",
   "src/origami_cad/fold_kinematics.py": "ca646784f93f5a422f7554b9654bf3aed9bc134fcf6659cf5673cd1d62d3f5d0",
   "src/origami_cad/geometry.py": "81885ead67ed8d93c79d88cd9a2450f5f5922cd45eb78f9e77bebada0792f460",
   "src/origami_cad/geometry_allowance.py": "0e7bda3f0c3ea9c99bde22190b048601996d21d78567aec05bd242f785ad31ea",

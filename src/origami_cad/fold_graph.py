@@ -7,8 +7,9 @@ FOLDS = {'CREASE', 'VALLEY', 'MOUNTAIN'}
 
 
 def area(ring):
-    return sum(a[0]*b[1] - b[0]*a[1]
-               for a, b in zip(ring, ring[1:] + ring[:1])) / 2
+    # fsum: a tie between equal panels picks the root face, so the last bit must not depend on the Python version.
+    return math.fsum(a[0]*b[1] - b[0]*a[1]
+                     for a, b in zip(ring, ring[1:] + ring[:1])) / 2
 
 
 def contains(point, ring):
