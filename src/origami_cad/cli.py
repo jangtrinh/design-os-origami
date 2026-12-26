@@ -3,9 +3,11 @@
 import argparse
 import json
 from pathlib import Path
+import sys
 
 from origami_cad.dieline_export import export_dxf, export_svg
 from origami_cad.figurative import generate_deer_bird_base
+from origami_cad.geometry_allowance import ALLOWANCE_MODES, requested_allowance_mode
 from origami_cad.packaging import generate_miura_ori_sleeve
 from origami_cad.product_registry import product_blanks
 from origami_cad.specimen_catalog import SPECIMEN_MAP, all_specimens, build_specimen
@@ -15,8 +17,8 @@ from origami_cad.viewer_html import generate_viewer_html
 def _add_export_options(subparser):
     subparser.add_argument(
         "--allowance-mode",
-        choices=["heuristic_045t", "neutral_axis_arc"],
-        default="heuristic_045t",
+        choices=list(ALLOWANCE_MODES),
+        default=ALLOWANCE_MODES[0],
         help="Bend allowance formula mode",
     )
     subparser.add_argument("--substrate", type=str, default=None, help="Optional substrate metadata label")
@@ -63,25 +65,37 @@ def create_parser():
 
 def generate_blanks(args):
     """One reusable dispatch boundary; preserves the original CLI defaults."""
-    if getattr(args, "command", "generate") == "specimen":
-        blanks = (build_specimen(args.slug),)
-    elif args.type == "deer-base":
-        blanks = (generate_deer_bird_base(size=args.width if args.width is not None else 200.0),)
-    elif args.type == "miura-ori":
-        blanks = (generate_miura_ori_sleeve(),)
-    else:
-        width = 50.0 if args.type == "diamond-box" and args.width is None else args.width
-        blanks = product_blanks(
-            args.type, width=width, depth=args.depth, height=args.height,
-            radius=args.radius, thickness=args.thickness,
-        )
-    allowance_mode = getattr(args, "allowance_mode", "heuristic_045t")
+    with requested_allowance_mode(getattr(args, "allowance_mode", ALLOWANCE_MODES[0])):
+        blanks = _drawn_blanks(args)
     substrate = getattr(args, "substrate", None)
-    for cp in blanks:
-        cp.allowance_mode = allowance_mode
-        if substrate is not None:
+    if substrate is not None:
+        for cp in blanks:
             cp.substrate = substrate
     return blanks
+
+
+def _drawn_blanks(args):
+    if getattr(args, "command", "generate") == "specimen":
+        return (build_specimen(args.slug),)
+    if args.type == "deer-base":
+        return (generate_deer_bird_base(size=args.width if args.width is not None else 200.0),)
+    if args.type == "miura-ori":
+        return (generate_miura_ori_sleeve(),)
+    width = 50.0 if args.type == "diamond-box" and args.width is None else args.width
+    return product_blanks(
+        args.type, width=width, depth=args.depth, height=args.height,
+        radius=args.radius, thickness=args.thickness,
+    )
+
+
+def _note_unmoved_net(args, blanks):
+    """A net without a bend-allowance term is the same in every mode; say so instead of implying a change."""
+    if args.allowance_mode == ALLOWANCE_MODES[0]:
+        return
+    default = generate_blanks(argparse.Namespace(**{**vars(args), "allowance_mode": ALLOWANCE_MODES[0]}))
+    if [cp.creases for cp in blanks] == [cp.creases for cp in default]:
+        print(f"note: --allowance-mode {args.allowance_mode} does not change this net; "
+              f"{blanks[0].name} has no bend-allowance term at this caliper", file=sys.stderr)
 
 
 def main():
@@ -98,6 +112,7 @@ def main():
         blanks = generate_blanks(args)
     except ValueError as error:
         parser.error(str(error))
+    _note_unmoved_net(args, blanks)
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     for cp in blanks:

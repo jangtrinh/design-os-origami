@@ -1,6 +1,7 @@
 """Series II Folding Box specimens (items 1-14): clean-room parametric dielines."""
 import math
 from origami_cad.geometry import CreaseType, OrigamiCreasePattern, Point2D
+from origami_cad.geometry_allowance import panel_allowance
 from origami_cad.packaging_hex_petal import generate_hexagonal_petal_box
 from origami_cad.specimen_builders import make_prism_strip, make_tray_shell
 from origami_cad.specimen_primitives import _add_glue_flap, _frames, _num, _tf, _tr, build_assembled, hole_oval, tri_iso
@@ -31,7 +32,7 @@ def generate_purse_box(thickness: float = 0.45) -> OrigamiCreasePattern:
     st = (tp / h) / math.tan(math.pi / 3.0)
     turn = math.degrees(math.acos(max(-1.0, min(1.0, (1.0 - st * st) * math.cos(2.0 * math.pi / 3.0) + st * st))))
     alpha = math.degrees(math.asin(max(-0.95, min(0.95, st))))
-    ws = [w + (turn / 180.0) * (0.9 * cal)] * 3
+    ws = [w + panel_allowance(cal, turn)] * 3
     frs, slot = _frames(ws, h, tp), min(2.0 * cal + 1.0, min(ws) * 0.14)
     pieces, hinges, angles, creases, cuts, glues = {}, [], {}, {}, [], []
     _add_glue_flap(pieces, hinges, angles, glues, frs[0], h, tp, gw, turn)

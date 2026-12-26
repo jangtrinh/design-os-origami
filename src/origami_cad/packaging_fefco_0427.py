@@ -38,7 +38,7 @@ def generate_fefco_0427(
         raise ValueError("roll clearance and lock tab depth must be positive")
     cp = OrigamiCreasePattern(name=f"FEFCO0427_{int(width)}x{int(depth)}x{int(height)}",
                               thickness_mm=thickness)
-    allowance = cp.calculate_score_allowance(90.0)
+    allowance = cp.compute_crease_allowance(90.0)
     length, breadth, h = width + allowance, depth + allowance, float(height)
     strip = 2.0 * thickness + roll_clearance
     if h <= strip:

@@ -2,6 +2,7 @@
 import math
 from typing import List, Optional, Tuple
 from origami_cad.geometry import CreaseType, OrigamiCreasePattern
+from origami_cad.geometry_allowance import panel_allowance
 from origami_cad.packaging_origami_envelope import generate_origami_envelope
 from origami_cad.specimen_primitives import (
     _clean_poly, _num, _resolve_cutout, _step_poly, arch_cap, build_assembled, hole_rect, poly_regular, rect, trap,
@@ -39,7 +40,7 @@ def make_card_carrier(
     """Build a parametric card carrier, folder, pop-up stage, or origami envelope."""
     if style not in CARD_STYLES or isinstance(wings, bool) or not isinstance(wings, int) or wings < 1: raise ValueError("Invalid card style or wings")
     cw, ch, cal, ph = _num("card_w", card_w, pos=True), _num("card_h", card_h, pos=True), _num("thickness", thickness, nonneg=True), _num("pocket_h", pocket_h, pos=True)
-    w, h = cw + 0.9 * cal, ch + 0.9 * cal; p_h = min(ph, h * 0.85)
+    w, h = cw + panel_allowance(cal), ch + panel_allowance(cal); p_h = min(ph, h * 0.85)
     slot, bev, pop_d, px0, px1, pop_on = min(2.0 * cal + 1.0, min(w, h) * 0.12), min(p_h * 0.25, w * 0.12), min(14.0, h * 0.24), 0.28 * w, 0.72 * w, popup or style in ("popup", "popup-env")
     bed = [(0, 0), (px0, 0), (px0, pop_d), (px1, pop_d), (px1, 0), (w, 0), (w, h), (0, h)] if (pop_on and style not in ("wave", "tiered", "aframe", "origami")) else rect(0.0, 0.0, w, h)
     pieces, hinges, angles, creases, cuts = {}, [], {}, {}, []
@@ -97,12 +98,12 @@ def generate_a_frame_gift_card_carrier(card_w: float = 92.0, card_h: float = 68.
     return _carrier("AFrameGiftCardCarrier", "aframe", card_w, card_h, thickness, substrate, wings=3, pocket_h=pocket_h, geometry_note=geometry_note or "Standing cashwrap A-frame triangular tent card easel with 140-deg apex fold and 110-deg base strut (70-deg interior angle) on 0.45mm FBB.")
 
 def generate_wave_gift_card_carrier(card_w: float = 98.0, card_h: float = 64.0, thickness: float = 0.38, substrate: str = "spot-uv-coated", pocket_h: float = 22.0, geometry_note: Optional[str] = None) -> OrigamiCreasePattern:
-    w, h = float(card_w) + 0.9 * float(thickness), float(card_h) + 0.9 * float(thickness); pw = max(24.0, w * 0.55)
+    w, h = float(card_w) + panel_allowance(float(thickness)), float(card_h) + panel_allowance(float(thickness)); pw = max(24.0, w * 0.55)
     cutouts = ({"kind": "oval", "w": min(28.0, pw * 0.52), "h": min(7.0, h * 0.14), "dy": min(4.0, h * 0.08)},)
     return _carrier("WaveGiftCardCarrier", "wave", card_w, card_h, thickness, substrate, wings=4, pocket_h=pocket_h, cutouts=cutouts, geometry_note=geometry_note or "Curved-slit accordion card carrier with 120-deg chordal wave arcs (rigid-hinge approximation), oval card slot, and 180-deg pocket.")
 
 def generate_tiered_gift_card_carrier(card_w: float = 104.0, card_h: float = 72.0, thickness: float = 0.42, substrate: str = "folding-boxboard-fbb", pocket_h: float = 24.0, geometry_note: Optional[str] = None) -> OrigamiCreasePattern:
-    w, h = float(card_w) + 0.9 * float(thickness), float(card_h) + 0.9 * float(thickness); pw, slot_h = w * 0.72, min(5.0, h * 0.10)
+    w, h = float(card_w) + panel_allowance(float(thickness)), float(card_h) + panel_allowance(float(thickness)); pw, slot_h = w * 0.72, min(5.0, h * 0.10)
     cutouts = ({"kind": "rect", "w": min(42.0, pw * 0.58), "h": slot_h, "dy": -min(10.0, h * 0.14), "chamfer": min(1.5, slot_h * 0.3)},)
     return _carrier("TieredCascadeCardCarrier", "tiered", card_w, card_h, thickness, substrate, wings=4, pocket_h=pocket_h, cutouts=cutouts, geometry_note=geometry_note or "Stepped staggered cascade card carrier with 135-deg alternating folds, chamfered shelf slot, and 180-deg front pocket on FBB.")
 
@@ -113,12 +114,12 @@ def generate_pop_up_envelope(card_w: float = 106.0, card_h: float = 74.0, thickn
     return _carrier("PopUpRevealEnvelope", "popup-env", card_w, card_h, thickness, substrate, wings=4, pocket_h=pocket_h, popup=True, geometry_note=geometry_note or "Pop-up reveal card envelope combining 180-deg zero-clearance interlocking pocket flaps with split top cover and 90-deg rising stage.")
 
 def generate_simplex_gift_card_carrier(card_w: float = 102.0, card_h: float = 70.0, thickness: float = 0.4, substrate: str = "fbb-250gsm-coated", pocket_h: float = 22.0, geometry_note: Optional[str] = None) -> OrigamiCreasePattern:
-    w, h = float(card_w) + 0.9 * float(thickness), float(card_h) + 0.9 * float(thickness)
+    w, h = float(card_w) + panel_allowance(float(thickness)), float(card_h) + panel_allowance(float(thickness))
     cradle = [(0.24 * w, 0.42 * h), (0.74 * w, 0.28 * h), (0.76 * w, 0.38 * h), (0.26 * w, 0.52 * h)]
     return _carrier("SimplexAngledCardBox", "simplex", card_w, card_h, thickness, substrate, wings=3, pocket_h=pocket_h, cutouts=(cradle,), geometry_note=geometry_note or "Shallow simplex card frame box with angled built-in card cradle slot and three 180-deg zero-clearance flaps on 0.4mm coated FBB.")
 
 def generate_interlocking_envelope(card_w: float = 104.0, card_h: float = 70.0, thickness: float = 0.35, substrate: str = "uncoated-cotton-cover-300gsm", pocket_h: float = 24.0, geometry_note: Optional[str] = None) -> OrigamiCreasePattern:
-    w, h = float(card_w) + 0.9 * float(thickness), float(card_h) + 0.9 * float(thickness); hl, hw = min(8.0, 0.10 * w), min(1.2, 0.04 * h)
+    w, h = float(card_w) + panel_allowance(float(thickness)), float(card_h) + panel_allowance(float(thickness)); hl, hw = min(8.0, 0.10 * w), min(1.2, 0.04 * h)
     cutouts = (_diag_slot(0.20 * w, 0.28 * h, hl, hw, -32.0), _diag_slot(0.80 * w, 0.28 * h, hl, hw, 32.0))
     return _carrier("InterlockingAngledEnvelope", "interlock", card_w, card_h, thickness, substrate, wings=4, pocket_h=pocket_h, cutouts=cutouts, geometry_note=geometry_note or "Zero-glue interlocking angled envelope with 180-deg zero-clearance locking wings, corner card slots, and bottom tongue-lock slot.")
 

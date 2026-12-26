@@ -13,7 +13,7 @@ from origami_cad.dieline_export import export_svg, export_dxf
 from origami_cad.geometry import ALLOWANCE_MODES
 from origami_cad.preview_model import build_preview_model
 from origami_cad.printer_profile_export import export_printer_pdf, export_printer_dxf, resolve_spots
-from origami_cad.specimen_catalog import SPECIMEN_MAP, build_specimen
+from origami_cad.specimen_catalog import SPECIMEN_MAP
 from origami_cad.studio_export import SUBSTRATE_MATERIALS, export_studio_obj
 from origami_cad.viewer_html import generate_viewer_html
 
@@ -98,22 +98,18 @@ def normalize_spec(spec):
 
 
 def blanks_for_spec(spec):
-    allowance_mode = spec.get('allowance_mode', 'heuristic_045t')
-    substrate = spec.get('substrate', None)
     if spec['type'] in model_parameters():
-        args = create_parser().parse_args(['generate', '--type', spec['type']])
-        for key, value in spec['parameters'].items():
-            setattr(args, key, value)
-        args.allowance_mode = allowance_mode
-        args.substrate = substrate
-        return generate_blanks(args)
-    if spec['type'] in SPECIMEN_MAP:
-        cp = build_specimen(spec['type'])
-        cp.allowance_mode = allowance_mode
-        if substrate is not None:
-            cp.substrate = substrate
-        return (cp,)
-    raise ValueError('Unsupported model type')
+        argv = ['generate', '--type', spec['type']]
+    elif spec['type'] in SPECIMEN_MAP:
+        argv = ['specimen', '--slug', spec['type']]
+    else:
+        raise ValueError('Unsupported model type')
+    args = create_parser().parse_args(argv)
+    for key, value in spec['parameters'].items():
+        setattr(args, key, value)
+    args.allowance_mode = spec.get('allowance_mode', 'heuristic_045t')
+    args.substrate = spec.get('substrate', None)
+    return generate_blanks(args)
 
 
 def expected_names(spec, blanks):

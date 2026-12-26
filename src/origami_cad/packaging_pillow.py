@@ -17,7 +17,7 @@ def generate_pillow_box(
     edges are curved (arc-approximated) so the ends bow inward and lock without adhesive.
     """
     cp = OrigamiCreasePattern(name=f"PillowBox_{int(width)}x{int(depth)}x{int(height)}", thickness_mm=thickness)
-    c_allow = cp.calculate_score_allowance(90.0)
+    c_allow = cp.compute_crease_allowance(90.0)
     w, d, h = width + c_allow, depth + c_allow, height
     validate_glue_flap(glue_flap_width, d)
 

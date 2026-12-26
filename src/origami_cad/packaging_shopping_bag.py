@@ -35,7 +35,7 @@ def generate_euro_shopping_bag(
         f"EuroShoppingBag_{int(width)}x{int(depth)}x{int(height)}",
         thickness,
     )
-    allowance = cp.calculate_score_allowance(90.0)
+    allowance = cp.compute_crease_allowance(90.0)
     w = float(width) + allowance
     d = float(depth) + allowance
     h = float(height)

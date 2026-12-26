@@ -26,7 +26,7 @@ def generate_sleeve_tray(
 
 def generate_sleeve_blank(width, depth, height, thickness, fit_clearance, glue_flap_width, stem):
     cp = OrigamiCreasePattern(name=f"TwoPieceSleeve_{stem}", thickness_mm=thickness)
-    allowance = cp.calculate_score_allowance(90.0)
+    allowance = cp.compute_crease_allowance(90.0)
     panel_w = width + 2 * thickness + 2 * fit_clearance + allowance   # over the tray's outside width
     panel_h = height + thickness + 2 * fit_clearance + allowance      # over the tray's outside height
     validate_glue_flap(glue_flap_width, panel_h)

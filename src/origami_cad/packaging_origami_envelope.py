@@ -36,7 +36,7 @@ def generate_origami_envelope(
         f"OrigamiEnvelope_{int(width)}x{int(height)}",
         thickness,
     )
-    allow = cp.calculate_score_allowance(180.0)
+    allow = cp.compute_crease_allowance(180.0)
     w = float(width) + allow
     h = float(height) + allow
 

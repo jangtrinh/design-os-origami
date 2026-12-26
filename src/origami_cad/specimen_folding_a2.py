@@ -3,6 +3,7 @@ import math
 from typing import Any, Dict, Tuple
 
 from origami_cad.geometry import CreaseType, OrigamiCreasePattern
+from origami_cad.geometry_allowance import panel_allowance
 from origami_cad.packaging_diamond import generate_diamond_faceted_box
 from origami_cad.specimen_builders import _prism_flap, make_prism_strip
 from origami_cad.specimen_folding_a1 import build_from_rows
@@ -15,7 +16,7 @@ def _build_tapered_display() -> OrigamiCreasePattern:
     top_h, bot_h, gw = 30.0, 26.0, 12.0
     st = (taper / h) / math.tan(math.pi / 4.0)
     turn, alpha = math.degrees(math.acos(max(-1.0, min(1.0, st * st)))), math.degrees(math.asin(st))
-    ws = [w + (turn / 180.0) * (0.9 * cal) for w in widths]
+    ws = [w + panel_allowance(cal, turn) for w in widths]
     frs, slot, drop = _frames(ws, h, taper), min(2.0 * cal + 1.0, min(ws) * 0.14), min(top_h, h * 0.38)
     yt = (0.0, drop, drop, 0.0, 0.0)
     pieces, hinges, angles, creases, cuts, glues = {}, [], {}, {}, [], []

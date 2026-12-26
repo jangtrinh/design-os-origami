@@ -18,7 +18,7 @@ def generate_tuck_box(
     with thickness score allowances and tapered dust flaps.
     """
     cp = OrigamiCreasePattern(name=f"TuckBox_{int(width)}x{int(depth)}x{int(height)}", thickness_mm=thickness)
-    c_allow = cp.calculate_score_allowance(90.0)
+    c_allow = cp.compute_crease_allowance(90.0)
     w = width + c_allow
     d = depth + c_allow
     validate_glue_flap(glue_flap_width, w)

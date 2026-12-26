@@ -23,7 +23,7 @@ def add_cut_chain(cp, points, label_prefix=""):
 
 def tray_dimensions(cp, width, depth, height):
     """Floor spans carry the 90 degree score allowance; tabs stay below the wall top."""
-    allowance = cp.calculate_score_allowance(90.0)
+    allowance = cp.compute_crease_allowance(90.0)
     floor_w, floor_d = width + allowance, depth + allowance
     relief = TAB_RELIEF_MM + cp.thickness_mm
     tab = min(height - relief, floor_w / 2.0 - cp.thickness_mm)

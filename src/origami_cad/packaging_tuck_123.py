@@ -22,7 +22,7 @@ def generate_tuck_123_bottom(
         f"Tuck123Bottom_{int(width)}x{int(depth)}x{int(height)}",
         thickness,
     )
-    allow = cp.calculate_score_allowance(90.0)
+    allow = cp.compute_crease_allowance(90.0)
     w = float(width) + allow
     d = float(depth) + allow
     h = float(height)

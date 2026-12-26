@@ -1,9 +1,12 @@
 """Bend allowance formulas and Kawasaki/low-degree vertex angle validation math."""
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 import math
 from typing import Iterable, List, Tuple
 
 ALLOWANCE_MODES = ("heuristic_045t", "neutral_axis_arc")
+_REQUESTED_MODE = ContextVar("requested_allowance_mode", default=ALLOWANCE_MODES[0])
 _FOLD_TYPES = ("MOUNTAIN", "VALLEY", "CREASE")
 
 
@@ -20,6 +23,28 @@ def calculate_score_allowance(
     if allowance_mode == "neutral_axis_arc":
         return math.radians(angle_deg) * (bend_radius_mm + k_factor * thickness_mm)
     raise ValueError(f"Unknown allowance_mode: {allowance_mode!r}")
+
+
+@contextmanager
+def requested_allowance_mode(mode: str):
+    """Nets drawn inside this block use ``mode``; it must be set before drawing, a finished net cannot change."""
+    if mode not in ALLOWANCE_MODES:
+        raise ValueError(f"Unknown allowance_mode: {mode!r}")
+    token = _REQUESTED_MODE.set(mode)
+    try:
+        yield
+    finally:
+        _REQUESTED_MODE.reset(token)
+
+
+def current_allowance_mode() -> str:
+    """Mode of the innermost ``requested_allowance_mode`` block, else the default."""
+    return _REQUESTED_MODE.get()
+
+
+def panel_allowance(thickness_mm: float, turn_deg: float = 180.0) -> float:
+    """Width added to a panel whose neighbour folds by ``turn_deg``, in the current mode."""
+    return calculate_score_allowance(thickness_mm, turn_deg, allowance_mode=current_allowance_mode())
 
 
 def point_strictly_inside_segment(point, c, tol: float = 1e-4) -> bool:

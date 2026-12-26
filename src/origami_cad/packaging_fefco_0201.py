@@ -33,7 +33,7 @@ def generate_fefco_0201(
         raise ValueError("FEFCO 0201 takes width as L, the longer side at the opening: width >= depth")
     cp = OrigamiCreasePattern(name=f"FEFCO0201_{int(width)}x{int(depth)}x{int(height)}",
                               thickness_mm=thickness)
-    allowance = cp.calculate_score_allowance(90.0)
+    allowance = cp.compute_crease_allowance(90.0)
     length, breadth, h = width + allowance, depth + allowance, float(height)
     slot = 2.0 * thickness + 1.0 if slot_width is None else float(slot_width)
     if not 0 < slot < min(length, breadth):

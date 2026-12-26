@@ -3,6 +3,7 @@ import math
 from typing import Optional, Sequence, Tuple
 from origami_cad.fold_kinematics import identity, multiply, rotation_about_axis, transform_point
 from origami_cad.geometry import CreaseType, OrigamiCreasePattern, Point2D
+from origami_cad.geometry_allowance import panel_allowance
 from origami_cad.packaging_shopping_bag import generate_euro_shopping_bag
 from origami_cad.specimen_builders import make_prism_strip
 from origami_cad.specimen_primitives import _add_glue_flap, _frames, _num, _resolve_cutout, _tf, _tr, arch_cap, build_assembled
@@ -46,7 +47,7 @@ def _bag_blank(
     turn = 90.0 + pleat_deg if gusset else 360.0 / n
     if not gusset and abs(tp) > 1e-9 and abs(tp / h) < math.tan(math.pi / n) - 1e-4:
         st = (tp / h) / math.tan(math.pi / n); turn = math.degrees(math.acos(max(-1.0, min(1.0, (1.0 - st * st) * math.cos(2.0 * math.pi / n) + st * st))))
-    ws = [_num("w", w, pos=True) + (min(turn, 180.0) / 180.0) * (0.9 * cal) for w in widths]
+    ws = [_num("w", w, pos=True) + panel_allowance(cal, min(turn, 180.0)) for w in widths]
     frs, slot, bevx = _frames(ws, h, tp), min(2.0 * cal + 1.0, min(ws) * 0.14), max(0.0, -tp / h) + 0.05
     if gusset and abs(tp) > 1e-9: turn = _solve_gusset_ao(ws, h, tp, frs, pleat_deg)
     alpha = math.degrees(math.asin(max(-0.95, min(0.95, ((2.0 * tp * math.cos(math.radians(pleat_deg))) if gusset else tp) / h)))) if abs(tp) > 1e-9 else 0.0
@@ -106,7 +107,6 @@ _ERGO_GRIP = [(48.0, -96.0), (40.0, -105.0), (18.0, -108.0), (0.0, -109.0), (-18
               (-48.0, -96.0), (-38.0, -85.0), (-18.0, -83.0), (0.0, -89.0), (18.0, -83.0), (38.0, -85.0)]
 _ANGLED_GRIP = lambda s: [(42.0, -86.0 - 8.5 * s), (34.0, -97.0 - 8.5 * s), (-34.0, -97.0 + 8.5 * s),
                           (-42.0, -86.0 + 8.5 * s), (-34.0, -75.0 + 8.5 * s), (34.0, -75.0 - 8.5 * s)]
-
 
 def euro_style_shopping_bag() -> OrigamiCreasePattern:
     return _euro_variant("EuroShoppingBag_220x100x280", 220.0, 100.0, 280.0, 0.45, 35.0, "fbb-250gsm-coated",

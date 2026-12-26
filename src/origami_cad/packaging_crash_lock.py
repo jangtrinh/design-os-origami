@@ -16,7 +16,7 @@ def generate_crash_lock_box(
     the top is a plain tuck closure.
     """
     cp = OrigamiCreasePattern(name=f"CrashLockBox_{int(width)}x{int(depth)}x{int(height)}", thickness_mm=thickness)
-    c_allow = cp.calculate_score_allowance(90.0)
+    c_allow = cp.compute_crease_allowance(90.0)
     w, d, h = width + c_allow, depth + c_allow, height
     validate_glue_flap(glue_flap_width, w)
 
