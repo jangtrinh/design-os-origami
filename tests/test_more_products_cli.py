@@ -1,10 +1,25 @@
 """Every new product exports the actual source blanks through both CLI profiles."""
+import contextlib
+import io
 import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
+
+
+def run_cli(*argv):
+    """Exit code, stdout and stderr of one in-process CLI call; an unexpected exception still fails the test."""
+    from origami_cad.cli import main
+    out, err = io.StringIO(), io.StringIO()
+    with mock.patch('sys.argv', ['origami-cad', *map(str, argv)]), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        try:
+            main()
+        except SystemExit as stop:
+            return stop.code, out.getvalue(), err.getvalue()
+    return 0, out.getvalue(), err.getvalue()
 
 
 class TestMoreProductsCLI(unittest.TestCase):
@@ -41,6 +56,63 @@ class TestMoreProductsCLI(unittest.TestCase):
         self.assertEqual(len(product_blanks('sleeve-tray')), 2)
         self.assertEqual([e['part'] for e in entries if e['product'] == 'rigid-2piece-box'], ['base', 'lid'])
         self.assertEqual(len(product_blanks('rigid-2piece-box')), 2)
+
+
+class TestCLIRefusesWhatCannotBeCut(unittest.TestCase):
+    """A die-cut file that cannot be made must not exist, and the exit code must say so."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.out = Path(temp.name) / 'run'
+
+    def written(self):
+        return sorted(p.name for p in self.out.iterdir()) if self.out.is_dir() else []
+
+    def assert_refused(self, *argv, says):
+        code, _, err = run_cli(*argv, '--output-dir', self.out)
+        self.assertEqual(code, 2, err)
+        self.assertRegex(err, says)
+        self.assertEqual(self.written(), [])
+
+    def test_impossible_sizes_name_the_argument_and_write_nothing(self):
+        for model, flag, value in (('tuck-box', 'depth', '-50'), ('tuck-box', 'thickness', '-0.5'),
+                                   ('tuck-box', 'width', 'nan'), ('tuck-box', 'height', 'inf'),
+                                   ('pillow-box', 'height', '-120'), ('pillow-box', 'width', '0'),
+                                   ('diamond-box', 'width', '-80'), ('zero-glue-tray', 'height', '0'),
+                                   ('hex-petal', 'radius', '0'), ('deer-base', 'width', '-200')):
+            for profile in ('presentation', 'printer'):
+                with self.subTest(model=model, flag=flag, value=value, profile=profile):
+                    self.assert_refused('generate', '--type', model, f'--{flag}={value}', '--profile', profile,
+                                        says=f'{flag} must be .*{value.lstrip("-")}')
+
+    def test_board_thicker_than_the_box_is_refused_as_a_unit_mistake(self):
+        self.assert_refused('generate', '--type', 'tuck-box', '--thickness', '500', says='thickness .*500.*depth .*50')
+
+    def test_net_that_crosses_itself_is_refused_in_both_profiles(self):
+        for profile in ('presentation', 'printer'):
+            with self.subTest(profile=profile):
+                self.assert_refused('generate', '--type', 'tuck-box', '--height', '10', '--profile', profile,
+                                    says='TuckBox_80x50x10 cannot be cut')
+
+    def test_late_failure_leaves_no_partial_files(self):
+        self.assert_refused('generate', '--type', 'tuck-box', '--substrate', 'cardbord', '--studio-obj', says='cardbord')
+        self.assert_refused('generate', '--type', 'miura-ori', '--profile', 'printer', says='closed CUT')
+
+    def test_unusable_output_directory_is_one_clear_line(self):
+        self.out.write_text('not a directory')
+        code, _, err = run_cli('generate', '--type', 'tuck-box', '--output-dir', self.out)
+        self.assertEqual(code, 2)
+        self.assertIn(str(self.out), err)
+        self.assertEqual(self.out.read_text(), 'not a directory')
+
+    def test_zero_caliper_and_open_research_patterns_still_export(self):
+        for argv, files in ((('--type', 'tuck-box', '--thickness', '0'), 3), (('--type', 'miura-ori'), 3), (('--type', 'deer-base'), 3)):
+            with self.subTest(argv=argv):
+                before = len(self.written())
+                code, _, err = run_cli('generate', *argv, '--output-dir', self.out)
+                self.assertEqual((code, err), (0, ''))
+                self.assertEqual(len(self.written()) - before, files)
 
 
 if __name__ == '__main__':

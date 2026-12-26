@@ -1,5 +1,8 @@
 """Product-to-blank contract: one independently exported CP per physical blank."""
+import inspect
+
 from origami_cad import packaging
+from origami_cad.packaging_constraints import validate_sizes
 
 # A two-piece product has one CLI choice and two independently named blanks.
 PRODUCTS = (
@@ -36,7 +39,11 @@ def product_blanks(slug, **dimensions):
         arguments.pop('radius', None)
     if slug in {'diamond-box', 'origami-envelope'}:
         arguments.pop('depth', None)
-    result = getattr(packaging, names[slug])(**arguments)
+    generate = getattr(packaging, names[slug])
+    drawn = inspect.signature(generate).bind(**arguments)
+    drawn.apply_defaults()
+    validate_sizes(drawn.arguments)
+    result = generate(**arguments)
     blanks = tuple(result) if isinstance(result, (tuple, list)) else (result,)
     if not blanks or len({cp.name for cp in blanks}) != len(blanks):
         raise ValueError('Products must have distinct named blanks')

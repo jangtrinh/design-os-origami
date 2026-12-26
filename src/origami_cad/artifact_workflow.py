@@ -137,10 +137,10 @@ def build(repo, spec, output, cancel=None):
     if output.exists() or output.is_symlink():
         raise ValueError('Output destination must be new')
     blanks = blanks_for_spec(spec)
-    from origami_cad.artifact_topology import violations
-    for cp in blanks:
-        if spec['type'] not in ['deer-base', 'miura-ori'] and any(violations(cp).values()):
-            raise ValueError('topology: source blank fails existing product topology checks')
+    from origami_cad.artifact_topology import require_cuttable
+    if spec['type'] not in ['deer-base', 'miura-ori']:
+        for cp in blanks:
+            require_cuttable(cp)
     models = [build_preview_model(cp) for cp in blanks]
     if spec['preview_requirement'] == 'available' and any(not m['available'] for m in models):
         raise ValueError('preview-status: requested available preview failed source qualification')

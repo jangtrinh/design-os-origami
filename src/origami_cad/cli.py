@@ -2,13 +2,17 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
+import tempfile
 
+from origami_cad.artifact_topology import require_cuttable
 from origami_cad.dieline_export import export_dxf, export_svg
 from origami_cad.figurative import generate_deer_bird_base
 from origami_cad.geometry_allowance import ALLOWANCE_MODES, requested_allowance_mode
 from origami_cad.packaging import generate_miura_ori_sleeve
+from origami_cad.packaging_constraints import validate_sizes
 from origami_cad.product_registry import product_blanks
 from origami_cad.specimen_catalog import SPECIMEN_MAP, all_specimens, build_specimen
 from origami_cad.viewer_html import generate_viewer_html
@@ -78,7 +82,9 @@ def _drawn_blanks(args):
     if getattr(args, "command", "generate") == "specimen":
         return (build_specimen(args.slug),)
     if args.type == "deer-base":
-        return (generate_deer_bird_base(size=args.width if args.width is not None else 200.0),)
+        size = args.width if args.width is not None else 200.0
+        validate_sizes({"width": size})
+        return (generate_deer_bird_base(size=size),)
     if args.type == "miura-ori":
         return (generate_miura_ori_sleeve(),)
     width = 50.0 if args.type == "diamond-box" and args.width is None else args.width
@@ -110,17 +116,31 @@ def main():
 
     try:
         blanks = generate_blanks(args)
+        if getattr(args, "type", None) not in ("miura-ori", "deer-base"):  # open research patterns, not cartons
+            for cp in blanks:
+                require_cuttable(cp)
+        report = _publish(blanks, args, Path(args.output_dir))
     except ValueError as error:
         parser.error(str(error))
+    except OSError as error:
+        parser.error(f"cannot write to {args.output_dir}: {error.strerror or error}")
     _note_unmoved_net(args, blanks)
-    out_dir = Path(args.output_dir)
+    print("\n".join(report))
+
+
+def _publish(blanks, args, out_dir):
+    """Write the whole set aside first, so an export that fails leaves no partial die-cut files."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    for cp in blanks:
-        _export_blank(cp, args, out_dir, parser)
+    with tempfile.TemporaryDirectory(prefix=".origami-cad-", dir=out_dir) as stage:
+        report = [line for cp in blanks for line in _export_blank(cp, args, Path(stage), out_dir)]
+        for path in sorted(Path(stage).iterdir()):
+            os.replace(path, out_dir / path.name)
+    return report
 
 
-def _export_blank(cp, args, out_dir, parser):
+def _export_blank(cp, args, stage, out_dir):
     """Export each physical blank independently; a two-piece product never overlaps nets."""
+    report = []
     if args.profile == "printer":
         from origami_cad.printer_profile_export import export_printer_dxf, export_printer_pdf
         names = {
@@ -128,38 +148,30 @@ def _export_blank(cp, args, out_dir, parser):
             for kind in ("cut", "crease", "perforation", "bleed", "glue")
             if getattr(args, "spot_" + kind) is not None
         }
-        pdf = out_dir / f"{cp.name}_printer.pdf"
-        dxf = out_dir / f"{cp.name}_printer.dxf"
-        try:
-            export_printer_pdf(cp, pdf, args.bleed_mm, names)
-            export_printer_dxf(cp, dxf, args.bleed_mm, names)
-        except ValueError as error:
-            parser.error(str(error))
-        print(f"[✓] Printer profile: {pdf}\n    - DXF mm/y-up: {dxf}")
+        pdf, dxf = f"{cp.name}_printer.pdf", f"{cp.name}_printer.dxf"
+        export_printer_pdf(cp, stage / pdf, args.bleed_mm, names)
+        export_printer_dxf(cp, stage / dxf, args.bleed_mm, names)
+        report += [f"[✓] Printer profile: {out_dir / pdf}", f"    - DXF mm/y-up: {out_dir / dxf}"]
     else:
-        svg_file = out_dir / f"{cp.name}.svg"
-        dxf_file = out_dir / f"{cp.name}.dxf"
-        html_file = out_dir / f"{cp.name}_viewer.html"
-        export_svg(cp, str(svg_file))
-        export_dxf(cp, str(dxf_file))
-        generate_viewer_html(cp, str(html_file))
-        print(f"[✓] Generated Origami CAD Model: {cp.name}")
-        print(f"    - SVG 2D Dieline:  {svg_file}")
-        print(f"    - DXF 2D CAD:      {dxf_file}")
-        print(f"    - 3D Fold Viewer:  {html_file}")
+        svg, dxf, html = f"{cp.name}.svg", f"{cp.name}.dxf", f"{cp.name}_viewer.html"
+        export_svg(cp, str(stage / svg))
+        export_dxf(cp, str(stage / dxf))
+        generate_viewer_html(cp, str(stage / html))
+        report += [f"[✓] Generated Origami CAD Model: {cp.name}",
+                   f"    - SVG 2D Dieline:  {out_dir / svg}",
+                   f"    - DXF 2D CAD:      {out_dir / dxf}",
+                   f"    - 3D Fold Viewer:  {out_dir / html}"]
 
     if getattr(args, "studio_obj", False):
         from origami_cad.studio_export import export_studio_obj
-        obj_file = out_dir / f"{cp.name}_studio.obj"
-        try:
-            export_studio_obj(
-                cp, str(obj_file), fold_t=1.0,
-                substrate=getattr(args, "substrate", None),
-                allowance_mode=getattr(args, "allowance_mode", None),
-            )
-        except ValueError as error:
-            parser.error(str(error))
-        print(f"    - Studio 3D OBJ:   {obj_file}")
+        obj = f"{cp.name}_studio.obj"
+        export_studio_obj(
+            cp, str(stage / obj), fold_t=1.0,
+            substrate=getattr(args, "substrate", None),
+            allowance_mode=getattr(args, "allowance_mode", None),
+        )
+        report.append(f"    - Studio 3D OBJ:   {out_dir / obj}")
+    return report
 
 
 if __name__ == "__main__":
